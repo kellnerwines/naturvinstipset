@@ -106,6 +106,11 @@ export const CUTOUT_SLUGS = new Set<string>([
   "sc-o2y-passe-simple-2020",
   "sc-o2y-pour-de-bon-2022",
   "sc-o2y-vinum-bibo-2022",
+  // Slutsålda eller utan land vid första synken; klara när de skapas.
+  "sc-domaine-les-volets-rouges-les-deduits-2023",
+  "sc-domaine-les-volets-rouges-les-labourons-2023",
+  "sc-la-vrille-et-le-papillon-caprice-du-chameau",
+  "sc-la-vrille-et-le-papillon-silene",
 ]);
 
 export function withCutoutImage(w: Wine): Wine {

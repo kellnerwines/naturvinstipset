@@ -138,8 +138,10 @@ describe("Société Cachée", () => {
     expect(parseSocieteCacheeProduct(p({ tags: ["Ardèche", "Les Bois Perdus", "Rosé"], body_html: "<p>En rosé i Provence-stil.</p>" })).region).toBeUndefined();
     expect(parseSocieteCacheeProduct(p({ title: "Le Vignes des Biassou - Le Biassou", tags: ["Ardèche", "Les Vignes des Biassou", "Rött"] })).producer).toBe("Les Vignes des Biassou");
   });
-  it("utan regiontagg och land i texten skapas inget land", () => {
-    expect(parseSocieteCacheeProduct(p({ tags: ["La Vrille et le Papillon", "Rosé"], body_html: "<p>Frisk rosé.</p>" })).country).toBe("");
+  it("utan regiontagg tas regionen från producentsidan, annars inget land", () => {
+    expect(parseSocieteCacheeProduct(p({ title: "La Vrille et le Papillon - Silène", tags: ["La Vrille et le Papillon", "Rosé"], body_html: "<p>Frisk rosé.</p>" })))
+      .toMatchObject({ producer: "La Vrille et le Papillon", region: "Ardèche", country: "Frankrike" });
+    expect(parseSocieteCacheeProduct(p({ tags: ["Okänd producent", "Rosé"], body_html: "<p>Frisk rosé.</p>" })).country).toBe("");
   });
   it("bara flaskor, och skattetexten känns igen", () => {
     expect(isSocieteCacheeBottle(p({}))).toBe(true);
