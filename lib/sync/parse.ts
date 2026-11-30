@@ -453,6 +453,8 @@ export const SOCIETE_CACHEE_TAX_TEXT = /skatter\s+ingår/i;
 
 const SC_REGIONS: Record<string, string> = { Jura: "Frankrike", Bourgogne: "Frankrike", Beaujolais: "Frankrike", "Ardèche": "Frankrike", Vaucluse: "Frankrike" };
 const SC_COLOURS: Record<string, string> = { "Rött": "Rött", Vitt: "Vitt", Orange: "Orange", "Rosé": "Rosé" };
+/** Producenter vars viner saknar regiontagg; regionen från butikens producentsida (2026-11-30). */
+const SC_PRODUCER_REGION: Record<string, string> = { "La Vrille et le Papillon": "Ardèche" };
 const SC_OTHER_REGIONS = /\b(Jura|Bourgogne|Beaujolais|Ardèche|Vaucluse|Rh[oô]ne|Provence|Languedoc|Loire|Alsace|Savoie|Roussillon)\b/g;
 
 /** Lådor och sexpack är inte enskilda viner. */
@@ -473,7 +475,8 @@ export function parseSocieteCacheeProduct(p: ShopifyProduct): { producer?: strin
   const name = (rest.length ? rest.join(" - ") : p.title).replace(/(?:19|20)\d{2}/, "").replace(/\s{2,}/g, " ").trim();
 
   const text = htmlText(p.body_html ?? "");
-  const regionTags = tags.filter((t) => SC_REGIONS[t]);
+  const known = producer ? SC_PRODUCER_REGION[producer] : undefined;
+  const regionTags = tags.some((t) => SC_REGIONS[t]) ? tags.filter((t) => SC_REGIONS[t]) : known ? [known] : [];
   const mentioned = new Set([...text.matchAll(SC_OTHER_REGIONS)].map((m) => m[1]));
   const region = regionTags.length === 1 && [...mentioned].every((m) => m === regionTags[0]) ? regionTags[0] : undefined;
   // Landet följer av regiontaggarna när alla pekar på samma land.

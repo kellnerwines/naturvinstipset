@@ -85,6 +85,32 @@ export const CUTOUT_SLUGS = new Set<string>([
   "sb-7945401",
   "sb-7962801",
   "sb-7984901",
+  // Société Cachées foton har mönstrad pappersbakgrund; utklippta 2026-11-30.
+  "sc-domaine-des-barbatruks-barbalolo",
+  "sc-domaine-des-barbatruks-barbamama",
+  "sc-domaine-des-barbatruks-ploussy-riot-2023",
+  "sc-domaine-des-barbatruks-raide-is-dead-2023",
+  "sc-domaine-des-barbatruks-take-my-coconut-2022",
+  "sc-le-vignes-des-biassou-le-biassou",
+  "sc-les-bois-perdus-elle-danse-2025",
+  "sc-les-bois-perdus-embrasse-moi-2025",
+  "sc-les-bois-perdus-illuminee-2024",
+  "sc-les-bois-perdus-libellule-2025",
+  "sc-les-vignes-des-biassou-ugni",
+  "sc-novice-merci-2023",
+  "sc-novice-orange-manuel-millenium-2023",
+  "sc-o2y-catamini-2022",
+  "sc-o2y-le-ptit-nico-2023",
+  "sc-o2y-lembellie-2023",
+  "sc-o2y-papillon-2023",
+  "sc-o2y-passe-simple-2020",
+  "sc-o2y-pour-de-bon-2022",
+  "sc-o2y-vinum-bibo-2022",
+  // Slutsålda eller utan land vid första synken; klara när de skapas.
+  "sc-domaine-les-volets-rouges-les-deduits-2023",
+  "sc-domaine-les-volets-rouges-les-labourons-2023",
+  "sc-la-vrille-et-le-papillon-caprice-du-chameau",
+  "sc-la-vrille-et-le-papillon-silene",
 ]);
 
 export function withCutoutImage(w: Wine): Wine {
