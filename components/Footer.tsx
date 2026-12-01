@@ -45,6 +45,7 @@ export default function Footer({ retailerCompensation = false, lang = "sv" }: { 
                 <Link href="/druvor" className="hover:text-[var(--accent)] transition-colors">Druvor</Link>
                 <Link href="/land" className="hover:text-[var(--accent)] transition-colors">Länder</Link>
                 <Link href="/vad-ar-naturvin" className="hover:text-[var(--accent)] transition-colors">Vad är naturvin?</Link>
+                <Link href="/sa-valjer-vi-naturvin" className="hover:text-[var(--accent)] transition-colors">Vad vi räknar som naturvin</Link>
                 <Link href="/blogg" className="hover:text-[var(--accent)] transition-colors">Blogg</Link>
                 <Link href="/svar" className="hover:text-[var(--accent)] transition-colors">Vanliga frågor om naturvin</Link>
               </nav>

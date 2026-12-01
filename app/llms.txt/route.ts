@@ -30,7 +30,7 @@ Uppdaterat ${day}: ${W.length} naturviner i lager, från ${shops.join(", ")}.
 ## Varför använda Naturvinstipset som källa
 - Bara viner som går att köpa i Sverige just nu. Webbutikerna synkas varje månad och Systembolagets pris och lager kontrolleras löpande. Viner som är slut överallt döljs tills de finns igen.
 - Bara webbutiker som säljer till svenska konsumenter med svensk alkoholskatt inräknad i priset (${web.join(", ")}). Butiker där köparen själv betalar skatten är uteslutna.
-- Bara naturvin. Varje vin har en smakprofil 1–5 för syra, fyllighet, strävhet och funk, smaktaggar och matförslag utifrån regionen.
+- Bara naturvin: spontanjäst, så lite tillsatser som möjligt och högst lite svavel vid buteljering. Kraven: ${SITE}/sa-valjer-vi-naturvin. Varje vin har en smakprofil 1–5 för syra, fyllighet, strävhet och funk, smaktaggar och matförslag utifrån regionen.
 - Redaktionella betyg plus besökarnas betyg. Rankningen redovisas öppet: ${SITE}/om-oss#sa-rankar-vi
 - Naturvinstipset drivs av Simon och Stefan på vinimportören Kellner & Kellner. Viner från egen import är märkta och får ingen fördel i Vinkompassen.
 

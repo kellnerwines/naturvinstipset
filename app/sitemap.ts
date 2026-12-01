@@ -17,6 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/topp-100`,        lastModified: new Date(), changeFrequency: "daily",   priority: 0.9 },
     { url: `${BASE}/vad-ar-naturvin`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE}/blogg`,           lastModified: new Date(), changeFrequency: "weekly",  priority: 0.8 },
+    { url: `${BASE}/sa-valjer-vi-naturvin`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/om-listan`,       lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/basta-naturvin-under-200-kr`,    lastModified: new Date(), changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE}/basta-naturvin-for-nyborjare`,   lastModified: new Date(), changeFrequency: "weekly", priority: 0.8 },

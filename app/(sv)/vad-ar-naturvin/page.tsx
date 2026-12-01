@@ -373,7 +373,8 @@ export default function VadArNaturvinPage() {
           <div>
             <h2 className="text-2xl font-bold text-[var(--fg)] mb-1">Redo att testa?</h2>
             <p className="text-sm text-[var(--muted)]">
-              Rankad lista med direktlänkar till Systembolaget.
+              Rankad lista med direktlänkar till Systembolaget. Se också{" "}
+              <Link href="/sa-valjer-vi-naturvin" className="underline underline-offset-2">vad vi räknar som naturvin</Link>.
             </p>
           </div>
           <Link
