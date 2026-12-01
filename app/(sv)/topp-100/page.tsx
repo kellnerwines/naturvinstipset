@@ -7,7 +7,7 @@ import HomeFaq from "@/components/HomeFaq";
 import { OWN_IMPORT_HREF } from "@/components/OwnImportBadge";
 import { retailerNote } from "@/lib/buyLinks";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbJsonLd, wineItemListJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, ogImages, wineItemListJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -25,7 +25,7 @@ export function generateMetadata(): Metadata {
       title,
       description: "De bäst betygsatta naturvinerna på Systembolaget just nu, efter vårt betyg och besökarnas.",
       url: "https://www.naturvinstipset.se/topp-100",
-      images: [{ url: "/og-logo.png", width: 1200, height: 630, alt: "Naturvinstipset" }],
+      images: ogImages("Topp 100", `Bästa naturvinerna på Systembolaget ${year()}`),
     },
   };
 }

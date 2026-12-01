@@ -4,7 +4,7 @@ import { getWines, getBlogs, isPostLive } from "@/lib/blob";
 import { bars } from "@/lib/bars";
 import { ANSWER_PAGES } from "@/lib/answers";
 import { SHOPS } from "@/lib/shops";
-import { countriesOf, grapesIn, MIN_INDEXED, producersOf } from "@/lib/entities";
+import { countriesOf, grapeIndexed, grapesIn, MIN_INDEXED, producersOf } from "@/lib/entities";
 import { EN_PAGES } from "@/lib/i18n";
 
 const BASE = "https://www.naturvinstipset.se";
@@ -80,7 +80,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...["producenter", "druvor", "land"].map((p) => ({ url: `${BASE}/${p}`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.7 })),
     ...[...countriesOf(live).values()].filter((e) => e.wines.length >= MIN_INDEXED.country)
       .map((e) => ({ url: `${BASE}/land/${e.slug}`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.8 })),
-    ...[...grapesIn(live).values()].filter((e) => e.wines.length >= MIN_INDEXED.grape)
+    ...[...grapesIn(live).values()].filter((e) => grapeIndexed(e.slug, e.wines.length))
       .map((e) => ({ url: `${BASE}/druvor/${e.slug}`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.7 })),
     ...[...producersOf(live).values()].filter((e) => e.wines.length >= MIN_INDEXED.producer)
       .map((e) => ({ url: `${BASE}/producenter/${e.slug}`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.7 })),

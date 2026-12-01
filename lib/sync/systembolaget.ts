@@ -101,6 +101,7 @@ export type SbProduct = {
   supplier?: string;
   packaging?: string;   // "Flaska", "Påse", "Multipack" (vinlåda)
   grapes: string[];
+  alcohol?: number;     // volymprocent, t.ex. 12.5
 };
 
 const TYPES: Record<string, string> = { "Rött vin": "Rött", "Vitt vin": "Vitt", "Rosévin": "Rosé", "Mousserande vin": "Mousserande" };
@@ -142,6 +143,7 @@ export function parseSystembolagetPage(html: string): SbProduct | undefined {
   const state = online?.availabilityState?.state;
   const supplierOut = !!p.isSupplierNotAvailable || !!p.isSupplierTemporaryNotAvailable;
   const available = state === "Available" || (state === "SupplierProduct" && !supplierOut) || Number(p.availableNumberOfStores ?? 0) > 0;
+  const alcohol = Number(p.alcoholPercentage);
   const image = (p.images as { imageUrl?: string }[] | undefined)?.[0]?.imageUrl;
   return {
     number: String(p.productNumber ?? ""),
@@ -158,6 +160,7 @@ export function parseSystembolagetPage(html: string): SbProduct | undefined {
     supplier: str("supplierName") || undefined,
     packaging: str("packagingLevel1") || undefined,
     // Druvorna står som "Pinot noir;Chardonnay"; kända druvor får sajtens stavning ("Pinot Noir").
+    ...(alcohol > 0 && alcohol < 25 ? { alcohol } : {}),
     grapes: str("grapes").split(/\s*[;,]\s*/).filter(Boolean).map((g) => findGrapes(g)[0] ?? g[0].toUpperCase() + g.slice(1)),
   };
 }
@@ -208,7 +211,7 @@ export async function systembolagetFeed(existing: Wine[], deadline: number, now:
     }
     const p = parseSystembolagetPage(await res.text());
     if (!p?.number) { feed.errors.push(`${job.url}: hittade ingen produktdata`); return null; }
-    const item: FeedItem = { sourceId: p.number, url: res.url || job.url, price: p.price, inStock: p.inStock };
+    const item: FeedItem = { sourceId: p.number, url: res.url || job.url, price: p.price, inStock: p.inStock, ...(p.alcohol ? { alcohol: p.alcohol } : {}) };
     // Äldre viner som lades in för hand saknar ofta importör; den fylls i från leverantören.
     if (job.noImporter && p.supplier) item.importer = importerName(p.supplier);
     if (!job.isNew) return item;
@@ -234,7 +237,7 @@ export async function systembolagetFeed(existing: Wine[], deadline: number, now:
     const typeWord: Record<string, string> = { "Rött": "rött vin", "Vitt": "vitt vin", Orange: "orangevin", "Rosé": "rosévin", Mousserande: "mousserande vin", "Pét Nat": "pét-nat" };
     item.newWine = {
       id, slug: id, name: p.name, producer: p.producer, country: p.country, region: p.region,
-      grape: grapes.join(", "), wineType: p.wineType, year: p.year, price: String(p.price),
+      grape: grapes.join(", "), wineType: p.wineType, year: p.year, price: String(p.price), ...(p.alcohol ? { alcohol: p.alcohol } : {}),
       systembolagetUrl: item.url, shop: SYSTEMBOLAGET,
       description: `Ett ${typeWord[p.wineType]} från ${p.region ?? p.country}${p.volume && p.volume !== 750 ? ` i ${p.volume / 1000} liters flaska` : ""}.`,
       ...heuristicProfile("", p.wineType),

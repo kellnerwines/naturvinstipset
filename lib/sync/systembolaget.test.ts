@@ -18,7 +18,7 @@ describe("Systembolagets produktsida", () => {
   it("läser namn, producent, färg, pris, bild och lager", () => {
     expect(parseSystembolagetPage(html)).toMatchObject({
       number: "9448801", name: "Friedelsheimer Rosengarten Chardonnay", producer: "Scheuermann", country: "Tyskland",
-      region: "Pfalz", wineType: "Vitt", year: "2023", price: 371, volume: 750, inStock: true, supplier: "Pompette AB",
+      region: "Pfalz", wineType: "Vitt", year: "2023", price: 371, volume: 750, inStock: true, supplier: "Pompette AB", alcohol: 12.5,
       image: "https://product-cdn.systembolaget.se/productimages/64795902/64795902_400.png",
     });
   });
@@ -76,6 +76,12 @@ describe("Systembolaget i synken", () => {
   it("gammalt vin med bara länk får pris, kontrolltid och erbjudande", () => {
     const { wines } = applySync([old], [feed([{ sourceId: "9323901", url: "https://www.systembolaget.se/produkt/vin/fred-9323901/", price: 260, inStock: true }])], NOW);
     expect(wines[0]).toMatchObject({ price: "260", sbCheckedAt: NOW, published: true, offers: [{ shop: "Systembolaget", price: 260, inStock: true }] });
+  });
+  it("alkoholhalten läses av från Systembolaget, men inte om fältet är låst", () => {
+    const item = { sourceId: "9323901", url: old.systembolagetUrl!, price: 250, inStock: true, alcohol: 12.5 };
+    expect(applySync([old], [feed([item])], NOW).wines[0].alcohol).toBe(12.5);
+    expect(applySync([{ ...old, alcohol: 11, lockedFields: ["alcohol"] }], [feed([item])], NOW).wines[0].alcohol).toBe(11);
+    expect(applySync([old], [feed([{ ...item, alcohol: undefined }])], NOW).wines[0].alcohol).toBeUndefined();
   });
   it("vin utan importör får importören från kontrollen, men inte om fältet är låst", () => {
     const item = { sourceId: "9323901", url: old.systembolagetUrl!, price: 250, inStock: true, importer: "Dryckesbutiken" };

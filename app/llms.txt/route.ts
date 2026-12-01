@@ -57,7 +57,7 @@ ${ANSWER_PAGES.map((p) => `- [${p.question}](${SITE}/svar/${p.slug}): ${p.lead}`
 - [Alla naturviner](${SITE}/viner): hela biblioteket, filtrerbart med t.ex. ?butik=wine-trade&farg=rott&land=frankrike&pris=300
 - Per butik: ${SHOPS.map((s) => `[${s.name}](${SITE}/butiker/${s.slug})`).join(", ")}
 - [Topp 100](${SITE}/topp-100): de bäst betygsatta naturvinerna på Systembolaget, kompletterade med naturviner med hemleverans
-- [Rött naturvin](${SITE}/rott), [vitt naturvin](${SITE}/vitt), [orangevin](${SITE}/orange), [pét-nat](${SITE}/pet-nat)
+- [Rött naturvin](${SITE}/rott), [vitt naturvin](${SITE}/vitt), [orangevin](${SITE}/orange), [bubbel och pét-nat](${SITE}/bubbel), [pét-nat](${SITE}/pet-nat)
 - [Naturvin under 200 kr](${SITE}/basta-naturvin-under-200-kr), [för nybörjare](${SITE}/basta-naturvin-for-nyborjare), [till mat](${SITE}/basta-naturvin-till-mat)
 - Smakprofiler: [mineralisk](${SITE}/smakprofil/mineralisk), [fruktig](${SITE}/smakprofil/fruktig), [jordig](${SITE}/smakprofil/jordig), [lätt](${SITE}/smakprofil/latt), [funk](${SITE}/smakprofil/funk)
 - [Vad är naturvin?](${SITE}/vad-ar-naturvin): skillnaden mot ekologiskt och biodynamiskt, orangevin, pét-nat och svavel
@@ -72,7 +72,7 @@ Varje sida listar vinerna i lager just nu, rankade efter betyg, med pris och sä
 [Naturvinsbarer i Sverige](${SITE}/naturvinsbarer): ${bars.length} ställen i ${CITIES.filter((c) => bars.some((b) => b.city === c)).join(", ")}, med adress, karta, webbplats och Instagram.
 
 ## Data per vin
-Varje vin har en egen sida under ${SITE}/viner/ med producent (länkad till producentsidan), land, region, druva, vintyp, årgång, pris i SEK, Systembolagets artikelnummer (när vinet finns där), säljställen med lagerstatus, smakprofil 1–5 för syra, fyllighet, strävhet och funk, smaktaggar, matkategorier och betyg. Sidan har strukturerad data (schema.org Product med Offer per säljställe och Review). Okända uppgifter lämnas tomma.
+Varje vin har en egen sida under ${SITE}/viner/ med producent (länkad till producentsidan), land, region, druva, vintyp, årgång, alkoholhalt (enligt Systembolaget, när vinet finns där), pris i SEK, datum då pris och lager senast kontrollerades, Systembolagets artikelnummer (när vinet finns där), säljställen med lagerstatus, smakprofil 1–5 för syra, fyllighet, strävhet och funk, smaktaggar, matkategorier och betyg. Sidan har strukturerad data (schema.org Product med Offer per säljställe och Review). Okända uppgifter lämnas tomma.
 
 ## Betyg
 Redaktionellt betyg 1–5 från Naturvinstipset, vägt ihop med besökarnas röster. Egen import får ingen fördel. Metoden: ${SITE}/om-oss#sa-rankar-vi

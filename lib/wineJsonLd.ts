@@ -1,4 +1,5 @@
-import type { Wine } from "@/lib/blob";
+import type { Wine } from "./blob";
+import { hasEditorialRating } from "./rating";
 
 const BASE = "https://www.naturvinstipset.se";
 
@@ -31,19 +32,21 @@ export function buildWineProductJsonLd(wine: Wine, score: ScoreInput): Record<st
   const articleNumber = getArticleNumber(wine);
   const displayName = wine.year ? `${wine.name} ${wine.year}` : wine.name;
 
-  // Community-only average, derived from the blended score:
-  // combinedRating = (adminRating + sum(communityStars)) / (communityCount + 1)
+  // Besökarnas eget snitt, räknat baklänges ur det sammanvägda betyget:
+  // combinedRating = (adminRating + summa besökarstjärnor) / (antal + 1), utan adminRating när vinet saknar vårt betyg.
+  const hasReview = hasEditorialRating(wine);
   const communityAverage =
     score.communityCount > 0
-      ? Math.round(
-          ((score.combinedRating * (score.communityCount + 1) - wine.adminRating) / score.communityCount) * 10
-        ) / 10
+      ? hasReview
+        ? Math.round(((score.combinedRating * (score.communityCount + 1) - wine.adminRating) / score.communityCount) * 10) / 10
+        : score.combinedRating
       : null;
 
   const additionalProperty: Array<Record<string, string>> = [];
   if (wine.country) additionalProperty.push({ "@type": "PropertyValue", name: "Land", value: wine.country });
   if (wine.region) additionalProperty.push({ "@type": "PropertyValue", name: "Region", value: wine.region });
   if (wine.grape) additionalProperty.push({ "@type": "PropertyValue", name: "Druvor", value: wine.grape });
+  if (wine.alcohol) additionalProperty.push({ "@type": "PropertyValue", name: "Alkoholhalt", value: `${wine.alcohol} %` });
   if (wine.flavorTags?.length) additionalProperty.push({ "@type": "PropertyValue", name: "Smakprofil", value: wine.flavorTags.join(", ") });
 
   const shippingAndReturns = {
@@ -78,7 +81,6 @@ export function buildWineProductJsonLd(wine: Wine, score: ScoreInput): Record<st
   const image = wine.primaryImageUrl
     ? /^https?:/.test(wine.primaryImageUrl) ? wine.primaryImageUrl : `${BASE}${wine.primaryImageUrl}`
     : undefined;
-  const hasReview = wine.adminRating >= 1 && wine.adminRating <= 5;
   const listOffers = image && offers.length > 0;
   if (!hasReview && communityAverage === null && !listOffers) return null;
 

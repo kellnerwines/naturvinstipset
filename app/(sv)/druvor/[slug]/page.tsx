@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getWines, getRatings, combinedRating } from "@/lib/blob";
 import EntityPage from "@/components/EntityPage";
-import { andList, countrySlug, GRAPE_NOTES, grapesIn, entityMetadata, MIN_INDEXED, producerName, producerSlug, topValues, typesOf } from "@/lib/entities";
+import { andList, countrySlug, GRAPE_NOTES, grapesIn, entityMetadata, grapeIndexed, producerName, producerSlug, topValues, typesOf } from "@/lib/entities";
 
 export const dynamic = "force-dynamic";
 
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const g = await load(slug);
   if (!g) return { title: "Druva" };
-  return entityMetadata(`${g.name}: naturviner på Systembolaget och med hemleverans`, intro(g.name, g.wines.length, typesOf(g.wines), topValues(g.wines.map((w) => w.country), 3)), `/druvor/${slug}`, g.wines.length >= MIN_INDEXED.grape);
+  return entityMetadata(`${g.name}: naturviner på Systembolaget och med hemleverans`, intro(g.name, g.wines.length, typesOf(g.wines), topValues(g.wines.map((w) => w.country), 3)), `/druvor/${slug}`, grapeIndexed(slug, g.wines.length));
 }
 
 export default async function GrapePage({ params }: { params: Promise<{ slug: string }> }) {

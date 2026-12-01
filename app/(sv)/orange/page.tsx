@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import CategoryGuidePage from "@/components/CategoryGuidePage";
-import { GUIDE_LINKS, currentYear } from "@/lib/seo";
+import { GUIDE_LINKS, currentYear, ogImages } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +12,7 @@ export function generateMetadata(): Metadata {
     alternates: { canonical: "/orange" },
     title,
     description,
-    openGraph: { title, description, url: "https://www.naturvinstipset.se/orange" },
+    openGraph: { title, description, url: "https://www.naturvinstipset.se/orange", images: ogImages("Orangevin", `På Systembolaget ${currentYear()} och med hemleverans`) },
   };
 }
 

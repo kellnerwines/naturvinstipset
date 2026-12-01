@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getWines, getRatings, combinedRating } from "@/lib/blob";
 import WineLibrary from "@/components/WineLibrary";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbJsonLd, publisherRef, SITE, wineItemListJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, ogImages, publisherRef, SITE, wineItemListJsonLd } from "@/lib/seo";
 import { shopCounts, shopsOf, SHOPS } from "@/lib/shops";
 
 export const dynamic = "force-dynamic";
@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   description: "Hela biblioteket: alla naturviner som går att köpa i Sverige just nu. Filtrera på butik, importör, färg, land och pris, eller sök på vin, producent och druva.",
   alternates: { canonical: "/viner" },
   openGraph: {
+    images: ogImages("Alla naturviner", "På Systembolaget och med hemleverans"),
     title: "Alla naturviner – Naturvinstipset",
     description: "Alla naturviner som går att köpa i Sverige just nu, på Systembolaget och från webbutiker med hemleverans.",
     url: `${SITE}/viner`,

@@ -1,3 +1,4 @@
+import { hasEditorialRating } from "./rating";
 import path from "path";
 import { readFile, writeFile, mkdir } from "fs/promises";
 import { withCutoutImage } from "./imageOverrides";
@@ -46,6 +47,7 @@ export type Wine = {
   lockedFields?: string[];       // fält som admin ändrat – importen får inte skriva över dem
   importer?: string;             // svensk importör enligt webbutiken, t.ex. "Wine Rebels" (Flaskvis)
   sbCheckedAt?: string;          // när synken senast läste vinets sida hos Systembolaget (ISO)
+  alcohol?: number;              // alkoholhalt i volymprocent enligt Systembolaget, t.ex. 12.5
   imageCheckedAt?: string;       // när flaskbilden senast kontrollerades för enfärgad bakgrund (ISO)
   syncHidden?: string;           // varför synken avpublicerade vinet (6.1); publiceras igen när orsaken är borta
 };
@@ -178,11 +180,14 @@ export const saveBlogInteractions = (d: BlogInteraction[]) => writeJson(BLOG_INT
 
 /** Combined score: admin rating = 1 vote, each user rating/like = 1 vote.
  *  Score floats as the community votes. */
+export { hasEditorialRating };
+
 export function combinedRating(wine: Wine, ratings: Rating[]): number {
   const mine = ratings.filter((r) => r.wineId === wine.id);
-  const total = wine.adminRating + mine.reduce((s, r) => s + r.stars, 0);
-  const count = 1 + mine.length;
-  return Math.round((total / count) * 10) / 10;
+  const editorial = hasEditorialRating(wine);
+  const total = (editorial ? wine.adminRating : 0) + mine.reduce((s, r) => s + r.stars, 0);
+  const count = (editorial ? 1 : 0) + mine.length;
+  return count ? Math.round((total / count) * 10) / 10 : 0;
 }
 
 export function toSlug(s: string): string {
