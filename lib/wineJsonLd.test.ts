@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Wine } from "./blob";
+import { combinedRating, type Wine } from "./blob";
 import { buildWineProductJsonLd } from "./wineJsonLd";
 
 const base: Wine = {
@@ -42,5 +42,33 @@ describe("JSON-LD för vin (avsnitt 9)", () => {
     expect(ld.offers).toBeUndefined();
     expect(ld.image).toBeUndefined();
     expect(buildWineProductJsonLd({ ...noImage, adminRating: 0 }, score)).toBeNull();
+  });
+});
+
+describe("betyg utan vårt eget betyg (granskning 2026-12-01)", () => {
+  it("besökarnas snitt räknas utan adminRating 0", () => {
+    const ratings = [
+      { id: "a", wineId: "1", stars: 4, fingerprint: "a", createdAt: "" },
+      { id: "b", wineId: "1", stars: 5, fingerprint: "b", createdAt: "" },
+    ];
+    const unrated = { ...base, adminRating: 0 };
+    expect(combinedRating(unrated, ratings)).toBe(4.5);
+    expect(combinedRating(unrated, [])).toBe(0);
+    const ld = buildWineProductJsonLd(unrated, { combinedRating: 4.5, communityCount: 2 })!;
+    expect(ld.review).toBeUndefined();
+    expect(ld.aggregateRating).toMatchObject({ ratingValue: 4.5, reviewCount: 2 });
+  });
+
+  it("med vårt betyg blir besökarnas snitt detsamma som förut", () => {
+    const ratings = [{ id: "a", wineId: "1", stars: 5, fingerprint: "a", createdAt: "" }];
+    const score = combinedRating(base, ratings);
+    expect(score).toBe(4.5);
+    expect(buildWineProductJsonLd(base, { combinedRating: score, communityCount: 1 })!.aggregateRating).toMatchObject({ ratingValue: 5, reviewCount: 1 });
+  });
+
+  it("alkoholhalten finns bara med när den är känd", () => {
+    const props = (w: Wine) => (buildWineProductJsonLd(w, score)!.additionalProperty as { name: string; value: string }[]).map((p) => p.name);
+    expect(props({ ...base, alcohol: 12.5 })).toContain("Alkoholhalt");
+    expect(props(base)).not.toContain("Alkoholhalt");
   });
 });

@@ -3,6 +3,7 @@
 
 import type { Metadata } from "next";
 import type { Wine } from "@/lib/blob";
+import { ogImages } from "./seo";
 
 /** Slug som klarar accenter: "Hervé Villemade" → "herve-villemade", "Österrike" → "osterrike". */
 export function entitySlug(s: string): string {
@@ -92,8 +93,11 @@ export const producersOf = (wines: Wine[]) => group(wines, (w) => (w.producer?.t
 export const grapesIn = (wines: Wine[]) => group(wines, grapesOf);
 export const countriesOf = (wines: Wine[]) => group(wines, (w) => (w.country?.trim() ? [w.country.trim()] : []));
 
-/** Producenter och druvor med bara ett vin indexeras inte; länder behöver fler viner för en egen lista. */
-export const MIN_INDEXED = { producer: 2, grape: 2, country: 5 } as const;
+/** Producenter med bara ett vin indexeras inte; länder behöver fler viner för en egen lista. Druvsidor med
+ *  ett eller två viner blev för tunna (granskning 2026-12-01) och indexeras bara om de har en egen text. */
+export const MIN_INDEXED = { producer: 2, grape: 3, country: 5 } as const;
+
+export const grapeIndexed = (slug: string, count: number) => count >= MIN_INDEXED.grape || (count > 0 && !!GRAPE_NOTES[slug]);
 
 /** Färgerna bland vinerna, vanligast först, t.ex. ["Rött", "Rosé"]. */
 export function typesOf(wines: Wine[]): string[] {
@@ -125,7 +129,7 @@ export function entityMetadata(title: string, description: string, path: string,
     title,
     description: d,
     alternates: { canonical: path },
-    openGraph: { title: `${title} – Naturvinstipset`, description: d, url: `https://www.naturvinstipset.se${path}` },
+    openGraph: { title: `${title} – Naturvinstipset`, description: d, url: `https://www.naturvinstipset.se${path}`, images: ogImages(title) },
     robots: indexed ? undefined : { index: false, follow: true },
   };
 }

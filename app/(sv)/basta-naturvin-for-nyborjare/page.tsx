@@ -4,6 +4,7 @@ import { getWines, getRatings } from "@/lib/blob";
 import { guideOrder } from "@/lib/guideOrder";
 import GuideWineList from "@/components/GuideWineList";
 import GuideSeo from "@/components/GuideSeo";
+import { ogImages } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
   description:
     "Ny till naturvin? Här är de bästa, mest tillgängliga naturvinerna för nybörjare, på Systembolaget eller från webbutiker med hemleverans — med låg funk och tydliga smakprofiler.",
   openGraph: {
+    images: ogImages("Naturvin för nybörjare", "På Systembolaget och med hemleverans"),
     title: "Bästa naturvinet för nybörjare på Systembolaget eller från webbutiker med hemleverans",
     description:
       "De bästa naturvinerna för nybörjare — tillgängliga, välbalanserade och handplockade av Naturvinstipset.",

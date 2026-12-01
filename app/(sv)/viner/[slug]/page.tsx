@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getWines, getRatings, combinedRating, getSettings } from "@/lib/blob";
+import { getWines, getRatings, combinedRating, getSettings, hasEditorialRating } from "@/lib/blob";
 import { StarDisplay } from "@/components/Stars";
 import RatingForm from "@/components/RatingForm";
 import LikeButton from "@/components/LikeButton";
@@ -26,9 +26,21 @@ function foodList(w: Wine): string {
 }
 
 /** Senaste gången pris och lager kontrollerades hos något säljställe. */
+/** Senaste kontroll av pris och lager som ISO-tid, för `<time dateTime>`. */
+function checkedAt(w: Wine): string | undefined {
+  return [w.sbCheckedAt, ...(w.offers ?? []).map((o) => o.lastSyncedAt)].filter((x): x is string => !!x && Number.isFinite(Date.parse(x))).sort().pop();
+}
+
 function checkedDate(w: Wine): string | undefined {
-  const d = [w.sbCheckedAt, ...(w.offers ?? []).map((o) => o.lastSyncedAt)].filter((x): x is string => !!x).sort().pop();
+  const d = checkedAt(w);
   return d ? new Date(d).toLocaleDateString("sv-SE", { day: "numeric", month: "long", year: "numeric" }) : undefined;
+}
+
+/** Varifrån betyget kommer: "Vårt betyg", "Vårt betyg och 3 besökarröster" eller "3 besökarröster". */
+function ratingSource(wine: Wine, votes: number): string {
+  const visitors = votes === 1 ? "en besökarröst" : `${votes} besökarröster`;
+  if (!hasEditorialRating(wine)) return visitors[0].toUpperCase() + visitors.slice(1);
+  return votes ? `Vårt betyg och ${visitors}` : "Vårt betyg";
 }
 
 /** "Fleurie 2024 – rött naturvin från Frankrike, 439 kr" */
@@ -115,17 +127,18 @@ export default async function WinePage({ params }: { params: Promise<{ slug: str
 
   // Producent, land och druvor länkar till sina egna sidor.
   const grapes = grapesOf(wine);
-  const specs: { label: string; value?: string; links?: { href: string; label: string }[] }[] = [
+  const specs: { label: string; value?: string; links?: { href: string; label: string }[]; dateTime?: string }[] = [
     { label: "Producent", value: wine.producer, links: wine.producer ? [{ href: `/producenter/${producerSlug(wine.producer)}`, label: producerName(wine.producer) }] : undefined },
     { label: "Land", value: wine.country, links: wine.country ? [{ href: `/land/${countrySlug(wine.country)}`, label: wine.country }] : undefined },
     { label: "Region", value: wine.region },
     { label: grapes.length > 1 ? "Druvor" : "Druva", value: wine.grape, links: grapes.length ? grapes.map((g) => ({ href: `/druvor/${grapeSlug(g)}`, label: g })) : undefined },
     { label: "Vintyp", value: wine.wineType },
     { label: "Årgång", value: wine.year },
+    { label: "Alkoholhalt", value: wine.alcohol ? `${String(wine.alcohol).replace(".", ",")} %` : undefined },
     { label: "Pris", value: wine.price ? `${wine.price} kr` : undefined },
     { label: "Systembolaget art.nr", value: articleNumber },
     { label: "Passar till", value: foodList(wine) ? foodList(wine)[0].toUpperCase() + foodList(wine).slice(1) : undefined },
-    { label: "Pris kontrollerat", value: checkedDate(wine) },
+    { label: "Pris kontrollerat", value: checkedDate(wine), dateTime: checkedAt(wine) },
   ].filter((s) => s.value);
   const food = foodList(wine);
 
@@ -192,8 +205,10 @@ export default async function WinePage({ params }: { params: Promise<{ slug: str
           <p className="text-xl font-bold mb-4">{wine.producer}{wine.year ? ` · ${wine.year}` : ""}</p>
 
           {score > 0 ? (
-            <div className="mb-6">
-              <StarDisplay rating={score} count={wineRatings.length} />
+            <div className="mb-6 flex items-center gap-2">
+              {/* Antalet visas bara när besökare har röstat; annars är det vårt eget betyg, inte "0 röster". */}
+              <StarDisplay rating={score} count={wineRatings.length || undefined} />
+              <span className="text-xs text-[var(--muted)]">{ratingSource(wine, wineRatings.length)}</span>
             </div>
           ) : null}
 
@@ -221,6 +236,8 @@ export default async function WinePage({ params }: { params: Promise<{ slug: str
                           <Link href={l.href} className="text-[var(--ink)] underline underline-offset-2 decoration-2 hover:text-[var(--accent)]">{l.label}</Link>
                         </span>
                       ))
+                    : s.dateTime
+                    ? <time dateTime={s.dateTime}>{s.value}</time>
                     : s.value}
                 </dd>
               </div>

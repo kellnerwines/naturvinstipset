@@ -9,6 +9,7 @@ import { ANSWER_PAGES, SITE, answer, answerPage, compassLink } from "@/lib/answe
 import { RETAILER_DISCLAIMER } from "@/lib/compass/links";
 import OwnImportBadge from "@/components/OwnImportBadge";
 import { SHOPS, shopCounts } from "@/lib/shops";
+import { ogImages } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: page.question,
     description: `${page.lead} Vinkompassens förslag bland naturviner på Systembolaget och från webbutiker med hemleverans, med pris och var du köper.`,
     alternates: { canonical: `/svar/${page.slug}` },
+    openGraph: { title: page.question, url: `https://www.naturvinstipset.se/svar/${page.slug}`, images: ogImages(page.question) },
   };
 }
 

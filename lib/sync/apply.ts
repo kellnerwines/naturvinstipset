@@ -17,6 +17,8 @@ export type FeedItem = {
   taxIncluded?: boolean;
   /** Svensk importör enligt butiken. Uppdateras på befintliga viner om den ändrats. */
   importer?: string;
+  /** Alkoholhalt i volymprocent (bara Systembolaget). */
+  alcohol?: number;
   /** Komplett vin att skapa om det inte redan finns. Saknas när sidan inte gick att läsa. */
   newWine?: Wine;
   /** Butikens beskrivning visar att produkten inte är vin (cider, blanddryck …): skapas inte, döljs om den finns. */
@@ -124,6 +126,8 @@ export function applySync(existing: Wine[], feeds: ShopFeed[], now: string): { w
         w = { ...w, systembolagetUrl: item.url }; fieldChanged = true;
       }
       if (feed.shop === SB) w = { ...w, sbCheckedAt: now };
+      // Alkoholhalten läses av från Systembolaget; den uppfinns aldrig.
+      if (feed.shop === SB && item.alcohol && w.alcohol !== item.alcohol && !isLocked(w, "alcohol")) { w = { ...w, alcohol: item.alcohol }; fieldChanged = true; }
       if (feed.shop === SB && (!w.shop || w.shop === SB) && item.price > 0 && String(item.price) !== w.price && !isLocked(w, "price")) {
         w = { ...w, price: String(item.price) }; fieldChanged = true;
       }

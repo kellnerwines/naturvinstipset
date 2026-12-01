@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ogImages } from "@/lib/seo";
 import Link from "next/link";
 import GuideSeo from "@/components/GuideSeo";
 import { notFound } from "next/navigation";
@@ -64,6 +65,7 @@ export async function generateMetadata({
       title: `${data.label} naturvin på Systembolaget eller från webbutiker med hemleverans`,
       description: data.description,
       url: `https://www.naturvinstipset.se/smakprofil/${profil}`,
+      images: ogImages(`${data.label} naturvin`, "På Systembolaget och med hemleverans"),
     },
   };
 }

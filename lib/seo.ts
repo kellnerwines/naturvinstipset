@@ -86,3 +86,9 @@ export const GUIDE_LINKS = [
   { href: "/basta-naturvin-for-nyborjare", label: "För nybörjare" },
   { href: "/basta-naturvin-till-mat", label: "Till mat" },
 ];
+
+/** Delningsbild med sidans rubrik (app/og), för listsidor utan egen bild. */
+export function ogImages(title: string, under?: string) {
+  const q = new URLSearchParams({ t: title, ...(under ? { u: under } : {}) });
+  return [{ url: `/og?${q}`, width: 1200, height: 630, alt: title }];
+}

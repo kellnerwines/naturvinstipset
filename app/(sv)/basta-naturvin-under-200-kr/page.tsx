@@ -4,6 +4,7 @@ import { getWines, getRatings } from "@/lib/blob";
 import { guideOrder } from "@/lib/guideOrder";
 import GuideWineList from "@/components/GuideWineList";
 import GuideSeo from "@/components/GuideSeo";
+import { ogImages } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
   description:
     "Vi har samlat de bästa naturvinerna under 200 kr på Systembolaget eller från webbutiker med hemleverans. Handplockade av Sveriges seriösaste naturvinsimportörer — med direktlänkar och smakparametrar.",
   openGraph: {
+    images: ogImages("Naturvin under 200 kr", "På Systembolaget och med hemleverans"),
     title: "Bästa naturvinet under 200 kr på Systembolaget eller från webbutiker med hemleverans",
     description:
       "De bästa naturvinerna under 200 kr på Systembolaget eller från webbutiker med hemleverans — handplockade med direktlänkar.",
