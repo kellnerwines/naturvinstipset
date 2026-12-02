@@ -7,7 +7,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getWines } from "@/lib/blob";
 import { dedupeHash, logClick } from "@/lib/clicks/db";
 import {
-  asSourcePage, campaignFor, compassState, deviceType, isBot, outboundUrl, referrerHost, safePath, shopSlug, swedishDay,
+  asSourcePage, campaignFor, compassState, deviceType, isAutomatedClick, outboundUrl, referrerHost, safePath, shopSlug, swedishDay,
 } from "@/lib/clicks/util";
 
 export const dynamic = "force-dynamic";
@@ -44,7 +44,13 @@ export async function GET(req: NextRequest, ctx: { params: { shop: string; slug:
       referrerHost: referrerHost(req.headers.get("referer")),
       compassState: source === "kompassen" ? compassState(sp.get("k")) : null,
       device: deviceType(ua),
-      bot: isBot(ua),
+      bot: isAutomatedClick({
+        ua,
+        referer: req.headers.get("referer"),
+        acceptLanguage: req.headers.get("accept-language"),
+        secFetchSite: req.headers.get("sec-fetch-site"),
+        secFetchMode: req.headers.get("sec-fetch-mode"),
+      }, req.headers.get("host") ?? req.nextUrl.host),
       dedupe: dedupeHash(ua, swedishDay(), wine.id),
     });
     // Vänta en kort stund så att loggningen hinner klart innan funktionen avslutas,

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  asSourcePage, buyRel, compassState, deviceType, goHref, isBot, outboundUrl, referrerHost, safePath, shopSlug,
+  asSourcePage, buyRel, compassState, deviceType, goHref, isAutomatedClick, isBot, outboundUrl, referrerHost, safePath, shopSlug,
 } from "./util";
 import { dedupeHash } from "./db";
 
@@ -36,6 +36,24 @@ describe("klickloggens hjälpfunktioner", () => {
     expect(deviceType(iphone)).toBe("mobil");
     expect(deviceType("Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X)")).toBe("surfplatta");
     expect(deviceType("Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15")).toBe("dator");
+  });
+
+  it("räknar bara klick från våra egna sidor", () => {
+    const ua = "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15";
+    const real = { ua, referer: "https://www.naturvinstipset.se/viner/x", acceptLanguage: "sv-SE,sv;q=0.9", secFetchSite: "same-origin", secFetchMode: "navigate" };
+    const host = "www.naturvinstipset.se";
+    expect(isAutomatedClick(real, host)).toBe(false);
+    // Äldre webbläsare utan Sec-Fetch: referrern avgör, med eller utan www.
+    expect(isAutomatedClick({ ...real, secFetchSite: null, secFetchMode: null, referer: "https://naturvinstipset.se/" }, host)).toBe(false);
+    // Referrern borttagen av ett tillägg, men Sec-Fetch-Site visar att klicket kom från oss.
+    expect(isAutomatedClick({ ...real, referer: null }, host)).toBe(false);
+    // Robot med webbläsar-user-agent: ingen referrer och inga Sec-Fetch-huvuden.
+    expect(isAutomatedClick({ ...real, referer: null, secFetchSite: null, secFetchMode: null }, host)).toBe(true);
+    expect(isAutomatedClick({ ...real, acceptLanguage: null }, host)).toBe(true);
+    expect(isAutomatedClick({ ...real, secFetchSite: "cross-site", referer: "https://chatgpt.com/" }, host)).toBe(true);
+    expect(isAutomatedClick({ ...real, secFetchMode: "no-cors" }, host)).toBe(true);
+    expect(isAutomatedClick({ ...real, ua: "python-requests/2.31" }, host)).toBe(true);
+    expect(isAutomatedClick({ ...real, ua: "Mozilla/5.0 HeadlessChrome/120.0" }, host)).toBe(true);
   });
 
   it("sparar ingen persondata", () => {
