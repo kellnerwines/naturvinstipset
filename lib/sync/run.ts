@@ -7,6 +7,7 @@ import { applySync, type ShopReport } from "./apply";
 import { flaskvisFeed, justWineFeed, philipsonFeed, societeCacheeFeed, vinNaturFeed, wineTradeFeed } from "./feeds";
 import { fillFoodCategories } from "./food";
 import { systembolagetFeed } from "./systembolaget";
+import { changedWineUrls, submitToIndexNow } from "../indexnow";
 
 export type SyncLogEntry = {
   startedAt: string;
@@ -77,6 +78,8 @@ export async function runSync(opts: { trigger: "cron" | "admin"; dryRun?: boolea
   if (!opts.dryRun && changed) {
     backup = await backupWines("synk");
     await saveWines(wines);
+    const indexNow = await submitToIndexNow(changedWineUrls(reports));
+    if (indexNow) alerts.push(indexNow);
   }
 
   const entry: SyncLogEntry = {

@@ -299,7 +299,7 @@ export default async function AboutUsPage() {
                 ? ["var(--wine-vitt)", "Labelled links", "We may receive compensation from online shops when you buy through our links. Those links are labelled, and the compensation does not affect the ranking."]
                 : ["var(--wine-vitt)", "No compensation from the shops", "Neither Systembolaget nor the online shops pay us. If that changes it will say so here, and the links to that shop will be labelled."],
               ["var(--accent)", "Own import is always labelled", "The site is run by Simon and Stefan of the wine importer Kellner & Kellner. Their wines are labelled \"Egen import\" (own import) and get no priority in the compass or in the Top 100."],
-              ["var(--ink)", "Clicks counted without cookies", "We count how many people click through to each shop, without cookies and without storing IP addresses."],
+              ["var(--ink)", "Clicks counted without cookies", "We count how many people click through to each shop, without cookies and without storing IP addresses. Page views are counted with Vercel Analytics, also without cookies."],
             ].map(([color, title, text]) => (
               <div key={title} className={`${card} p-6`}>
                 <div className="w-[34px] h-[34px] rounded-full border-[3px] border-[var(--ink)] mb-4" style={{ background: color }} />

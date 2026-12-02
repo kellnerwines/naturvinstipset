@@ -297,7 +297,7 @@ export default async function OmOssPage() {
                 ? ["var(--wine-vitt)", "Märkta länkar", "Vi kan få ersättning från webbutiker när du köper via våra länkar. De länkarna är märkta, och ersättningen påverkar inte rankningen."]
                 : ["var(--wine-vitt)", "Ingen ersättning från butikerna", "Varken Systembolaget eller webbutikerna betalar oss. Om det ändras står det här, och länkarna till den butiken märks."],
               ["var(--accent)", "Egen import märks alltid", "Sajten drivs av Simon och Stefan på vinimporten Kellner & Kellner. Deras viner märks \"Egen import\" och får ingen förtur i kompassen eller i Topp 100."],
-              ["var(--ink)", "Klick räknas utan kakor", "Vi räknar hur många som klickar vidare till varje butik, utan kakor och utan att spara IP-adresser."],
+              ["var(--ink)", "Klick räknas utan kakor", "Vi räknar hur många som klickar vidare till varje butik, utan kakor och utan att spara IP-adresser. Sidvisningar räknas med Vercel Analytics, också utan kakor."],
             ].map(([color, title, text]) => (
               <div key={title} className={`${card} p-6`}>
                 <div className="w-[34px] h-[34px] rounded-full border-[3px] border-[var(--ink)] mb-4" style={{ background: color }} />
