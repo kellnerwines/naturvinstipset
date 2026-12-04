@@ -227,5 +227,93 @@
     "imageUrl": "/uploads/blogg/naturvin-till-svamp.jpg",
     "imageCredit": "Nick Grappone på Unsplash",
     "imageCreditUrl": "https://unsplash.com/photos/3U2J1dADs2Y"
+  },
+  {
+    "id": "data-champagne-prosecco-och-cava-i-siffror",
+    "slug": "champagne-prosecco-och-cava-i-siffror",
+    "title": "Champagnen har tappat en fjärdedel och prosecco en tredjedel",
+    "excerpt": "Nyårsbubblet är på väg in i korgarna. Men sett över fem år köper svenskarna allt mindre prosecco och champagne på Systembolaget. Så här ser siffrorna ut.",
+    "content": "Nyårsbubblet är på väg in i korgarna. Men sett över fem år köper svenskarna allt mindre av det.\n\nDet visar Systembolagets försäljning per artikel, som vi har gått igenom för åren 2021 till 2025. [Alla siffror finns på vår datasida](https://www.naturvinstipset.se/siffror).\n\n## Prosecco tappar mest\n\n2021 såldes 6,9 miljoner liter prosecco på Systembolaget. 2025 var det 4,6 miljoner. Det är en minskning med 34 procent, och den har pågått varje år.\n\n## Champagnen har stannat av\n\nChampagnen gick från 2,4 till 1,8 miljoner liter mellan 2021 och 2025, minus 24 procent. Men det sista året ökade den lite, med en halv procent, medan vinet i stort minskade nästan 4 procent.\n\n## Cava gick upp och ner\n\nCava ökade två år i rad och nådde 8,0 miljoner liter 2023. Sedan dess har den minskat, och 2025 föll den 13 procent. Ändå säljs det 5 procent mer cava än 2021, som enda av de tre.\n\n## Bubblet som helhet står still\n\nMousserande vin totalt har nästan inte rört sig: 24,6 miljoner liter 2021 och 24,3 miljoner 2025. Det är den färg som klarat sig bäst, när rött vin minskade 15 procent under samma tid.\n\nVill du ha något annat än det vanliga i glaset på nyår finns det naturvin med bubbel, från pét nat till champagne. Här nedanför är det som finns i lager just nu.",
+    "publishedAt": "2026-12-10",
+    "published": true,
+    "wineQuery": {
+      "farg": "bubbel"
+    },
+    "wineHeading": "Naturvin med bubbel just nu",
+    "imageUrl": "/uploads/blogg/champagne-prosecco-och-cava-i-siffror.jpg",
+    "imageCredit": "Antonio Borrillo på Wikimedia Commons",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Champagne_glasses.JPG"
+  },
+  {
+    "id": "data-svenskarna-koper-mindre-vin",
+    "slug": "svenskarna-koper-mindre-vin",
+    "title": "Svenskarna köper mindre vin för varje år",
+    "excerpt": "Vinförsäljningen på Systembolaget har minskat varje år sedan 2021, sammanlagt med 9 procent. Rött vin tappar mest. Alkoholfritt vin är det som växer.",
+    "content": "Januari är månaden då många tar en paus från alkoholen. Men svenskarna har dragit ner på vinet under flera år, inte bara efter jul.\n\n## Minus 9 procent på fem år\n\n2021 sålde Systembolaget 216,5 miljoner liter vin. 2025 var det 196,8 miljoner. Försäljningen har minskat varje år, och det sista året med 3,7 procent. Här räknar vi rött, vitt, rosé och mousserande. [Alla siffror finns på vår datasida](https://www.naturvinstipset.se/siffror).\n\n## Det röda vinet tappar mest\n\nRött vin har minskat från 101,7 till 86,4 miljoner liter, minus 15 procent. Vitt vin har bara minskat 4 procent och mousserande 1 procent. Rosévinet har minskat 9 procent.\n\n## Alkoholfritt vin växer\n\nUnder samma tid har det alkoholfria vinet ökat med 28 procent, från 1,3 till 1,7 miljoner liter. Det är fortfarande litet jämfört med vinet med alkohol, men det är den kategori som växer.\n\n## Fler viner att välja på\n\nSamtidigt har utbudet blivit större. 2021 såldes 15 281 olika vinartiklar på Systembolaget, 2025 var det 16 932. Svenskarna köper alltså mindre vin, men väljer bland fler.\n\n## Samma sak i världen\n\nEnligt den internationella vinorganisationen OIV minskade vinkonsumtionen i världen med 2,7 procent 2025, och den är 14 procent lägre än 2018. [Läs mer om vinet i världen](https://www.naturvinstipset.se/siffror#varlden).\n\nMindre men bättre, kanske. Det är i alla fall ett gott skäl att välja flaskan med omsorg.",
+    "publishedAt": "2027-01-14",
+    "published": true,
+    "imageUrl": "/uploads/blogg/svenskarna-koper-mindre-vin.jpg",
+    "imageCredit": "Dmitry G på Wikimedia Commons",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:EU-SE-Stockholm-KK-Systemolaget.JPG"
+  },
+  {
+    "id": "data-den-typiska-vinflaskan-kostar-109-kronor",
+    "slug": "den-typiska-vinflaskan-kostar-109-kronor",
+    "title": "Den typiska vinflaskan kostar 109 kronor",
+    "excerpt": "Tre av fyra liter vin som säljs på Systembolaget kostar under 100 kronor räknat per flaska. Bara en liten del kostar över 200. Så här ser prisbilden ut.",
+    "content": "Vad kostar egentligen vinet som svenskarna köper? Vi har räknat på Systembolagets försäljning per artikel för 2025.\n\n## 109 kronor för en vanlig flaska\n\nDen typiska vinflaskan på 75 centiliter kostar 109 kronor. Hälften av allt vin som säljs i den storleken är billigare än så. Mellan 2021 och 2023 låg samma mittenpris på 99 kronor.\n\n## Tre av fyra liter under hundralappen\n\nRäknar man om alla förpackningar till en flaska, så att boxar och flaskor går att jämföra, säljs 76 procent av allt vin för under 100 kronor per 75 centiliter. Snittet är 89 kronor. Boxvinet, som står för hälften av allt vin, kostar i snitt 61 kronor räknat per 75 centiliter, mot 129 kronor för vin i vanlig flaska.\n\n## Den dyra delen är liten\n\nBara 6,9 procent av vinet i vanlig flaska kostar 200 kronor eller mer. Det är ändå mer än 2021, då andelen var 5,2 procent.\n\n## Frankrike tar en fjärdedel av pengarna\n\nFranskt vin står för 18 procent av litrarna men ungefär en fjärdedel av pengarna, eftersom det är dyrare i snitt. Sammanlagt lade svenskarna uppskattningsvis 23,5 miljarder kronor på vin på Systembolaget 2025. [Se hur vi har räknat](https://www.naturvinstipset.se/siffror#pris).\n\nNaturvin hamnar sällan i den billigaste delen, men det finns bra flaskor under 200 kronor. Här nedanför är några som finns just nu.",
+    "publishedAt": "2027-02-25",
+    "published": true,
+    "wineQuery": {
+      "budget": "199"
+    },
+    "wineHeading": "Naturvin under 200 kronor just nu",
+    "imageUrl": "/uploads/blogg/den-typiska-vinflaskan-kostar-109-kronor.jpg",
+    "imageCredit": "MichaelGG på Wikimedia Commons",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:A_4_Litre_Cask_of_Australian_White_Wine.jpg"
+  },
+  {
+    "id": "data-vinlanderna-som-vaxer-och-tappar",
+    "slug": "vinlanderna-som-vaxer-och-tappar",
+    "title": "Tyskland och Österrike växer – Italien och USA tappar",
+    "excerpt": "Tyskt och österrikiskt vin har ökat med en fjärdedel sedan 2021, medan italienskt vin minskat 13 procent och amerikanskt nästan 30. Så har vinländerna förändrats på Systembolaget.",
+    "content": "Vinet på Systembolaget har minskat med 9 procent sedan 2021. Men länderna har gått åt helt olika håll.\n\n## Tyskland och Österrike växer\n\nTyskt vin har ökat från 8,2 till 10,2 miljoner liter mellan 2021 och 2025, plus 24 procent. Mest har Pfalz ökat, med 68 procent. Österrikiskt vin har ökat ungefär lika mycket, med 25 procent, även om volymen är mindre: 2,0 miljoner liter 2025.\n\n## Frankrike vände uppåt\n\nFranskt vin stod still i flera år, men ökade med 6,9 procent 2025. Frankrike står nu för 18 procent av allt vin som säljs, mot 16 procent för två år sedan. Bordeaux och Loiredalen ökade båda mer än 15 procent det sista året.\n\n## Italien är störst men minskar\n\nItalien är fortfarande det största vinlandet på Systembolaget, med en fjärdedel av allt vin. Men det italienska vinet har minskat med 13 procent sedan 2021. Venetien har tappat 39 procent.\n\n## USA rasade det sista året\n\nAmerikanskt vin minskade med 23 procent bara under 2025, från 11,2 till 8,6 miljoner liter. Argentinskt vin har mer än halverats sedan 2021.\n\nVill du gräva själv kan du klicka dig fram per land, färg och prisklass på [vår datasida](https://www.naturvinstipset.se/siffror#utforska). Här nedanför är naturvinerna från Österrike som finns just nu.",
+    "publishedAt": "2027-03-25",
+    "published": true,
+    "wineQuery": {
+      "land": "Österrike"
+    },
+    "wineHeading": "Naturvin från Österrike just nu",
+    "imageUrl": "/uploads/blogg/vinlanderna-som-vaxer-och-tappar.jpg",
+    "imageCredit": "jay8085 på Wikimedia Commons, CC BY 2.0",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Terraced_Wachau_vineyards_along_the_Danube.jpg"
+  },
+  {
+    "id": "data-det-ekologiska-vinet-minskar",
+    "slug": "det-ekologiska-vinet-minskar",
+    "title": "Det ekologiska vinet minskar",
+    "excerpt": "En fjärdedel av vinet på Systembolaget är ekologiskt märkt. Andelen stod still i flera år, men nu minskar den. Det ekologiska vinet har tappat 16 procent sedan 2021.",
+    "content": "Ekologiskt vin har länge setts som en självklar framtid. Men på Systembolaget går det åt andra hållet.\n\n## Minus 16 procent på fem år\n\n2021 såldes 56,4 miljoner liter ekologiskt märkt vin på Systembolaget. 2025 var det 47,3 miljoner. Det är en minskning med 16 procent, nästan dubbelt så mycket som vinet i stort. Bara det sista året minskade det ekologiska vinet med 8 procent. [Alla siffror finns på vår datasida](https://www.naturvinstipset.se/siffror).\n\n## Andelen stod still och föll sedan\n\nMellan 2021 och 2023 låg andelen ekologiskt vin stilla på 26 procent. 2024 föll den till 25 procent och 2025 till 24 procent.\n\n## Annorlunda i andra länder\n\nUtanför Sverige ser det olika ut. Enligt analysföretaget IWSR har ekologiskt vin ökat i volym med 14 procent om året i Australien mellan 2019 och 2024, men bara med någon procent om året i Kanada och Storbritannien.\n\n## Ekologiskt och naturvin\n\nEkologisk märkning gäller hur druvorna odlas. Naturvin handlar också om vad som händer i källaren, och har ingen egen märkning i Sverige. Därför går naturvinet inte att se som en egen grupp i Systembolagets statistik.\n\nVill du veta vilka av våra viner som finns på Systembolaget kan du [filtrera på butik i Vinkompassen](https://www.naturvinstipset.se/?butik=systembolaget).",
+    "publishedAt": "2027-04-22",
+    "published": true,
+    "imageUrl": "/uploads/blogg/det-ekologiska-vinet-minskar.jpg",
+    "imageCredit": "Bryce Edwards på Wikimedia Commons, CC BY 2.0",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Grgich_Hills_vineyards.jpg"
+  },
+  {
+    "id": "data-naturvinet-pa-systembolaget-i-siffror",
+    "slug": "naturvinet-pa-systembolaget-i-siffror",
+    "title": "Naturvinet på Systembolaget växer – men är fortfarande litet",
+    "excerpt": "Naturvinerna på Systembolaget som vi kan räkna ökade med 23 procent 2025, medan vinet i stort minskade. De är ändå bara en halv promille av försäljningen.",
+    "content": "Det finns ingen officiell statistik över naturvin i Sverige. Systembolaget har ingen kategori för det. Men det går att räkna på de naturviner som finns där.\n\n## Det vi har räknat\n\nVi har parat ihop 90 av naturvinerna på vår lista med Systembolagets försäljning per artikel. Tillsammans sålde de 95 790 liter 2025. Det är 23 procent mer än året innan, medan vinet i stort minskade med 3,7 procent. Siffran är en nedre gräns, eftersom det finns fler naturviner på Systembolaget än de vi har räknat.\n\n## En halv promille\n\nTrots ökningen är det en mycket liten del av allt vin: ungefär 0,05 procent, eller en halv promille. Naturvin som säljs i webbutiker och på restauranger finns inte med i Systembolagets siffror.\n\n## Vinerna som säljer mest\n\nMest av naturvinerna sålde Grüner Veltliner från [Arndorfer](https://www.naturvinstipset.se/producenter/arndorfer) i Österrike, 33 289 liter 2025. Det är mer än tre gånger så mycket som 2021. Tvåa var Vin de Soda från [Scheuermann](https://www.naturvinstipset.se/producenter/scheuermann) i Tyskland, och trea [Casa de Sarmento Branco Bruto](https://www.naturvinstipset.se/viner/casa-de-sarmento-branco-bruto-2021) från Bairrada i Portugal, som kom till Systembolaget 2025.\n\n## Jura och Loire växer\n\nTvå franska regioner som många naturvinsdrickare känner väl har ökat på Systembolaget. Vin från Jura har gått från 0,09 till 0,35 miljoner liter mellan 2021 och 2025, och Loiredalen har ökat 21 procent.\n\n## Samma sak utomlands\n\nAnalysföretaget IWSR rankar naturvin som den största möjligheten bland hållbara och alternativa viner i fem stora vinmarknader. [Alla siffror finns på vår datasida](https://www.naturvinstipset.se/siffror#naturvin).\n\nHär nedanför är naturvinerna som finns på Systembolaget just nu.",
+    "publishedAt": "2027-05-20",
+    "published": true,
+    "wineQuery": {
+      "butik": "systembolaget"
+    },
+    "wineHeading": "Naturvin på Systembolaget just nu",
+    "imageUrl": "/uploads/blogg/naturvinet-pa-systembolaget-i-siffror.jpg",
+    "imageCredit": "Espirat på Wikimedia Commons, CC BY-SA 4.0",
+    "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Le_vignoble_d%27Arbois.jpg"
   }
 ]
