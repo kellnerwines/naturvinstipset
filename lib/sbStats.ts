@@ -20,6 +20,7 @@ export type SbData = {
   bottle: { median: number; over200: number; over300: number }[];
   top: { name: string; producer: string; country: string; package: string; liters: number }[];
   champagne: Pair;
+  styles: { name: string; liters: Pair }[];
   glogg: Pair;
   alcoholFreeWine: Pair;
   cube: { countries: string[]; types: string[]; packages: string[]; bands: number[]; rows: number[][] };
@@ -67,6 +68,7 @@ export function sbStats(d: SbData = raw as unknown as SbData) {
     ...d,
     change: change(total),
     types: withChange(d.types),
+    styles: d.styles.map((x) => ({ ...x, change: change(x.liters) })),
     countries: withChange(d.countries),
     regions: withChange(d.regions),
     packaging: withChange(d.packaging),

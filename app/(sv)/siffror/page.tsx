@@ -146,7 +146,9 @@ export default function NumbersPage() {
   add(sb.bib && { topic: "Stil och förpackning", source: "Systembolaget", href: "#forpackning", big: pct(sb.bib.share[1]), text: `av vinet säljs i bag-in-box, mot ${pct(sb.bib.share[0])} året innan. Boxvinet minskade ${unsigned(sb.bib.change)}.` });
   add({ topic: "Stil och förpackning", source: "Systembolaget", href: "#farg", big: pct(sb.organicShare[1]), text: `av vinet är ekologiskt märkt, mot ${pct(sb.organicShare[0])} året innan.` });
   add(sb.alcoholFreeWine[0] > 0 && { topic: "Stil och förpackning", source: "Systembolaget", href: "#farg", big: delta(rel(sb.alcoholFreeWine)), text: `för alkoholfritt vin, till ${liters(sb.alcoholFreeWine[1])}, medan vinet med alkohol ${sb.change < 0 ? "minskade" : "ökade"}.` });
-  add(sb.champagne[0] > 0 && { topic: "Stil och förpackning", source: "Systembolaget", href: "#farg", big: delta(rel(sb.champagne)), text: `för champagne. Glöggen ${sb.glogg[1] < sb.glogg[0] ? "minskade" : "ökade"} ${unsigned(rel(sb.glogg))}.` });
+  const style = (n: string) => sb.styles.find((x) => x.name === n);
+  const [champ, prosecco] = [style("Champagne"), style("Prosecco")];
+  add(champ && prosecco && { topic: "Stil och förpackning", source: "Systembolaget", href: "#farg", big: delta(prosecco.change), text: `för prosecco, medan champagnen ${champ.change >= 0 ? "ökade" : "minskade"} ${unsigned(champ.change)}. Glöggen ${sb.glogg[1] < sb.glogg[0] ? "minskade" : "ökade"} ${unsigned(rel(sb.glogg))}.` });
   add(sb.natural.liters[0] > 0 && { topic: "Naturvin", source: "Systembolaget", href: "#naturvin", big: delta(naturalChange), text: `för de naturviner på Systembolaget som vi har kunnat räkna, medan allt vin ${sb.change < 0 ? "minskade" : "ökade"} ${unsigned(sb.change)}.` });
   add({ topic: "Naturvin", source: "Systembolaget", href: "#naturvin", big: pctFine(sb.naturalShare), text: `av vinförsäljningen på Systembolaget är naturvin som vi kan mäta, ${liters(sb.natural.liters[1])}. Det verkliga talet är högre, eftersom Systembolaget inte märker naturvin.` });
 
@@ -211,10 +213,10 @@ export default function NumbersPage() {
           <Lead>Sålda liter per artikel, sammanräknat. Vin är här rött, vitt, rosé och mousserande. Restauranger, webbutiker och resandeinförsel finns inte med.</Lead>
 
           <H3 id="farg">Färger och stilar</H3>
-          <Lead>Förändringen i sålda liter från {y0} till {y1}. Allt vin tillsammans: {delta(sb.change)}.</Lead>
+          <Lead>Förändringen i sålda liter från {y0} till {y1}. Allt vin tillsammans: {delta(sb.change)}. Stilarna som prosecco och amarone är sökta på artikelns namn eller region.</Lead>
           <DivergingBars rows={[
             ...sb.types.map((t) => ({ label: t.name, value: t.change, tip: `${t.name}: ${liters(t.liters[1])} ${y1}, ${pctFine(t.share)} av allt vin, ${delta(t.change)}` })),
-            { label: "Champagne", value: rel(sb.champagne), tip: `Champagne: ${liters(sb.champagne[1])} ${y1}, ${delta(rel(sb.champagne))}` },
+            ...sb.styles.map((x) => ({ label: x.name, value: x.change, tip: `${x.name}: ${liters(x.liters[1])} ${y1}, ${delta(x.change)}` })),
             { label: "Ekologiskt", value: rel(sb.organic), tip: `Ekologiskt märkt vin: ${liters(sb.organic[1])} ${y1}, ${pct(sb.organicShare[1])} av allt vin` },
             { label: "Alkoholfritt vin", value: rel(sb.alcoholFreeWine), tip: `Alkoholfritt vin: ${liters(sb.alcoholFreeWine[1])} ${y1}` },
             { label: "Glögg", value: rel(sb.glogg), tip: `Glögg och glühwein: ${liters(sb.glogg[1])} ${y1}` },

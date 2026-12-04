@@ -107,6 +107,14 @@ def main(old_path, new_path):
         "top": [{"name": r["Namn"], "producer": r["Producentnamn"], "country": r["Land"], "package": r["Buteljtyp"], "liters": round(r["Försäljning i liter"])}
                 for r in sorted(wine[1], key=lambda r: -(r["Försäljning i liter"] or 0))[:10]],
         "champagne": pair(lambda i: liters(rubrik(data[i], "CHAMPAGNE"))),
+        # Stilar som syns i vindebatten, sökta på namn, region eller rubrik.
+        "styles": [{"name": name, "liters": pair(lambda i, test=test: liters([r for r in data[i] if test(r)]))} for name, test in [
+            ("Champagne", lambda r: (r["Rubrik"] or "").upper().startswith("CHAMPAGNE")),
+            ("Prosecco", lambda r: "prosecco" in f"{r['Namn']} {r['Kvittonamn']} {r['Region']}".lower()),
+            ("Cava", lambda r: r["Region"] == "Cava" or "cava" in (r["Namn"] or "").lower()),
+            ("Amarone", lambda r: "amarone" in f"{r['Namn']} {r['Kvittonamn']}".lower()),
+            ("Portvin", lambda r: r["Land"] == "Portugal" and re.search(r"port", r["Rubrik"] or "", re.I)),
+        ]],
         "glogg": pair(lambda i: liters(rubrik(data[i], "GLÖGG"))),
         "alcoholFreeWine": pair(lambda i: liters(alcohol_free(data[i]))),
         "cube": {
