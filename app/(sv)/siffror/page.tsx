@@ -1,31 +1,31 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { getWines } from "@/lib/blob";
 import JsonLd from "@/components/JsonLd";
+import { ALL, BarList, CompareBars, DivergingBars, NATURAL } from "@/components/siffror/Charts";
+import CsvButton from "@/components/siffror/CsvButton";
+import Explorer from "@/components/siffror/Explorer";
+import Insights, { type Insight } from "@/components/siffror/Insights";
 import { breadcrumbJsonLd, ogImages, publisherRef, SITE } from "@/lib/seo";
-import { shopSlug } from "@/lib/shops";
-import { MIN_ROW, numbers, type Row, type Summary, type Value } from "@/lib/siffror";
-import { MIN_MOVER_LITERS, sbStats, type SbStats } from "@/lib/sbStats";
+import { change, MIN_MOVER_LITERS, sbStats } from "@/lib/sbStats";
 
 /*
-  Vin i siffror: vad datan bakom Naturvinstipset visar om naturvinet som går att köpa i Sverige, och vad
-  Systembolagets försäljningsstatistik visar om vinet i stort, för den som skriver om vin. Naturvinsdelen
-  räknas ur de publicerade vinerna när sidan visas, Systembolagsdelen ur data/systembolaget-statistik.json.
-  Inga siffror är handskrivna. Fritt att använda; vi ber bara att källan nämns.
+  Vin i siffror: vad som säljs i Sverige, för den som skriver om vin. Underlaget är Systembolagets
+  försäljning per artikel för hela vinsortimentet (data/systembolaget-statistik.json, framtagen med
+  scripts/systembolaget-statistik.py), inte Naturvinstipsets eget urval, som är handplockat och inte
+  säger något om marknaden. Naturvinet redovisas bara där det går att mäta: viner från vår lista som
+  säljs på Systembolaget, som en nedre gräns. Inga siffror är handskrivna.
 */
 
-export const dynamic = "force-dynamic";
-
 const TITLE = "Vin i siffror";
-const DESCRIPTION = "Naturvinet i Sverige i siffror, och vad Systembolagets försäljning säger om vintrenderna: priser, länder, regioner, druvor och förpackningar. Fritt att använda.";
+const DESCRIPTION = "Vad svenskarna köper för vin: försäljningen på Systembolaget per färg, land, region, prisklass och förpackning, och var naturvinet står. Diagram, tabeller och data att ladda ner. Fritt att använda.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/siffror" },
   openGraph: {
-    images: ogImages(TITLE, "Naturvin och vintrender i Sverige"),
+    images: ogImages(TITLE, "Vintrender i Sverige, ur Systembolagets försäljning"),
     title: `${TITLE} – Naturvinstipset`,
     description: DESCRIPTION,
     url: `${SITE}/siffror`,
@@ -37,33 +37,20 @@ const kr = (x: number) => `${f(Math.round(x))} kr`;
 const pct = (x: number) => `${Math.round(x * 100)} %`;
 /** +5,5 % eller −3,7 % */
 const delta = (x: number) => `${x >= 0 ? "+" : "−"}${Math.abs(x * 100).toLocaleString("sv-SE", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} %`;
+const unsigned = (x: number) => delta(x).replace(/^[+−]/, "");
 /** 196,8 miljoner liter, 95 790 liter */
 const liters = (x: number) => (x >= 1_000_000 ? `${(x / 1_000_000).toLocaleString("sv-SE", { maximumFractionDigits: 1 })} miljoner liter` : `${f(x)} liter`);
+const billions = (x: number) => `${(x / 1e9).toLocaleString("sv-SE", { maximumFractionDigits: 1 })} mdr kr`;
 const pctFine = (x: number) => `${(x * 100).toLocaleString("sv-SE", { maximumFractionDigits: x < 0.01 ? 2 : 1 })} %`;
 const date = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("sv-SE", { day: "numeric", month: "long", year: "numeric" });
-/** "Orange" → "orangevin", "Pét Nat" → "pét nat" */
-const typeNoun = (t: string) => ({ Rött: "rött vin", Vitt: "vitt vin", Rosé: "rosévin", Orange: "orangevin", Mousserande: "mousserande vin", "Pét Nat": "pét nat" })[t] ?? t.toLowerCase();
+const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
 const link = "underline underline-offset-2 decoration-2 hover:text-[var(--accent)]";
 
-function WineLink({ x }: { x: Value }) {
-  const year = x.w.year && x.w.year !== "NV" ? ` ${x.w.year}` : "";
-  return <Link href={`/viner/${x.w.slug}`} className={link}>{x.w.producer}, {x.w.name}{year}</Link>;
-}
-
-function Price({ s }: { s: Summary | null }) {
-  if (!s) return <>–</>;
-  return (
-    <>
-      <span className="font-semibold whitespace-nowrap">{kr(s.median)}</span>
-      {s.n > 1 && <span className="block text-xs text-[var(--muted)] whitespace-nowrap">{f(s.min)}–{f(s.max)}</span>}
-    </>
-  );
-}
-
 function Table({ head, children }: { head: string[]; children: ReactNode }) {
   return (
-    <div className="mt-5 overflow-x-auto border-2 border-[var(--ink)] bg-[var(--paper)]">
+    <div className="mt-3 overflow-x-auto border-2 border-[var(--ink)] bg-[var(--paper)]">
       <table className="w-full min-w-[30rem] text-sm">
         <thead>
           <tr className="text-left border-b-2 border-[var(--ink)]">
@@ -76,291 +63,15 @@ function Table({ head, children }: { head: string[]; children: ReactNode }) {
   );
 }
 
-function RowsTable({ rows, label, href }: { rows: Row[]; label: string; href?: (r: Row) => string | undefined }) {
+/** Tabellen bakom ett diagram, hopfälld så att sidan går att skumma. */
+function AsTable({ children, label = "Visa som tabell" }: { children: ReactNode; label?: string }) {
   return (
-    <Table head={[label, "Viner", "Andel", "Mittenpris"]}>
-      {rows.map((r) => {
-        const to = href?.(r);
-        return (
-          <tr key={`${r.name}|${r.sub ?? ""}`} className="border-b border-[var(--rule-xs)] last:border-0 align-top">
-            <td className="p-3 font-semibold">
-              {to ? <Link href={to} className={link}>{r.name}</Link> : r.name}
-              {r.sub && <span className="block text-xs font-normal text-[var(--muted)]">{r.sub}</span>}
-            </td>
-            <td className="p-3">{r.count}</td>
-            <td className="p-3 whitespace-nowrap">{pct(r.share)}</td>
-            <td className="p-3"><Price s={r.price} /></td>
-          </tr>
-        );
-      })}
-    </Table>
-  );
-}
-
-function Facts({ facts }: { facts: { big: string; text: ReactNode }[] }) {
-  return (
-    <div className="mt-6 grid gap-4 sm:grid-cols-2">
-      {facts.map((x) => (
-        <div key={x.big} className="border-2 border-[var(--ink)] bg-[var(--paper)] p-6">
-          <p className="font-[family-name:var(--font-display)] font-black uppercase text-5xl leading-none text-[var(--ink)] break-words">{x.big}</p>
-          <p className="text-[var(--muted)] leading-relaxed mt-3">{x.text}</p>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function H2({ children }: { children: ReactNode }) {
-  return <h2 className="text-3xl md:text-4xl mt-16">{children}</h2>;
-}
-
-function Lead({ children }: { children: ReactNode }) {
-  return <p className="text-[var(--muted)] leading-relaxed mt-2">{children}</p>;
-}
-
-export default async function NumbersPage() {
-  const n = numbers(await getWines());
-  const sb = sbStats();
-  const [c1, c2, c3] = n.countries;
-  const [g1, g2, g3] = n.grapes;
-  const [r1, r2] = n.regions;
-  const top = n.producers[0];
-
-  const dearC = n.dearestCountry;
-
-  const facts: { big: string; text: ReactNode }[] = [];
-  if (n.count) {
-    facts.push({
-      big: pct(n.web.share),
-      text: <>av naturvinerna går bara att köpa med hemleverans från en webbutik. På Systembolaget finns {n.sb.count} av {n.count}.{n.sb.price && n.web.price ? ` Mittenpriset är ${kr(n.sb.price.median)} på Systembolaget och ${kr(n.web.price.median)} hos webbutikerna.` : ""}</>,
-    });
-  }
-  if (n.price) {
-    facts.push({
-      big: kr(n.price.median),
-      text: <>är mittenpriset för en flaska naturvin i Sverige. {n.under(200)} av {n.priced} viner kostar under 200 kr och {n.under(300)} under 300 kr.</>,
-    });
-  }
-  if (c1) {
-    facts.push({
-      big: pct(c1.share),
-      text: <>av vinerna kommer från <Link href={`/land/${c1.slug}`} className={link}>{c1.name}</Link>{c2 ? <>. Därefter {c2.name} med {pct(c2.share)}{c3 ? <> och {c3.name} med {pct(c3.share)}</> : null}</> : null}. Totalt {n.countries.length} länder.</>,
-    });
-  }
-  if (g1) {
-    facts.push({
-      big: g1.name,
-      text: <>är den vanligaste druvan, i {g1.count} viner.{g2 && g3 ? <> Sedan kommer {g2.name} ({g2.count}) och {g3.name} ({g3.count}). Vi har hittat {n.grapes.length} olika druvor.</> : null}</>,
-    });
-  }
-  if (n.dearestType && n.cheapestType && n.dearestType !== n.cheapestType) {
-    facts.push({
-      big: kr(n.dearestType.price!.median),
-      text: <>är mittenpriset för {typeNoun(n.dearestType.name)}, den dyraste stilen. Billigast är {typeNoun(n.cheapestType.name)} med {kr(n.cheapestType.price!.median)}.</>,
-    });
-  }
-  if (n.cheapestCountry && dearC && n.cheapestCountry !== dearC) {
-    facts.push({
-      big: kr(n.cheapestCountry.price!.median),
-      text: <>är mittenpriset för naturvin från {n.cheapestCountry.name}, lägst bland länderna med minst {MIN_ROW} viner. Högst är {dearC.name} med {kr(dearC.price!.median)}.{dearC.top && dearC.top.count > dearC.count / 2 ? ` Där kommer ${dearC.top.count} av ${dearC.count} viner från samma producent, ${dearC.top.name}.` : ""}</>,
-    });
-  }
-  if (n.blends.withGrapes) {
-    facts.push({
-      big: pct(n.blends.single / n.blends.withGrapes),
-      text: <>av vinerna där vi vet druvorna är gjorda på en enda druva. {n.blends.blends} är blandningar.</>,
-    });
-  }
-  if (n.commonYear) {
-    facts.push({
-      big: n.commonYear.year,
-      text: <>är den vanligaste årgången, med {n.commonYear.count} viner. {n.nonVintage} viner har ingen årgång angiven.{n.oldest ? <> Äldst är <WineLink x={{ w: n.oldest, v: 0 }} />.</> : null}</>,
-    });
-  }
-  if (top) {
-    facts.push({
-      big: f(n.producers.length),
-      text: <>producenter står bakom vinerna. Flest har <Link href={`/producenter/${top.slug}`} className={link}>{top.name}</Link> med {top.count}.</>,
-    });
-  }
-
-  const extremes: [string, ReactNode][] = [
-    ...(n.cheapest ? [["Billigast", <><WineLink x={n.cheapest} />, {kr(n.cheapest.v)}</>] as [string, ReactNode]] : []),
-    ...(n.dearest ? [["Dyrast", <><WineLink x={n.dearest} />, {kr(n.dearest.v)}</>] as [string, ReactNode]] : []),
-    ...(n.oldest ? [["Äldst årgång", <WineLink key="o" x={{ w: n.oldest, v: 0 }} />] as [string, ReactNode]] : []),
-    ...(top ? [["Flest viner från en producent", <><Link href={`/producenter/${top.slug}`} className={link}>{top.name}</Link>, {top.count} viner</>] as [string, ReactNode]] : []),
-    ...(r1 ? [["Störst region", <>{r1.name}, {r1.sub}, {r1.count} viner{r2 ? `, före ${r2.name} med ${r2.count}` : ""}</>] as [string, ReactNode]] : []),
-    ...(n.cheapestCountry ? [["Billigast land", <><Link href={`/land/${n.cheapestCountry.slug}`} className={link}>{n.cheapestCountry.name}</Link>, mittenpris {kr(n.cheapestCountry.price!.median)}</>] as [string, ReactNode]] : []),
-  ];
-
-  const url = `${SITE}/siffror`;
-
-  return (
-    <div>
-      <JsonLd data={[
-        {
-          "@context": "https://schema.org",
-          "@type": "Dataset",
-          name: TITLE,
-          description: DESCRIPTION,
-          url,
-          inLanguage: "sv",
-          ...(n.checked ? { dateModified: n.checked } : {}),
-          creator: publisherRef,
-          publisher: publisherRef,
-          isAccessibleForFree: true,
-          license: "https://creativecommons.org/licenses/by/4.0/",
-          spatialCoverage: { "@type": "Place", name: "Sverige" },
-          keywords: ["naturvin", "vinpriser", "Systembolaget", "druvor", "vinregioner"],
-          variableMeasured: ["Pris i kronor", "Land", "Region", "Druva", "Färg", "Butik", "Importör", "Årgång", "Försäljning i liter", "Förpackning"],
-          temporalCoverage: `${sb.years[0]}/${sb.years[1]}`,
-          isBasedOn: { "@type": "Dataset", name: sb.source.name, url: sb.source.url, creator: { "@type": "Organization", name: "Systembolaget" } },
-        },
-        breadcrumbJsonLd([{ name: TITLE, path: "/siffror" }]),
-      ]} />
-
-      <div className="border-b-[3px] border-[var(--ink)] pt-16 pb-14 px-6">
-        <div className="max-w-3xl mx-auto">
-          <p className="inline-block self-start bg-[var(--accent)] text-[var(--fg)] border-2 border-[var(--ink)] text-sm font-bold px-2 py-0.5 mb-4">Data</p>
-          <h1 className="text-5xl md:text-7xl mb-4">{TITLE}</h1>
-          <p className="text-base text-[var(--muted)] leading-relaxed max-w-xl">
-            Siffror för den som skriver om vin. Först naturvinet: de {n.count} naturviner från {n.producers.length} producenter som Naturvinstipset följer, på Systembolaget och hos {n.shops.filter((s) => s.web).length} webbutiker. Sedan allt vin på Systembolaget, ur deras försäljningsstatistik för {sb.years[0]} och {sb.years[1]}.
-          </p>
-          <nav className="flex flex-wrap gap-2 mt-6 text-sm font-bold">
-            <a href="#naturvin" className="border-2 border-[var(--ink)] text-[var(--ink)] px-4 py-2 rounded-full hover:bg-[var(--ink)] hover:text-[var(--paper)] transition-colors">Naturvinet</a>
-            <a href="#systembolaget" className="border-2 border-[var(--ink)] text-[var(--ink)] px-4 py-2 rounded-full hover:bg-[var(--ink)] hover:text-[var(--paper)] transition-colors">Allt vin på Systembolaget</a>
-            <a href="#anvand" className="border-2 border-[var(--ink)] text-[var(--ink)] px-4 py-2 rounded-full hover:bg-[var(--ink)] hover:text-[var(--paper)] transition-colors">Använd siffrorna</a>
-          </nav>
-        </div>
-      </div>
-
-      <div className="max-w-3xl mx-auto px-6 py-12">
-        <h2 id="naturvin" className="text-4xl md:text-5xl scroll-mt-24">Naturvinet i Sverige</h2>
-        {n.checked && <Lead>Räknat ur Naturvinstipsets data. Priser och lager senast synkade {date(n.checked)}.</Lead>}
-        <Facts facts={facts} />
-
-        <H2>Per färg</H2>
-        <Lead>Mittenpriset (medianen) och spannet från billigaste till dyraste flaskan.</Lead>
-        <Table head={["Färg", "Viner", "Andel", "Mittenpris"]}>
-          {n.types.map((t) => (
-            <tr key={t.name} className="border-b border-[var(--rule-xs)] last:border-0 align-top">
-              <td className="p-3 font-semibold">{t.name}</td>
-              <td className="p-3">{t.count}</td>
-              <td className="p-3 whitespace-nowrap">{pct(t.share)}</td>
-              <td className="p-3"><Price s={t.price} /></td>
-            </tr>
-          ))}
-        </Table>
-
-        <H2>Per land</H2>
-        <Lead>Alla länder vi har naturvin från, flest viner först.</Lead>
-        <RowsTable rows={n.countries} label="Land" href={(r) => (r.count >= 5 ? `/land/${r.slug}` : undefined)} />
-
-        <H2>Vanligaste druvorna</H2>
-        <Lead>
-          Ett vin av flera druvor räknas en gång för varje druva, så andelarna blir tillsammans mer än 100 procent. {n.count - n.blends.withGrapes} viner saknar druva i datan.
-        </Lead>
-        <RowsTable rows={n.grapes.slice(0, 20)} label="Druva" href={(r) => (r.count >= 2 ? `/druvor/${r.slug}` : undefined)} />
-
-        <H2>Största regionerna</H2>
-        <Lead>Region enligt butiken eller producenten. {n.count - n.withRegion} viner saknar region och är inte med.</Lead>
-        <RowsTable rows={n.regions.filter((r) => r.count >= MIN_ROW).slice(0, 20)} label="Region" />
-
-        <H2>Per butik</H2>
-        <Lead>Var vinerna går att köpa i dag. Finns ett vin i flera butiker räknas det i var och en, med butikens eget pris.</Lead>
-        <Table head={["Butik", "Viner", "Andel", "Mittenpris"]}>
-          {n.shops.map((s) => (
-            <tr key={s.name} className="border-b border-[var(--rule-xs)] last:border-0 align-top">
-              <td className="p-3 font-semibold">
-                <Link href={`/butiker/${shopSlug(s.name)}`} className={link}>{s.name}</Link>
-                <span className="block text-xs font-normal text-[var(--muted)]">{s.web ? "Webbutik, hemleverans" : "Hämta i butik"}</span>
-              </td>
-              <td className="p-3">{s.count}</td>
-              <td className="p-3 whitespace-nowrap">{pct(s.share)}</td>
-              <td className="p-3"><Price s={s.price} /></td>
-            </tr>
-          ))}
-        </Table>
-
-        {n.importers.length > 0 && (
-          <>
-            <H2>Importörer</H2>
-            <Lead>
-              Importörerna med flest viner. Uppgiften kommer från webbutikerna och finns för {n.withImporter} av {n.count} viner, så listan visar inte hela marknaden.
-            </Lead>
-            <Table head={["Importör", "Viner"]}>
-              {n.importers.slice(0, 15).map(([name, count]) => (
-                <tr key={name} className="border-b border-[var(--rule-xs)] last:border-0">
-                  <td className="p-3 font-semibold">{name}</td>
-                  <td className="p-3">{count}</td>
-                </tr>
-              ))}
-            </Table>
-          </>
-        )}
-
-        {n.years.length > 0 && (
-          <>
-            <H2>Årgångar</H2>
-            <Lead>Antal viner per årgång. {n.nonVintage} viner har ingen årgång, oftast för att de är blandade av flera år eller för att butiken inte anger den.</Lead>
-            <ul className="mt-5 flex flex-wrap gap-2 text-sm">
-              {n.years.map(([y, c]) => (
-                <li key={y} className="border-2 border-[var(--ink)] bg-[var(--paper)] px-3 py-1.5">
-                  <span className="font-bold text-[var(--ink)]">{y}</span> <span className="text-[var(--muted)]">{c}</span>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-
-        <H2>Ytterligheterna</H2>
-        <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-          {extremes.map(([label, x]) => (
-            <li key={label} className="border-2 border-[var(--ink)] p-4">
-              <span className="text-sm text-[var(--muted)]">{label}</span>
-              <span className="block mt-1">{x}</span>
-            </li>
-          ))}
-        </ul>
-
-        <SbSection s={sb} naturalMedian={n.price?.median} />
-
-        <H2>Så har vi räknat</H2>
-        <div className="text-[var(--muted)] leading-relaxed mt-2 space-y-3">
-          <p>
-            Underlaget är alla viner på Naturvinstipset som finns i lager hos minst en butik just nu: Systembolaget och webbutiker som säljer till svenska konsumenter med svensk alkoholskatt i priset. Viner som är slut överallt räknas inte. Vi synkar pris och lager med butikerna varje natt.
-          </p>
-          <p>
-            Priset är det lägsta vi visar för en flaska av vinet, i den butik där det är billigast. Mittenpriset är medianen: hälften av vinerna kostar mer och hälften mindre. Den påverkas mindre av enstaka dyra flaskor än ett snitt. Länder och regioner med färre än {MIN_ROW} viner får inget eget mittenpris i jämförelserna.
-          </p>
-          <p>
-            Land, region, druva, årgång och importör kommer från butikerna och producenterna. Samma druva under olika namn räknas som en, till exempel Garnacha och Grenache. Uppgifter som saknas räknas inte: {n.count - n.withRegion} viner saknar region, {n.count - n.blends.withGrapes} saknar druva och {n.count - n.withImporter} saknar importör.
-          </p>
-          <p>
-            Systembolagsdelen bygger på Systembolagets fil med försäljning per artikel för {sb.years[0]} och {sb.years[1]}, som de publicerar på <a href={sb.source.url} className={link}>omsystembolaget.se</a>. Vin är rött, vitt, rosé och mousserande; starkvin, glögg, sake och liknande räknas inte, utom där glöggen nämns för sig. Volymen är sålda liter. Flaskpriset är artikelns pris när Systembolaget tog fram listan, vägt efter hur många liter som såldes, så det är inte årets genomsnittspris. Regioner där Systembolaget bara anger landet räknas inte som regioner.
-          </p>
-          <p>
-            Naturvinet på Systembolaget är de viner på vår lista som säljs där och som vi har kunnat para ihop med en artikel i Systembolagets fil: {sb.natural.wines} viner den {date(sb.natural.checked)}. Ett vin räknas bara om namnet eller producenten stämmer med artikeln. Systembolaget har ingen kategori för naturvin, så andelen gäller vår lista, inte allt naturvin som säljs där.
-          </p>
-          <p>
-            Siffrorna gäller vinerna vi har hittat, inte hela marknaden. Naturvin har ingen gemensam definition eller certifiering i Sverige, och urvalet är vårt: <Link href="/om-listan" className={link}>så väljer vi vinerna</Link>. Vi har inte tidsserier ännu, eftersom de flesta vinerna lades in vid samma tillfälle.
-          </p>
-        </div>
-
-        <div id="anvand" className="mt-14 scroll-mt-24 border-[3px] border-[var(--ink)] bg-[var(--paper)] p-6">
-          <h2 className="text-2xl md:text-3xl">Använd siffrorna</h2>
-          <p className="text-[var(--muted)] leading-relaxed mt-2">
-            Siffrorna och tabellerna får användas fritt i artiklar, poddar, inlägg och föreläsningar. Nämn gärna Naturvinstipset som källa om ni gör det. Vill ni ha en siffra uppdelad på något annat sätt, eller en kommentar till en artikel? <Link href="/kontakt?amne=Siffror" className={link}>Skriv till oss</Link>.
-          </p>
-          <p className="mt-4 text-sm bg-[var(--bg)] border-2 border-[var(--ink)] p-4 break-words">
-            Källa: Naturvinstipset, {TITLE.toLowerCase()}, {url}
-          </p>
-          <p className="mt-3 text-sm text-[var(--muted)]">
-            För siffrorna om all vinförsäljning: Naturvinstipset, ur Systembolagets försäljningsstatistik.
-          </p>
-        </div>
-      </div>
-    </div>
+    <details className="mt-4 group">
+      <summary className="cursor-pointer text-sm font-bold text-[var(--ink)] hover:text-[var(--accent)] list-none">
+        <span className="group-open:hidden">+ {label}</span><span className="hidden group-open:inline">– Dölj tabellen</span>
+      </summary>
+      {children}
+    </details>
   );
 }
 
@@ -382,100 +93,238 @@ function SbTable({ rows, label, year }: { rows: { name: string; country?: string
   );
 }
 
-/** Allt vin på Systembolaget: trender ur försäljningsstatistiken, och hur naturvinet står sig i den. */
-function SbSection({ s, naturalMedian }: { s: SbStats; naturalMedian?: number }) {
-  const [y0, y1] = s.years;
-  const b1 = s.bottle[1];
-  const down = s.countryMovers.down[0];
-  const up = s.countryMovers.up[0];
-  const regionUp = s.regionMovers.up[0];
-  const naturalTop = s.natural.top[0];
-  const naturalChange = s.natural.liters[0] ? (s.natural.liters[1] - s.natural.liters[0]) / s.natural.liters[0] : 0;
-  const vs = (x: number) => (x > s.change ? "mer än" : "mindre än");
+function Part({ id, eyebrow, title, children }: { id: string; eyebrow: string; title: string; children: ReactNode }) {
+  return (
+    <section id={id} className="scroll-mt-24 mt-20 pt-12 border-t-[3px] border-[var(--ink)] first:mt-0 first:pt-0 first:border-0">
+      <p className="text-sm font-bold uppercase tracking-wider text-[var(--muted)]">{eyebrow}</p>
+      <h2 className="text-4xl md:text-5xl mt-1">{title}</h2>
+      {children}
+    </section>
+  );
+}
 
-  const facts: { big: string; text: ReactNode }[] = [
-    {
-      big: delta(s.change),
-      text: <>Så mycket {s.change < 0 ? "minskade" : "ökade"} försäljningen av vin på Systembolaget från {y0} till {y1}, till {liters(s.wine.liters[1])}. Det är rött, vitt, rosé och mousserande.</>,
-    },
-    ...(down ? [{
-      big: delta(down.change),
-      text: <>för vin från {down.name}, det största tappet bland länderna. Från {liters(down.liters[0])} till {liters(down.liters[1])}.{up && up.change > 0 ? ` Mest ökade ${up.name}, ${delta(up.change)}.` : ""}</>,
-    }] : []),
-    ...(b1?.median ? [{
-      big: kr(b1.median),
-      text: <>kostar den typiska flaskan vin på Systembolaget: hälften av alla liter i 75 cl-flaska säljs billigare. Bara {pctFine(b1.over200)} kostar 200 kr eller mer.{naturalMedian ? ` Naturvinets mittenpris hos oss är ${kr(naturalMedian)}.` : ""}</>,
-    }] : []),
-    ...(s.bib ? [{
-      big: pct(s.bib.share[1]),
-      text: <>av vinet säljs i bag-in-box. Året innan var det {pct(s.bib.share[0])}, och boxvinet minskade {delta(s.bib.change).replace("−", "")} i liter.</>,
-    }] : []),
-    {
-      big: pctFine(s.naturalShare),
-      text: <>av vinet på Systembolaget är naturvin från vår lista, {liters(s.natural.liters[1])}. Det {naturalChange >= 0 ? "ökade" : "minskade"} {delta(naturalChange).replace(/^[+−]/, "")} från {y0}, {vs(naturalChange)} vinet i stort.{naturalTop ? ` Mest såldes ${naturalTop.producer}, ${naturalTop.name}.` : ""}</>,
-    },
-    {
-      big: pct(s.organicShare[1]),
-      text: <>av vinet är ekologiskt märkt, mot {pct(s.organicShare[0])} året innan.</>,
-    },
-    {
-      big: delta((s.alcoholFreeWine[1] - s.alcoholFreeWine[0]) / s.alcoholFreeWine[0]),
-      text: <>för alkoholfritt vin, till {liters(s.alcoholFreeWine[1])}, medan vinet med alkohol {s.change < 0 ? "minskade" : "ökade"}.</>,
-    },
-    ...(regionUp && regionUp.change > 0 ? [{
-      big: delta(regionUp.change),
-      text: <>för {regionUp.name} i {regionUp.country}, den region som ökade mest av dem som säljer över {f(MIN_MOVER_LITERS / 1_000_000)} miljon liter.</>,
-    }] : []),
-    {
-      big: delta((s.champagne[1] - s.champagne[0]) / s.champagne[0]),
-      text: <>för champagne, till {liters(s.champagne[1])}. Glöggen {s.glogg[1] < s.glogg[0] ? "minskade" : "ökade"} {delta((s.glogg[1] - s.glogg[0]) / s.glogg[0]).replace(/^[+−]/, "")}.</>,
-    },
-  ];
+function H3({ id, children }: { id?: string; children: ReactNode }) {
+  return <h3 id={id} className="scroll-mt-24 text-2xl md:text-3xl mt-14 font-[family-name:var(--font-display)] font-black uppercase text-[var(--ink)]">{children}</h3>;
+}
+
+function Lead({ children }: { children: ReactNode }) {
+  return <p className="text-[var(--muted)] leading-relaxed mt-2">{children}</p>;
+}
+
+const TOPICS = ["Volym", "Pris", "Länder och regioner", "Stil och förpackning", "Naturvin"];
+
+export default function NumbersPage() {
+  const sb = sbStats();
+  const [y0, y1] = sb.years;
+  const bottle = sb.bottle[1];
+  const rel = (p: [number, number]) => change(p);
+  const naturalChange = rel(sb.natural.liters);
+  const under100 = sb.bands.filter((_, i) => (sb.cube.bands[i + 1] ?? Infinity) <= 100).reduce((a, b) => a + b.share, 0);
+  const typesByChange = [...sb.types].sort((a, b) => a.change - b.change);
+  const bigCountries = sb.countries.slice(0, 8);
+  const bigUp = bigCountries.filter((c) => c.change > 0).sort((a, b) => b.change - a.change);
+  const valueGap = [...sb.countryValue].sort((a, b) => (b.kronorShare - b.literShare) - (a.kronorShare - a.literShare))[0];
+  const down = sb.countryMovers.down[0];
+  const regionUp = sb.regionMovers.up[0];
+
+  const insights: Insight[] = [];
+  const add = (i: Insight | false | 0 | undefined | null) => { if (i) insights.push(i); };
+  add({ topic: "Volym", source: "Systembolaget", href: "#farg", big: delta(sb.change), text: `Så mycket ${sb.change < 0 ? "minskade" : "ökade"} vinförsäljningen på Systembolaget från ${y0} till ${y1}, till ${liters(sb.wine.liters[1])}.` });
+  add(typesByChange.length > 1 && { topic: "Volym", source: "Systembolaget", href: "#farg", big: delta(typesByChange[0].change), text: `för ${lower(typesByChange[0].name)}, som ${typesByChange[0].change < 0 ? "tappade" : "ökade"} mest av färgerna. ${typesByChange[typesByChange.length - 1].name} klarade sig bäst med ${delta(typesByChange[typesByChange.length - 1].change)}.` });
+  add(bottle?.median && { topic: "Pris", source: "Systembolaget", href: "#pris", big: kr(bottle.median), text: `kostar den typiska vinflaskan på Systembolaget. Hälften av alla liter i 75 cl-flaska säljs billigare, och bara ${pctFine(bottle.over200)} kostar 200 kr eller mer.` });
+  add({ topic: "Pris", source: "Systembolaget", href: "#pris", big: pct(under100), text: `av allt vin säljs för under 100 kr räknat per 75 cl, boxar och flaskor tillsammans. Snittet är ${kr(sb.avgBottle[1])} per 75 cl.` });
+  add({ topic: "Pris", source: "Systembolaget", href: "#pris", big: billions(sb.kronor[1]), text: `lade svenskarna ungefär på vin på Systembolaget ${y1}, uppskattat ur sålda liter och artiklarnas pris.` });
+  add(down && { topic: "Länder och regioner", source: "Systembolaget", href: "#lander", big: delta(down.change), text: `för vin från ${down.name}, det största tappet bland länderna. Från ${liters(down.liters[0])} till ${liters(down.liters[1])}.` });
+  add(bigUp[0] && { topic: "Länder och regioner", source: "Systembolaget", href: "#lander", big: delta(bigUp[0].change), text: `för ${bigUp[0].name}, som ökade mest av de åtta största vinländerna medan vinet i stort ${sb.change < 0 ? "minskade" : "ökade"}.${bigUp.length === 1 ? " Det är det enda av dem som ökade." : ""}` });
+  add(valueGap && { topic: "Länder och regioner", source: "Systembolaget", href: "#varde", big: pct(valueGap.kronorShare), text: `av pengarna som läggs på vin går till ${valueGap.name}, men bara ${pct(valueGap.literShare)} av litrarna. Snittpriset är ${kr(valueGap.bottle)} per 75 cl.` });
+  add(regionUp && regionUp.change > 0 && { topic: "Länder och regioner", source: "Systembolaget", href: "#regioner", big: delta(regionUp.change), text: `för ${regionUp.name} i ${regionUp.country}, den region som ökade mest av dem som säljer över ${f(MIN_MOVER_LITERS / 1_000_000)} miljon liter.` });
+  add(sb.bib && { topic: "Stil och förpackning", source: "Systembolaget", href: "#forpackning", big: pct(sb.bib.share[1]), text: `av vinet säljs i bag-in-box, mot ${pct(sb.bib.share[0])} året innan. Boxvinet minskade ${unsigned(sb.bib.change)}.` });
+  add({ topic: "Stil och förpackning", source: "Systembolaget", href: "#farg", big: pct(sb.organicShare[1]), text: `av vinet är ekologiskt märkt, mot ${pct(sb.organicShare[0])} året innan.` });
+  add(sb.alcoholFreeWine[0] > 0 && { topic: "Stil och förpackning", source: "Systembolaget", href: "#farg", big: delta(rel(sb.alcoholFreeWine)), text: `för alkoholfritt vin, till ${liters(sb.alcoholFreeWine[1])}, medan vinet med alkohol ${sb.change < 0 ? "minskade" : "ökade"}.` });
+  add(sb.champagne[0] > 0 && { topic: "Stil och förpackning", source: "Systembolaget", href: "#farg", big: delta(rel(sb.champagne)), text: `för champagne. Glöggen ${sb.glogg[1] < sb.glogg[0] ? "minskade" : "ökade"} ${unsigned(rel(sb.glogg))}.` });
+  add(sb.natural.liters[0] > 0 && { topic: "Naturvin", source: "Systembolaget", href: "#naturvin", big: delta(naturalChange), text: `för de naturviner på Systembolaget som vi har kunnat räkna, medan allt vin ${sb.change < 0 ? "minskade" : "ökade"} ${unsigned(sb.change)}.` });
+  add({ topic: "Naturvin", source: "Systembolaget", href: "#naturvin", big: pctFine(sb.naturalShare), text: `av vinförsäljningen på Systembolaget är naturvin som vi kan mäta, ${liters(sb.natural.liters[1])}. Det verkliga talet är högre, eftersom Systembolaget inte märker naturvin.` });
+
+  const url = `${SITE}/siffror`;
+  const nav = [["#insikter", "Snabba insikter"], ["#vinet", "Vinet i Sverige"], ["#utforska", "Utforska datan"], ["#naturvin", "Naturvinet"], ["#anvand", "Använd siffrorna"]];
 
   return (
-    <>
-      <h2 id="systembolaget" className="text-4xl md:text-5xl mt-20 pt-12 border-t-[3px] border-[var(--ink)] scroll-mt-24">Allt vin på Systembolaget</h2>
-      <Lead>Ur Systembolagets försäljningsstatistik för {y0} och {y1}: sålda liter per artikel, med land, region, förpackning och pris.</Lead>
-      <Facts facts={facts} />
+    <div>
+      <JsonLd data={[
+        {
+          "@context": "https://schema.org",
+          "@type": "Dataset",
+          name: TITLE,
+          description: DESCRIPTION,
+          url,
+          inLanguage: "sv",
+          dateModified: sb.source.generated,
+          creator: publisherRef,
+          publisher: publisherRef,
+          isAccessibleForFree: true,
+          license: "https://creativecommons.org/licenses/by/4.0/",
+          spatialCoverage: { "@type": "Place", name: "Sverige" },
+          temporalCoverage: `${y0}/${y1}`,
+          keywords: ["vintrender", "vinförsäljning", "Systembolaget", "naturvin", "vinpriser", "bag-in-box", "ekologiskt vin"],
+          variableMeasured: ["Försäljning i liter", "Uppskattad försäljning i kronor", "Antal artiklar", "Land", "Region", "Färg", "Förpackning", "Prisklass", "Ekologiskt"],
+          isBasedOn: { "@type": "Dataset", name: sb.source.name, url: sb.source.url, creator: { "@type": "Organization", name: "Systembolaget" } },
+        },
+        breadcrumbJsonLd([{ name: TITLE, path: "/siffror" }]),
+      ]} />
 
-      <H2>Per färg</H2>
-      <Lead>Sålda liter {y1} och förändringen mot {y0}.</Lead>
-      <SbTable rows={s.types} label="Färg" year={y1} />
+      <div className="border-b-[3px] border-[var(--ink)] pt-16 pb-14 px-6">
+        <div className="max-w-3xl mx-auto">
+          <p className="inline-block self-start bg-[var(--accent)] text-[var(--fg)] border-2 border-[var(--ink)] text-sm font-bold px-2 py-0.5 mb-4">Data</p>
+          <h1 className="text-5xl md:text-7xl mb-4">{TITLE}</h1>
+          <p className="text-base text-[var(--muted)] leading-relaxed max-w-xl">
+            Vad svenskarna köper för vin, ur Systembolagets försäljning av alla {f(sb.wine.articles[1])} vinartiklar som såldes {y1}: {liters(sb.wine.liters[1])}, jämfört med {y0}. Och var naturvinet står. För den som skriver om vin, fritt att använda.
+          </p>
+          <nav className="flex flex-wrap gap-2 mt-6 text-sm font-bold" aria-label="På sidan">
+            {nav.map(([href, label]) => (
+              <a key={href} href={href} className="border-2 border-[var(--ink)] text-[var(--ink)] px-4 py-2 rounded-full hover:bg-[var(--ink)] hover:text-[var(--paper)] transition-colors">{label}</a>
+            ))}
+          </nav>
+        </div>
+      </div>
 
-      <H2>Länderna</H2>
-      <Lead>De största länderna. Andelen är av allt vin som såldes {y1}.</Lead>
-      <SbTable rows={s.countries.slice(0, 15)} label="Land" year={y1} />
+      <div className="max-w-3xl mx-auto px-6 py-12">
+        <Part id="insikter" eyebrow="Kort sagt" title="Snabba insikter">
+          <Lead>Räknat ur försäljningsdatan. Välj ett ämne, och klicka på en insikt för att se siffrorna bakom.</Lead>
+          <Insights insights={insights} topics={TOPICS} />
+        </Part>
 
-      <H2>Vinnare och förlorare</H2>
-      <Lead>Regionerna som ökade och minskade mest, bland dem som sålde minst {f(MIN_MOVER_LITERS / 1_000_000)} miljon liter {y1}.</Lead>
-      <SbTable rows={s.regionMovers.up} label="Ökade mest" year={y1} />
-      <SbTable rows={s.regionMovers.down} label="Minskade mest" year={y1} />
+        <Part id="vinet" eyebrow={`Systembolagets försäljning ${y0}–${y1}`} title="Vinet i Sverige">
+          <Lead>Sålda liter per artikel, sammanräknat. Vin är här rött, vitt, rosé och mousserande. Restauranger, webbutiker och resandeinförsel finns inte med.</Lead>
 
-      <H2>Förpackningarna</H2>
-      <SbTable rows={s.packaging} label="Förpackning" year={y1} />
+          <H3 id="farg">Färger och stilar</H3>
+          <Lead>Förändringen i sålda liter från {y0} till {y1}. Allt vin tillsammans: {delta(sb.change)}.</Lead>
+          <DivergingBars rows={[
+            ...sb.types.map((t) => ({ label: t.name, value: t.change, tip: `${t.name}: ${liters(t.liters[1])} ${y1}, ${pctFine(t.share)} av allt vin, ${delta(t.change)}` })),
+            { label: "Champagne", value: rel(sb.champagne), tip: `Champagne: ${liters(sb.champagne[1])} ${y1}, ${delta(rel(sb.champagne))}` },
+            { label: "Ekologiskt", value: rel(sb.organic), tip: `Ekologiskt märkt vin: ${liters(sb.organic[1])} ${y1}, ${pct(sb.organicShare[1])} av allt vin` },
+            { label: "Alkoholfritt vin", value: rel(sb.alcoholFreeWine), tip: `Alkoholfritt vin: ${liters(sb.alcoholFreeWine[1])} ${y1}` },
+            { label: "Glögg", value: rel(sb.glogg), tip: `Glögg och glühwein: ${liters(sb.glogg[1])} ${y1}` },
+          ]} />
+          <AsTable>
+            <SbTable rows={sb.types} label="Färg" year={y1} />
+          </AsTable>
 
-      <H2>Mest sålda vinerna {y1}</H2>
-      <Table head={["Vin", "Förpackning", `Liter ${y1}`]}>
-        {s.top.map((t) => (
-          <tr key={`${t.producer}|${t.name}`} className="border-b border-[var(--rule-xs)] last:border-0 align-top">
-            <td className="p-3 font-semibold">{t.name}<span className="block text-xs font-normal text-[var(--muted)]">{t.producer}, {t.country}</span></td>
-            <td className="p-3">{t.package}</td>
-            <td className="p-3 whitespace-nowrap">{f(t.liters)}</td>
-          </tr>
-        ))}
-      </Table>
+          <H3 id="pris">Vad vinet kostar</H3>
+          <Lead>
+            Andel av sålda liter per prisklass, med priset omräknat till 75 cl så att boxar och flaskor går att jämföra. Snittet är {kr(sb.avgBottle[1])} per 75 cl. Bland flaskorna på 75 cl kostar den typiska {bottle?.median ? kr(bottle.median) : "–"}.
+          </Lead>
+          <BarList color={ALL} unit="andel" rows={sb.bands.map((b) => ({ label: b.name, value: b.share, tip: `${b.name} per 75 cl: ${liters(b.liters[1])}, ${pctFine(b.share)} av allt vin, ${delta(b.change)} mot ${y0}` }))} />
+          <AsTable>
+            <SbTable rows={sb.bands} label="Pris per 75 cl" year={y1} />
+          </AsTable>
 
-      <H2>Naturvinet som säljer mest på Systembolaget</H2>
-      <Lead>Vinerna från vår lista som sålde flest liter {y1}.</Lead>
-      <Table head={["Vin", `Liter ${y1}`, "Förändring"]}>
-        {s.natural.top.map((t) => (
-          <tr key={t.slug} className="border-b border-[var(--rule-xs)] last:border-0 align-top">
-            <td className="p-3 font-semibold"><Link href={`/viner/${t.slug}`} className={link}>{t.name}</Link><span className="block text-xs font-normal text-[var(--muted)]">{t.producer}</span></td>
-            <td className="p-3 whitespace-nowrap">{f(t.liters[1])}</td>
-            <td className="p-3 whitespace-nowrap">{t.liters[0] ? delta((t.liters[1] - t.liters[0]) / t.liters[0]) : "ny"}</td>
-          </tr>
-        ))}
-      </Table>
-    </>
+          <H3 id="lander">Länderna</H3>
+          <Lead>Förändringen för de 15 största vinländerna.</Lead>
+          <DivergingBars rows={sb.countries.slice(0, 15).map((c) => ({ label: c.name, value: c.change, tip: `${c.name}: ${liters(c.liters[1])} ${y1}, ${pctFine(c.share)} av allt vin, ${delta(c.change)}` }))} />
+          <AsTable>
+            <SbTable rows={sb.countries} label="Land" year={y1} />
+            <CsvButton filename={`systembolaget-vin-per-land-${y1}.csv`} rows={[["Land", `Liter ${y0}`, `Liter ${y1}`, "Förändring"], ...sb.countries.map((c) => [c.name, c.liters[0], c.liters[1], Math.round(c.change * 1000) / 1000])]} />
+          </AsTable>
+
+          <H3 id="varde">Liter eller kronor</H3>
+          <Lead>Landets andel av sålda liter bredvid andelen av pengarna, uppskattat ur artiklarnas pris. Länder med dyrare vin tar en större del av kronorna än av litrarna.</Lead>
+          <CompareBars
+            a={{ label: "Andel av litrarna", color: ALL }}
+            b={{ label: "Andel av kronorna", color: NATURAL }}
+            rows={sb.countryValue.map((c) => ({ label: c.name, a: c.literShare, b: c.kronorShare }))}
+          />
+          <AsTable>
+            <Table head={["Land", "Andel liter", "Andel kronor", "Snittpris 75 cl", "Ekologiskt"]}>
+              {sb.countryValue.map((c) => (
+                <tr key={c.name} className="border-b border-[var(--rule-xs)] last:border-0">
+                  <td className="p-3 font-semibold">{c.name}</td>
+                  <td className="p-3 whitespace-nowrap">{pctFine(c.literShare)}</td>
+                  <td className="p-3 whitespace-nowrap">{pctFine(c.kronorShare)}</td>
+                  <td className="p-3 whitespace-nowrap">{kr(c.bottle)}</td>
+                  <td className="p-3 whitespace-nowrap">{pct(c.organic)}</td>
+                </tr>
+              ))}
+            </Table>
+          </AsTable>
+
+          <H3 id="regioner">Vinnare och förlorare</H3>
+          <Lead>Regionerna som ökade och minskade mest, bland dem som sålde minst {f(MIN_MOVER_LITERS / 1_000_000)} miljon liter {y1}.</Lead>
+          <DivergingBars rows={[...sb.regionMovers.up, ...sb.regionMovers.down.slice().reverse()].map((r) => ({ label: r.name, sub: r.country, value: r.change, tip: `${r.name}, ${r.country}: ${liters(r.liters[1])} ${y1}, ${delta(r.change)}` }))} />
+          <AsTable label="Visa alla regioner">
+            <SbTable rows={sb.regions} label="Region" year={y1} />
+            <CsvButton filename={`systembolaget-vin-per-region-${y1}.csv`} rows={[["Region", "Land", `Liter ${y0}`, `Liter ${y1}`, "Förändring"], ...sb.regions.map((r) => [r.name, r.country, r.liters[0], r.liters[1], Math.round(r.change * 1000) / 1000])]} />
+          </AsTable>
+
+          <H3 id="forpackning">Förpackningarna</H3>
+          <Lead>Andel av sålda liter {y1}.</Lead>
+          <BarList color={ALL} unit="andel" rows={sb.packaging.slice(0, 8).map((p) => ({ label: p.name, value: p.share, tip: `${p.name}: ${liters(p.liters[1])} ${y1}, ${delta(p.change)}` }))} />
+          <AsTable>
+            <SbTable rows={sb.packaging} label="Förpackning" year={y1} />
+          </AsTable>
+
+          <H3 id="topp">Mest sålda vinerna {y1}</H3>
+          <Table head={["Vin", "Förpackning", `Liter ${y1}`]}>
+            {sb.top.map((t) => (
+              <tr key={`${t.producer}|${t.name}`} className="border-b border-[var(--rule-xs)] last:border-0 align-top">
+                <td className="p-3 font-semibold">{t.name}<span className="block text-xs font-normal text-[var(--muted)]">{t.producer}, {t.country}</span></td>
+                <td className="p-3">{t.package}</td>
+                <td className="p-3 whitespace-nowrap">{f(t.liters)}</td>
+              </tr>
+            ))}
+          </Table>
+        </Part>
+
+        <Part id="utforska" eyebrow="Gräv själv" title="Utforska datan">
+          <Lead>Allt vin på Systembolaget {y1}. Välj vad du vill gruppera efter och klicka dig nedåt: ett land, sedan färgerna i landet, sedan prisklasserna. Sortera på valfri kolumn och ladda ner det du hittat.</Lead>
+          <Explorer cube={sb.cube} year={y1} />
+        </Part>
+
+        <Part id="naturvin" eyebrow="Det som går att mäta" title="Naturvinet">
+          <Lead>
+            Det finns ingen officiell statistik över naturvin i Sverige. Systembolaget har ingen kategori för det, och webbutikerna redovisar ingen försäljning. Det vi kan mäta är de naturviner från vår lista som säljs på Systembolaget: {sb.natural.wines} viner som vi har kunnat para ihop med en artikel i försäljningsfilen. Siffran är därför en nedre gräns.
+          </Lead>
+          <Lead>
+            {capital(liters(sb.natural.liters[1]))} såldes {y1}, {pctFine(sb.naturalShare)} av allt vin. Det är {delta(naturalChange)} mot {y0}, medan vinet i stort {sb.change < 0 ? "minskade" : "ökade"} {unsigned(sb.change)}.
+          </Lead>
+          <Table head={["Vin", `Liter ${y1}`, "Förändring"]}>
+            {sb.natural.top.map((t) => (
+              <tr key={t.slug} className="border-b border-[var(--rule-xs)] last:border-0 align-top">
+                <td className="p-3 font-semibold"><Link href={`/viner/${t.slug}`} className={link}>{t.name}</Link><span className="block text-xs font-normal text-[var(--muted)]">{t.producer}</span></td>
+                <td className="p-3 whitespace-nowrap">{f(t.liters[1])}</td>
+                <td className="p-3 whitespace-nowrap">{t.liters[0] ? delta(rel(t.liters)) : "ny"}</td>
+              </tr>
+            ))}
+          </Table>
+        </Part>
+
+        <section id="metod" className="scroll-mt-24 mt-20 pt-12 border-t-[3px] border-[var(--ink)]">
+          <h2 className="text-3xl md:text-4xl">Så har vi räknat</h2>
+          <div className="text-[var(--muted)] leading-relaxed mt-3 space-y-3">
+            <p>
+              Underlaget är Systembolagets fil med försäljning per artikel för {y0} och {y1}, som de publicerar på <a href={sb.source.url} className={link}>omsystembolaget.se</a>. Den innehåller varje artikel som sålts, med land, region, förpackning, pris, ekologisk märkning och sålda liter. Vi räknade ihop den {date(sb.source.generated)}.
+            </p>
+            <p>
+              Vin är rött, vitt, rosé och mousserande. Starkvin, glögg, sake och liknande räknas inte, utom där glöggen nämns för sig. Regioner där Systembolaget bara anger landet räknas inte som regioner.
+            </p>
+            <p>
+              Priset är artikelns pris när Systembolaget tog fram listan, inte årets genomsnittspris. Prisklasserna räknar om priset till 75 cl, så att en box på 3 liter och en flaska jämförs på samma sätt. Kronorna är uppskattade: sålda liter gånger artikelns literpris. De visar storleksordningen, inte Systembolagets omsättning. Den typiska flaskan är medianen bland flaskor på 75 cl, vägd efter sålda liter.
+            </p>
+            <p>
+              Naturvinet är de viner på Naturvinstipsets lista som säljs på Systembolaget och som vi har kunnat para ihop med en artikel i filen den {date(sb.natural.checked)}. Ett vin räknas bara om namnet eller producenten stämmer med artikeln. Naturvin har ingen gemensam definition eller certifiering, och vår lista är ett urval: <Link href="/om-listan" className={link}>så väljer vi vinerna</Link>.
+            </p>
+          </div>
+        </section>
+
+        <div id="anvand" className="mt-14 scroll-mt-24 border-[3px] border-[var(--ink)] bg-[var(--paper)] p-6">
+          <h2 className="text-2xl md:text-3xl">Använd siffrorna</h2>
+          <p className="text-[var(--muted)] leading-relaxed mt-2">
+            Siffrorna, diagrammen och tabellerna får användas fritt i artiklar, poddar, inlägg och föreläsningar. Nämn gärna Naturvinstipset som källa om ni gör det. Vill ni ha en siffra uppdelad på något annat sätt, eller en kommentar till en artikel? <Link href="/kontakt?amne=Siffror" className={link}>Skriv till oss</Link>.
+          </p>
+          <p className="mt-4 text-sm bg-[var(--bg)] border-2 border-[var(--ink)] p-4 break-words">
+            Källa: Naturvinstipset, {TITLE.toLowerCase()}, ur Systembolagets försäljningsstatistik, {url}
+          </p>
+        </div>
+      </div>
+    </div>
   );
 }

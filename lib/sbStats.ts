@@ -21,6 +21,7 @@ export type SbData = {
   champagne: Pair;
   glogg: Pair;
   alcoholFreeWine: Pair;
+  cube: { countries: string[]; types: string[]; packages: string[]; bands: number[]; rows: number[][] };
   natural: {
     checked: string;
     wines: number;
@@ -46,6 +47,21 @@ export function sbStats(d: SbData = raw as unknown as SbData) {
   };
   const bib = d.packaging.find((p) => p.name === "Bag-in-box");
 
+  // Ur kuben: liter och uppskattade kronor per prisklass och per land.
+  const c = d.cube;
+  const sum = (pick: (r: number[]) => boolean, col: number) => c.rows.reduce((a, r) => a + (pick(r) ? r[col] : 0), 0);
+  const kronor: Pair = [sum(() => true, 9), sum(() => true, 10)];
+  const bandLabel = (i: number) => (c.bands[i + 1] ? (c.bands[i] ? `${c.bands[i]}–${c.bands[i + 1] - 1} kr` : `Under ${c.bands[1]} kr`) : `${c.bands[i]} kr och mer`);
+  const bands = c.bands.map((_, i) => {
+    const l: Pair = [sum((r) => r[4] === i, 5), sum((r) => r[4] === i, 6)];
+    return { name: bandLabel(i), liters: l, share: share(l), change: change(l) };
+  });
+  const countryValue = d.countries.slice(0, 12).map((x) => {
+    const i = c.countries.indexOf(x.name);
+    const kr = sum((r) => r[0] === i, 10), l = sum((r) => r[0] === i, 6);
+    return { name: x.name, literShare: share(x.liters), kronorShare: kronor[1] ? kr / kronor[1] : 0, bottle: l ? (kr / l) * 0.75 : 0, organic: l ? sum((r) => r[0] === i && r[3] === 1, 6) / l : 0 };
+  });
+
   return {
     ...d,
     change: change(total),
@@ -58,6 +74,10 @@ export function sbStats(d: SbData = raw as unknown as SbData) {
     bib: bib ? { share: [share(bib.liters, 0), share(bib.liters)] as Pair, change: change(bib.liters) } : undefined,
     organicShare: [share(d.organic, 0), share(d.organic)] as Pair,
     naturalShare: share(d.natural.liters),
+    kronor,
+    avgBottle: [kronor[0] / total[0] * 0.75, kronor[1] / total[1] * 0.75] as Pair,
+    bands,
+    countryValue,
   };
 }
 

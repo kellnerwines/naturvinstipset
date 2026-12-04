@@ -72,6 +72,24 @@ def main(old_path, new_path):
         share = lambda limit: round(liters([r for r in rs if r["Aktuellt pris"] >= limit]) / total, 4)
         return {"median": median, "over200": share(200), "over300": share(300)}
 
+    # Kuben som utforskaren på /siffror räknar ur: liter, antal artiklar och uppskattade kronor per
+    # land, färg, förpackning, ekologiskt och prisklass. Prisklassen är priset omräknat till 75 cl,
+    # så att en box på 3 liter jämförs med en flaska. Kronorna är artikelns pris gånger sålda enheter.
+    bands = [0, 80, 100, 150, 200, 300, 500]
+    band = lambda r: max(i for i, b in enumerate(bands) if (r["Aktuellt pris"] or 0) / (r["Volym i ml"] or 750) * 750 >= b)
+    dims = {k: sorted({r[k] for rs in wine for r in rs if r[k]}) for k in ("Land", "Varugrupp detalj", "Buteljtyp")}
+    cube = collections.defaultdict(lambda: [0.0] * 6)
+    for i in range(2):
+        for r in wine[i]:
+            sold = r["Försäljning i liter"] or 0
+            if not r["Land"] or not r["Buteljtyp"]:
+                continue
+            key = (dims["Land"].index(r["Land"]), dims["Varugrupp detalj"].index(r["Varugrupp detalj"]), dims["Buteljtyp"].index(r["Buteljtyp"]), int(bool(r["Ekologisk"])), band(r))
+            c = cube[key]
+            c[i] += sold
+            c[2 + i] += 1 if sold > 0 else 0
+            c[4 + i] += sold * 1000 / (r["Volym i ml"] or 750) * (r["Aktuellt pris"] or 0)
+
     alcohol_free = lambda rs: [r for r in rs if (r["Rubrik"] or "").startswith("ALKOHOLFRITT, ") and not re.search(r"glögg|cider", r["Rubrik"], re.I)]
     rubrik = lambda rs, prefix: [r for r in rs if (r["Rubrik"] or "").upper().startswith(prefix)]
 
@@ -91,6 +109,11 @@ def main(old_path, new_path):
         "champagne": pair(lambda i: liters(rubrik(data[i], "CHAMPAGNE"))),
         "glogg": pair(lambda i: liters(rubrik(data[i], "GLÖGG"))),
         "alcoholFreeWine": pair(lambda i: liters(alcohol_free(data[i]))),
+        "cube": {
+            "countries": dims["Land"], "types": dims["Varugrupp detalj"], "packages": dims["Buteljtyp"], "bands": bands,
+            # [land, färg, förpackning, eko, prisklass, liter år 1, liter år 2, artiklar år 1, artiklar år 2, kronor år 1, kronor år 2]
+            "rows": [list(k) + [round(v) for v in c] for k, c in sorted(cube.items()) if c[0] or c[1]],
+        },
     }
 
     # Naturvinstipsets viner på Systembolaget: artikelnumret står sist i produktadressen.
