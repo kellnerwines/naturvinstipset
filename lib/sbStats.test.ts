@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { change, sbStats, worldStats } from "./sbStats";
+import { change, sbStats, trend, worldStats } from "./sbStats";
 
 describe("Vinet på Systembolaget", () => {
   const s = sbStats();
@@ -11,9 +11,20 @@ describe("Vinet på Systembolaget", () => {
     expect(s.regionMovers.up.every((r) => r.liters[1] >= 500_000)).toBe(true);
   });
 
-  it("kuben summerar till samma liter som totalen", () => {
-    expect(s.cube.rows.reduce((a, r) => a + r[6], 0) / s.wine.liters[1]).toBeCloseTo(1, 4);
+  it("kuben summerar till samma liter som totalen, varje år", () => {
+    const n = s.years.length;
+    s.years.forEach((_, i) => expect(s.cube.rows.reduce((a, r) => a + r[5 + i], 0) / s.series[i]).toBeCloseTo(1, 4));
+    expect(s.explorerCube.rows.reduce((a, r) => a + r[7], 0) / s.total[1]).toBeCloseTo(1, 4);
+    expect(s.explorerCube.rows.reduce((a, r) => a + r[5], 0) / s.series[0]).toBeCloseTo(1, 4);
+    expect(s.cube.rows.every((r) => r.length === 5 + 3 * n)).toBe(true);
     expect(s.bands.reduce((a, b) => a + b.share, 0)).toBeCloseTo(1, 4);
+  });
+
+  it("de två senaste åren och trenden över hela perioden", () => {
+    expect(s.pair).toEqual(s.years.slice(-2));
+    expect(s.total).toEqual(s.series.slice(-2));
+    expect(trend([100, 50, 80])).toBeCloseTo(-0.2);
+    expect(s.types.every((t) => t.series.length === s.years.length)).toBe(true);
   });
 
   it("naturvinet har bara viner som matchats mot en artikel", () => {
