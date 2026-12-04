@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Offer, Wine } from "./blob";
 import { lowestPrice, numbers, summary } from "./siffror";
+import { change, sbStats } from "./sbStats";
 
 const offer = (shop: string, price: number, inStock = true): Offer => ({ shop, url: `https://${shop}/x`, price, inStock, lastSyncedAt: "2026-12-01T04:00:00Z" });
 const wine = (id: string, o: Partial<Wine>): Wine => ({
@@ -39,5 +40,16 @@ describe("Naturvin i siffror", () => {
     expect(n.dearest?.v).toBe(400);
     expect(n.under(300)).toBe(1);
     expect(n.checked).toBe("2026-12-01");
+  });
+});
+
+describe("Vinet på Systembolaget", () => {
+  it("räknar förändring och andelar ur försäljningsfilen", () => {
+    const s = sbStats();
+    expect(s.years[1]).toBe(s.years[0] + 1);
+    expect(change([100, 90])).toBeCloseTo(-0.1);
+    expect(s.types.reduce((a, t) => a + t.share, 0)).toBeCloseTo(1);
+    expect(s.natural.top.every((t) => t.slug)).toBe(true);
+    expect(s.regionMovers.up.every((r) => r.liters[1] >= 500_000)).toBe(true);
   });
 });

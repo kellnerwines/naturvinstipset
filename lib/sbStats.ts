@@ -2,7 +2,7 @@
 // data/systembolaget-statistik.json tas fram med scripts/systembolaget-statistik.py när
 // Systembolaget publicerar ett nytt år; här räknas andelar och förändringar ur den.
 
-import raw from "@/data/systembolaget-statistik.json";
+import raw from "../data/systembolaget-statistik.json";
 
 type Pair = [number, number];
 export type SbRow = { name: string; country?: string; liters: Pair };
