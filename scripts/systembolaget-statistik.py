@@ -3,10 +3,13 @@ Gör om Systembolagets artikellistor (försäljning i liter per artikel och år)
 data/systembolaget-statistik.json, som /siffror läser. Bara summor sparas, inte hela listorna.
 
 Filerna finns på https://www.omsystembolaget.se/foretagsfakta/systembolaget-i-siffror/forsaljningsstatistik/
-("Försäljning per artikel under <år> (excel)"). Ladda ner de två senaste åren och kör:
+("Försäljning per artikel under <år> (excel)", äldre år i "Artikellista 2009-2023 (zip)").
+Ladda ner åren som ska med, äldst först, och kör:
 
     python3 -m venv /tmp/sb && /tmp/sb/bin/pip install openpyxl
-    /tmp/sb/bin/python scripts/systembolaget-statistik.py Artikellistan_2024.xlsx Artikellistan_2025.xlsx
+    /tmp/sb/bin/python scripts/systembolaget-statistik.py Artikellistan_2021.xlsx … Artikellistan_2025.xlsx
+
+Varje serie i filen har ett värde per år, i samma ordning som "years".
 
 Skriptet hämtar också Naturvinstipsets publicerade viner från /api/wines och räknar hur mycket
 av dem som såldes på Systembolaget. Ett vin räknas bara om artikelns namn eller producent
@@ -45,19 +48,22 @@ def by(rows, key):
     return out
 
 
-def main(old_path, new_path):
-    years = [int(re.search(r"(20\d\d)", os.path.basename(p)).group(1)) for p in (old_path, new_path)]
-    data = [load(old_path), load(new_path)]
+def main(*paths):
+    paths = sorted(paths, key=lambda p: re.search(r"(20\d\d)", os.path.basename(p)).group(1))
+    years = [int(re.search(r"(20\d\d)", os.path.basename(p)).group(1)) for p in paths]
+    data = [load(p) for p in paths]
     wine = [[r for r in rs if r["Varugrupp"] == "Vin" and r["Varugrupp detalj"] in WINE] for rs in data]
+    n, last = len(years), len(years) - 1
 
     def pair(f):
-        return [round(f(i)) for i in range(2)]
+        return [round(f(i)) for i in range(n)]
 
+    # Grupper sorterade och avgränsade efter det senaste året, med ett värde per år.
     def grouped(key, minimum=0, limit=None):
-        a, b = by(wine[0], key), by(wine[1], key)
-        keys = [k for k in b if k and b[k] >= minimum]
-        keys.sort(key=lambda k: -b[k])
-        return [(k, [round(a.get(k, 0)), round(b[k])]) for k in keys[:limit]]
+        per = [by(w, key) for w in wine]
+        keys = [k for k in per[last] if k and per[last][k] >= minimum]
+        keys.sort(key=lambda k: -per[last][k])
+        return [(k, [round(p.get(k, 0)) for p in per]) for k in keys[:limit]]
 
     # Pris för en vanlig flaska (750 ml) vägt efter hur mycket som såldes: hälften av litrarna
     # kostar mindre än medianen. Priset är artikelns pris när listan togs fram, inte årets snitt.
@@ -78,8 +84,8 @@ def main(old_path, new_path):
     bands = [0, 80, 100, 150, 200, 300, 500]
     band = lambda r: max(i for i, b in enumerate(bands) if (r["Aktuellt pris"] or 0) / (r["Volym i ml"] or 750) * 750 >= b)
     dims = {k: sorted({r[k] for rs in wine for r in rs if r[k]}) for k in ("Land", "Varugrupp detalj", "Buteljtyp")}
-    cube = collections.defaultdict(lambda: [0.0] * 6)
-    for i in range(2):
+    cube = collections.defaultdict(lambda: [0.0] * 3 * n)
+    for i in range(n):
         for r in wine[i]:
             sold = r["Försäljning i liter"] or 0
             if not r["Land"] or not r["Buteljtyp"]:
@@ -87,8 +93,8 @@ def main(old_path, new_path):
             key = (dims["Land"].index(r["Land"]), dims["Varugrupp detalj"].index(r["Varugrupp detalj"]), dims["Buteljtyp"].index(r["Buteljtyp"]), int(bool(r["Ekologisk"])), band(r))
             c = cube[key]
             c[i] += sold
-            c[2 + i] += 1 if sold > 0 else 0
-            c[4 + i] += sold * 1000 / (r["Volym i ml"] or 750) * (r["Aktuellt pris"] or 0)
+            c[n + i] += 1 if sold > 0 else 0
+            c[2 * n + i] += sold * 1000 / (r["Volym i ml"] or 750) * (r["Aktuellt pris"] or 0)
 
     alcohol_free = lambda rs: [r for r in rs if (r["Rubrik"] or "").startswith("ALKOHOLFRITT, ") and not re.search(r"glögg|cider", r["Rubrik"], re.I)]
     rubrik = lambda rs, prefix: [r for r in rs if (r["Rubrik"] or "").upper().startswith(prefix)]
@@ -103,9 +109,9 @@ def main(old_path, new_path):
         "regions": [{"country": k[0], "name": k[1], "liters": v} for k, v in grouped(lambda r: (r["Land"], r["Region"]) if r["Region"] and r["Region"] != r["Land"] else None, minimum=100_000)],
         "packaging": [{"name": k, "liters": v} for k, v in grouped(lambda r: r["Buteljtyp"], minimum=100_000)],
         "organic": pair(lambda i: liters([r for r in wine[i] if r["Ekologisk"]])),
-        "bottle": [bottle(0), bottle(1)],
+        "bottle": [bottle(i) for i in range(n)],
         "top": [{"name": r["Namn"], "producer": r["Producentnamn"], "country": r["Land"], "package": r["Buteljtyp"], "liters": round(r["Försäljning i liter"])}
-                for r in sorted(wine[1], key=lambda r: -(r["Försäljning i liter"] or 0))[:10]],
+                for r in sorted(wine[last], key=lambda r: -(r["Försäljning i liter"] or 0))[:10]],
         "champagne": pair(lambda i: liters(rubrik(data[i], "CHAMPAGNE"))),
         # Stilar som syns i vindebatten, sökta på namn, region eller rubrik.
         "styles": [{"name": name, "liters": pair(lambda i, test=test: liters([r for r in data[i] if test(r)]))} for name, test in [
@@ -119,14 +125,15 @@ def main(old_path, new_path):
         "alcoholFreeWine": pair(lambda i: liters(alcohol_free(data[i]))),
         "cube": {
             "countries": dims["Land"], "types": dims["Varugrupp detalj"], "packages": dims["Buteljtyp"], "bands": bands,
-            # [land, färg, förpackning, eko, prisklass, liter år 1, liter år 2, artiklar år 1, artiklar år 2, kronor år 1, kronor år 2]
-            "rows": [list(k) + [round(v) for v in c] for k, c in sorted(cube.items()) if c[0] or c[1]],
+            # [land, färg, förpackning, eko, prisklass, liter per år …, artiklar per år …, kronor per år …]
+            "rows": [list(k) + [round(v) for v in c] for k, c in sorted(cube.items()) if any(c[:n])],
         },
     }
 
     # Naturvinstipsets viner på Systembolaget: artikelnumret står sist i produktadressen.
     req = urllib.request.Request(WINES_URL, headers={"User-Agent": UA})
     wines = [w for w in json.load(urllib.request.urlopen(req)) if w.get("published")]
+    # Systembolaget återanvänder artikelnummer, så varje år räknas bara om artikeln det året är samma vin.
     articles = [{str(r["Artnr"]): r for r in rs} for rs in data]
     matched, mismatched = [], []
     for w in wines:
@@ -134,21 +141,22 @@ def main(old_path, new_path):
         nr = next((m.group(1) for u in urls if (m := re.search(r"-(\d{5,})/?$", u))), None)
         if not nr:
             continue
-        sb = articles[1].get(nr) or articles[0].get(nr)
-        if not sb:
-            continue
         ours = {t for t in norm(f"{w['name']} {w['producer']}").split() if len(t) >= 4}
-        theirs = set(norm(f"{sb['Namn']} {sb['Producentnamn']}").split())
-        if not ours & theirs:
+        same = lambda sb: bool(ours & set(norm(f"{sb['Namn']} {sb['Producentnamn']}").split()))
+        found = [a.get(nr) for a in articles]
+        if not any(found):
+            continue
+        sold = [round(sb["Försäljning i liter"] or 0) if sb and same(sb) else 0 for sb in found]
+        if not any(sb and same(sb) for sb in found):
+            sb = next(sb for sb in reversed(found) if sb)
             mismatched.append({"slug": w["slug"], "sb": f"{sb['Producentnamn']}, {sb['Namn']}", "artnr": nr})
             continue
-        sold = [round((articles[i].get(nr) or {}).get("Försäljning i liter") or 0) for i in range(2)]
         matched.append({"slug": w["slug"], "name": w["name"], "producer": w["producer"], "liters": sold})
-    matched.sort(key=lambda m: -m["liters"][1])
+    matched.sort(key=lambda m: -m["liters"][last])
     out["natural"] = {
         "checked": datetime.date.today().isoformat(),
         "wines": len(matched),
-        "liters": [sum(m["liters"][i] for m in matched) for i in range(2)],
+        "liters": [sum(m["liters"][i] for m in matched) for i in range(n)],
         "top": matched[:10],
         "mismatched": mismatched,
     }
@@ -162,4 +170,4 @@ def main(old_path, new_path):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:])

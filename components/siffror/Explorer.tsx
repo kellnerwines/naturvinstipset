@@ -10,7 +10,7 @@ import { ALL } from "./Charts";
 
 export type Cube = {
   countries: string[]; types: string[]; packages: string[]; bands: number[];
-  /** [land, färg, förpackning, eko, prisklass, liter år 1, liter år 2, artiklar år 1, artiklar år 2, kronor år 1, kronor år 2] */
+  /** [land, färg, förpackning, eko, prisklass, liter första året, liter förra året, liter i år, artiklar i år, kronor i år] */
   rows: number[][];
 };
 
@@ -19,12 +19,13 @@ const ORDER: Dim[] = ["land", "farg", "pris", "forpackning", "eko"];
 const LABEL: Record<Dim, string> = { land: "Land", farg: "Färg", forpackning: "Förpackning", pris: "Pris per 75 cl", eko: "Ekologiskt" };
 const INDEX: Record<Dim, number> = { land: 0, farg: 1, forpackning: 2, eko: 3, pris: 4 };
 
-type Col = "name" | "liters" | "share" | "change" | "articles" | "kronor" | "bottle";
-const COLS: { key: Col; label: (y: number) => string }[] = [
+type Col = "name" | "liters" | "share" | "change" | "trend" | "articles" | "kronor" | "bottle";
+const COLS: { key: Col; label: (y: number, first: number) => string }[] = [
   { key: "name", label: () => "" },
   { key: "liters", label: (y) => `Liter ${y}` },
   { key: "share", label: () => "Andel" },
   { key: "change", label: (y) => `Mot ${y - 1}` },
+  { key: "trend", label: (_, first) => `Sedan ${first}` },
   { key: "bottle", label: () => "Snittpris 75 cl" },
   { key: "kronor", label: () => "Kronor, uppskattat" },
   { key: "articles", label: () => "Artiklar" },
@@ -35,7 +36,7 @@ const signed = (x: number) => (Number.isFinite(x) ? `${x >= 0 ? "+" : "−"}${nf
 const millions = (x: number) => (x >= 1e9 ? `${nf(x / 1e9, 1)} mdr` : x >= 1e6 ? `${nf(x / 1e6, 1)} mn` : nf(x));
 const select = "border-2 border-[var(--ink)] bg-[var(--paper)] text-[var(--fg)] text-sm font-semibold px-3 py-2 rounded-full max-w-full";
 
-export default function Explorer({ cube, year }: { cube: Cube; year: number }) {
+export default function Explorer({ cube, year, first }: { cube: Cube; year: number; first: number }) {
   const [dim, setDim] = useState<Dim>("land");
   const [filters, setFilters] = useState<Partial<Record<Dim, number>>>({});
   const [sort, setSort] = useState<{ col: Col; desc: boolean }>({ col: "liters", desc: true });
@@ -58,18 +59,20 @@ export default function Explorer({ cube, year }: { cube: Cube; year: number }) {
   };
 
   const filtered = useMemo(() => cube.rows.filter((r) => (Object.entries(filters) as [Dim, number][]).every(([d, v]) => r[INDEX[d]] === v)), [cube, filters]);
-  const total = useMemo(() => filtered.reduce((a, r) => a + r[6], 0), [filtered]);
+  const total = useMemo(() => filtered.reduce((a, r) => a + r[7], 0), [filtered]);
 
   const groups = useMemo(() => {
     const m = new Map<number, number[]>();
     for (const r of filtered) {
-      const k = r[INDEX[dim]], g = m.get(k) ?? [0, 0, 0, 0, 0, 0];
-      for (let i = 0; i < 6; i++) g[i] += r[5 + i];
+      const k = r[INDEX[dim]], g = m.get(k) ?? [0, 0, 0, 0, 0];
+      for (let i = 0; i < 5; i++) g[i] += r[5 + i];
       m.set(k, g);
     }
+    // g: [liter första året, liter förra året, liter i år, artiklar i år, kronor i år]
     const rows = [...m].map(([k, g]) => ({
-      key: k, name: name(dim, k), liters: g[1], share: total ? g[1] / total : 0,
-      change: g[0] ? (g[1] - g[0]) / g[0] : Infinity, articles: g[3], kronor: g[5], bottle: g[1] ? (g[5] / g[1]) * 0.75 : 0,
+      key: k, name: name(dim, k), liters: g[2], share: total ? g[2] / total : 0,
+      change: g[1] ? (g[2] - g[1]) / g[1] : Infinity, trend: g[0] ? (g[2] - g[0]) / g[0] : Infinity,
+      articles: g[3], kronor: g[4], bottle: g[2] ? (g[4] / g[2]) * 0.75 : 0, prev: g[1], firstLiters: g[0],
     })).filter((r) => r.liters >= minLiters && (r.liters > 0 || r.articles > 0));
     const dir = sort.desc ? -1 : 1;
     // Prisklasserna sorteras i sin egen ordning när man sorterar på namn.
@@ -92,7 +95,7 @@ export default function Explorer({ cube, year }: { cube: Cube; year: number }) {
     return (
       <th key={c.key} className="p-3 font-bold text-[var(--ink)] text-left whitespace-nowrap" aria-sort={active ? (sort.desc ? "descending" : "ascending") : "none"}>
         <button type="button" onClick={() => setSort({ col: c.key, desc: active ? !sort.desc : c.key !== "name" })} className="inline-flex items-center gap-1 hover:text-[var(--accent)]">
-          {c.label(year) || LABEL[dim]}
+          {c.label(year, first) || LABEL[dim]}
           <span aria-hidden className={active ? "" : "opacity-30"}>{active && !sort.desc ? "▲" : "▼"}</span>
         </button>
       </th>
@@ -100,11 +103,8 @@ export default function Explorer({ cube, year }: { cube: Cube; year: number }) {
   };
 
   const csv = () => download(`systembolaget-vin-${[...Object.entries(filters).map(([d, v]) => name(d as Dim, v as number)), LABEL[dim]].join("-").toLowerCase().replace(/[^a-z0-9åäö]+/g, "-")}.csv`, [
-    [LABEL[dim], `Liter ${year - 1}`, `Liter ${year}`, "Andel", "Förändring", "Snittpris 75 cl kr", "Kronor uppskattat", "Artiklar"],
-    ...groups.map((g) => {
-      const g0 = Number.isFinite(g.change) ? Math.round(g.liters / (1 + g.change)) : 0;
-      return [g.name, g0, g.liters, Math.round(g.share * 10000) / 10000, Number.isFinite(g.change) ? Math.round(g.change * 1000) / 1000 : "", Math.round(g.bottle), Math.round(g.kronor), g.articles];
-    }),
+    [LABEL[dim], `Liter ${first}`, `Liter ${year - 1}`, `Liter ${year}`, "Andel", `Förändring mot ${year - 1}`, `Förändring sedan ${first}`, "Snittpris 75 cl kr", "Kronor uppskattat", "Artiklar"],
+    ...groups.map((g) => [g.name, g.firstLiters, g.prev, g.liters, Math.round(g.share * 10000) / 10000, Number.isFinite(g.change) ? Math.round(g.change * 1000) / 1000 : "", Number.isFinite(g.trend) ? Math.round(g.trend * 1000) / 1000 : "", Math.round(g.bottle), Math.round(g.kronor), g.articles]),
   ]);
 
   return (
@@ -150,7 +150,7 @@ export default function Explorer({ cube, year }: { cube: Cube; year: number }) {
       </p>
 
       <div className="mt-3 overflow-x-auto border-2 border-[var(--ink)] bg-[var(--paper)]">
-        <table className="w-full min-w-[46rem] text-sm">
+        <table className="w-full min-w-[52rem] text-sm">
           <thead><tr className="border-b-2 border-[var(--ink)]">{COLS.map(head)}</tr></thead>
           <tbody>
             {groups.map((g) => (
@@ -166,12 +166,13 @@ export default function Explorer({ cube, year }: { cube: Cube; year: number }) {
                 </td>
                 <td className="p-3 whitespace-nowrap">{nf(g.share * 100, g.share < 0.01 ? 2 : 1)} %</td>
                 <td className="p-3 whitespace-nowrap">{signed(g.change)}</td>
+                <td className="p-3 whitespace-nowrap">{signed(g.trend)}</td>
                 <td className="p-3 whitespace-nowrap">{g.bottle ? `${nf(g.bottle)} kr` : "–"}</td>
                 <td className="p-3 whitespace-nowrap">{millions(g.kronor)} kr</td>
                 <td className="p-3">{nf(g.articles)}</td>
               </tr>
             ))}
-            {!groups.length && <tr><td colSpan={7} className="p-4 text-[var(--muted)]">Inget vin med de här filtren.</td></tr>}
+            {!groups.length && <tr><td colSpan={8} className="p-4 text-[var(--muted)]">Inget vin med de här filtren.</td></tr>}
           </tbody>
         </table>
       </div>

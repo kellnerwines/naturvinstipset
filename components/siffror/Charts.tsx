@@ -143,3 +143,50 @@ export function DivergingBars({ rows }: { rows: { label: string; sub?: string; v
     </>
   );
 }
+
+const FORMATS = {
+  liter: (v: number) => (v >= 1e6 ? `${(v / 1e6).toLocaleString("sv-SE", { maximumFractionDigits: 1 })} mn liter` : `${Math.round(v).toLocaleString("sv-SE")} liter`),
+  andel: (v: number) => pct(v, 1),
+};
+
+/** Trendruta: en linje över åren, med första och sista värdet och förändringen. Hovra på en punkt för året. */
+export function TrendCard({ label, years, values, unit = "liter", href }: {
+  label: string; years: number[]; values: number[]; unit?: keyof typeof FORMATS; href?: string;
+}) {
+  const { show, box } = useTip();
+  const fmt = FORMATS[unit];
+  const W = 220, H = 64, p = 6;
+  const min = Math.min(...values), max = Math.max(...values);
+  const x = (i: number) => p + (i * (W - 2 * p)) / Math.max(values.length - 1, 1);
+  const y = (v: number) => (max === min ? H / 2 : p + (H - 2 * p) * (1 - (v - min) / (max - min)));
+  const first = values[0], last = values[values.length - 1];
+  const t = unit === "andel" ? last - first : first ? (last - first) / first : 0;
+  const up = t >= 0;
+  const body = (
+    <>
+      <p className="text-sm font-bold text-[var(--ink)]">{label}</p>
+      <p className="mt-1 flex flex-wrap items-baseline gap-x-2">
+        <span className="font-[family-name:var(--font-display)] font-black text-2xl sm:text-3xl leading-none whitespace-nowrap" style={{ color: up ? ALL : NATURAL }}>
+          {unit === "andel" ? `${up ? "+" : "−"}${(Math.abs(t) * 100).toLocaleString("sv-SE", { maximumFractionDigits: 1 })} p` : signed(t)}
+        </span>
+        <span className="text-xs text-[var(--muted)]">{years[0]}–{years[years.length - 1]}</span>
+      </p>
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-16 mt-2" role="img" aria-label={`${label}: ${fmt(first)} ${years[0]}, ${fmt(last)} ${years[years.length - 1]}`}>
+        <polyline points={values.map((v, i) => `${x(i)},${y(v)}`).join(" ")} fill="none" stroke={up ? ALL : NATURAL} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
+        {values.map((v, i) => (
+          <g key={years[i]} {...show(`${label} ${years[i]}: ${fmt(v)}`)} className="outline-none">
+            <rect x={x(i) - 14} y={0} width={28} height={H} fill="transparent" />
+            <circle cx={x(i)} cy={y(v)} r={4} fill={up ? ALL : NATURAL} stroke="var(--paper)" strokeWidth={2} />
+          </g>
+        ))}
+      </svg>
+      <p className="text-xs text-[var(--muted)] flex justify-between"><span>{fmt(first)}</span><span>{fmt(last)}</span></p>
+    </>
+  );
+  return (
+    <div className="border-2 border-[var(--ink)] bg-[var(--paper)] p-4">
+      {href ? <a href={href} className="block hover:opacity-80">{body}</a> : body}
+      {box}
+    </div>
+  );
+}

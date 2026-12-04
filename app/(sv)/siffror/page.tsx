@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import JsonLd from "@/components/JsonLd";
-import { ALL, BarList, CompareBars, DivergingBars, NATURAL } from "@/components/siffror/Charts";
+import { ALL, BarList, CompareBars, DivergingBars, NATURAL, TrendCard } from "@/components/siffror/Charts";
 import CsvButton from "@/components/siffror/CsvButton";
 import Explorer from "@/components/siffror/Explorer";
 import Insights, { type Insight } from "@/components/siffror/Insights";
 import { breadcrumbJsonLd, ogImages, publisherRef, SITE } from "@/lib/seo";
-import { change, MIN_MOVER_LITERS, sbStats, worldStats } from "@/lib/sbStats";
+import { change, MIN_MOVER_LITERS, sbStats, trend, worldStats } from "@/lib/sbStats";
 
 /*
   Vin i siffror: vad som säljs i Sverige, för den som skriver om vin. Underlaget är Systembolagets
@@ -76,9 +76,9 @@ function AsTable({ children, label = "Visa som tabell" }: { children: ReactNode;
   );
 }
 
-function SbTable({ rows, label, year }: { rows: { name: string; country?: string; liters: [number, number]; share: number; change: number }[]; label: string; year: number }) {
+function SbTable({ rows, label, year, first }: { rows: { name: string; country?: string; liters: [number, number]; share: number; change: number; trend?: number; series?: number[] }[]; label: string; year: number; first?: number }) {
   return (
-    <Table head={[label, `Liter ${year}`, "Andel", "Förändring"]}>
+    <Table head={[label, `Liter ${year}`, "Andel", `Mot ${year - 1}`, ...(first ? [`Sedan ${first}`] : [])]}>
       {rows.map((r) => (
         <tr key={`${r.name}|${r.country ?? ""}`} className="border-b border-[var(--rule-xs)] last:border-0 align-top">
           <td className="p-3 font-semibold">
@@ -88,6 +88,7 @@ function SbTable({ rows, label, year }: { rows: { name: string; country?: string
           <td className="p-3 whitespace-nowrap">{f(r.liters[1])}</td>
           <td className="p-3 whitespace-nowrap">{pctFine(r.share)}</td>
           <td className="p-3 whitespace-nowrap">{r.liters[0] ? delta(r.change) : "ny"}</td>
+          {first ? <td className="p-3 whitespace-nowrap">{r.series?.[0] ? delta(r.trend ?? 0) : "ny"}</td> : null}
         </tr>
       ))}
     </Table>
@@ -112,7 +113,7 @@ function Lead({ children }: { children: ReactNode }) {
   return <p className="text-[var(--muted)] leading-relaxed mt-2">{children}</p>;
 }
 
-const TOPICS = ["Volym", "Pris", "Länder och regioner", "Stil och förpackning", "Naturvin", "Världen"];
+const TOPICS = ["Trend", "Volym", "Pris", "Länder och regioner", "Stil och förpackning", "Naturvin", "Världen"];
 
 export default function NumbersPage() {
   const sb = sbStats();
@@ -120,8 +121,9 @@ export default function NumbersPage() {
   const mhl = (x: number) => `${x.toLocaleString("sv-SE", { maximumFractionDigits: 1 })} miljoner hektoliter`;
   const worldUp = [...w.oiv.countries].sort((a, b) => b.change - a.change)[0];
   const worldDown = [...w.oiv.countries].sort((a, b) => a.change - b.change)[0];
-  const [y0, y1] = sb.years;
-  const bottle = sb.bottle[1];
+  const [y0, y1] = sb.pair;
+  const [yFirst, yLast] = sb.span;
+  const bottle = sb.bottle[sb.bottle.length - 1];
   const rel = (p: [number, number]) => change(p);
   const naturalChange = rel(sb.natural.liters);
   const under100 = sb.bands.filter((_, i) => (sb.cube.bands[i + 1] ?? Infinity) <= 100).reduce((a, b) => a + b.share, 0);
@@ -134,7 +136,16 @@ export default function NumbersPage() {
 
   const insights: Insight[] = [];
   const add = (i: Insight | false | 0 | undefined | null) => { if (i) insights.push(i); };
-  add({ topic: "Volym", source: "Systembolaget", href: "#farg", big: delta(sb.change), text: `Så mycket ${sb.change < 0 ? "minskade" : "ökade"} vinförsäljningen på Systembolaget från ${y0} till ${y1}, till ${liters(sb.wine.liters[1])}.` });
+  const span = `${yFirst} och ${yLast}`;
+  const styleTrends = [...sb.styles].sort((a, b) => a.trend - b.trend);
+  const bigCountryTrends = sb.countries.slice(0, 10).sort((a, b) => b.trend - a.trend);
+  add({ topic: "Trend", source: "Systembolaget", href: "#trend", big: delta(sb.trend), text: `för vinförsäljningen på Systembolaget mellan ${span}, från ${liters(sb.series[0])} till ${liters(sb.total[1])}.${sb.series.every((v, i) => !i || v < sb.series[i - 1]) ? " Den har minskat varje år." : ""}` });
+  add(sb.types.length > 0 && { topic: "Trend", source: "Systembolaget", href: "#trend", big: delta([...sb.types].sort((a, b) => a.trend - b.trend)[0].trend), text: `för ${lower([...sb.types].sort((a, b) => a.trend - b.trend)[0].name)} mellan ${span}, mest av färgerna. Mousserande ${(sb.types.find((t) => t.name === "Mousserande vin")?.trend ?? 0) < 0 ? "minskade bara" : "ökade"} ${unsigned(sb.types.find((t) => t.name === "Mousserande vin")?.trend ?? 0)}.` });
+  add(styleTrends[0] && { topic: "Trend", source: "Systembolaget", href: "#trend", big: delta(styleTrends[0].trend), text: `för ${lower(styleTrends[0].name)} mellan ${span}. ${styleTrends.slice(1, 3).map((x) => `${x.name} ${delta(x.trend)}`).join(", ")}.` });
+  add(bigCountryTrends[0] && bigCountryTrends[0].trend > 0 && { topic: "Trend", source: "Systembolaget", href: "#lander", big: delta(bigCountryTrends[0].trend), text: `för ${bigCountryTrends[0].name} mellan ${span}, mest av de tio största vinländerna, medan Italien ${(sb.countries.find((c) => c.name === "Italien")?.trend ?? 0) < 0 ? "minskade" : "ökade"} ${unsigned(sb.countries.find((c) => c.name === "Italien")?.trend ?? 0)}.` });
+  add({ topic: "Trend", source: "Systembolaget", href: "#trend", big: delta(trend(sb.alcoholFreeSeries)), text: `för alkoholfritt vin mellan ${span}, medan vinet med alkohol minskade ${unsigned(sb.trend)}.` });
+  add({ topic: "Trend", source: "Systembolaget", href: "#trend", big: `${pct(sb.organicShareSeries[0])} → ${pct(sb.organicShareSeries[sb.organicShareSeries.length - 1])}`, text: `Så har den ekologiska andelen av vinet förändrats mellan ${span}. Ekovinet har minskat ${unsigned(trend(sb.organicSeries))} i liter.` });
+  add({ topic: "Volym", source: "Systembolaget", href: "#farg", big: delta(sb.change), text: `Så mycket ${sb.change < 0 ? "minskade" : "ökade"} vinförsäljningen på Systembolaget från ${y0} till ${y1}, till ${liters(sb.total[1])}.` });
   add(typesByChange.length > 1 && { topic: "Volym", source: "Systembolaget", href: "#farg", big: delta(typesByChange[0].change), text: `för ${lower(typesByChange[0].name)}, som ${typesByChange[0].change < 0 ? "tappade" : "ökade"} mest av färgerna. ${typesByChange[typesByChange.length - 1].name} klarade sig bäst med ${delta(typesByChange[typesByChange.length - 1].change)}.` });
   add(bottle?.median && { topic: "Pris", source: "Systembolaget", href: "#pris", big: kr(bottle.median), text: `kostar den typiska vinflaskan på Systembolaget. Hälften av alla liter i 75 cl-flaska säljs billigare, och bara ${pctFine(bottle.over200)} kostar 200 kr eller mer.` });
   add({ topic: "Pris", source: "Systembolaget", href: "#pris", big: pct(under100), text: `av allt vin säljs för under 100 kr räknat per 75 cl, boxar och flaskor tillsammans. Snittet är ${kr(sb.avgBottle[1])} per 75 cl.` });
@@ -176,7 +187,7 @@ export default function NumbersPage() {
           isAccessibleForFree: true,
           license: "https://creativecommons.org/licenses/by/4.0/",
           spatialCoverage: { "@type": "Place", name: "Sverige" },
-          temporalCoverage: `${y0}/${y1}`,
+          temporalCoverage: `${yFirst}/${yLast}`,
           keywords: ["vintrender", "vinförsäljning", "Systembolaget", "naturvin", "vinpriser", "bag-in-box", "ekologiskt vin"],
           variableMeasured: ["Försäljning i liter", "Uppskattad försäljning i kronor", "Antal artiklar", "Land", "Region", "Färg", "Förpackning", "Prisklass", "Ekologiskt"],
           isBasedOn: [
@@ -193,7 +204,7 @@ export default function NumbersPage() {
           <p className="inline-block self-start bg-[var(--accent)] text-[var(--fg)] border-2 border-[var(--ink)] text-sm font-bold px-2 py-0.5 mb-4">Data</p>
           <h1 className="text-5xl md:text-7xl mb-4">{TITLE}</h1>
           <p className="text-base text-[var(--muted)] leading-relaxed max-w-xl">
-            Vad svenskarna köper för vin, ur Systembolagets försäljning av alla {f(sb.wine.articles[1])} vinartiklar som såldes {y1}: {liters(sb.wine.liters[1])}, jämfört med {y0}. Och var naturvinet står. För den som skriver om vin, fritt att använda.
+            Vad svenskarna köper för vin, ur Systembolagets försäljning av alla {f(sb.wine.articles[sb.wine.articles.length - 1])} vinartiklar som såldes {y1}: {liters(sb.total[1])}, jämfört med åren tillbaka till {yFirst}. Och var naturvinet står. För den som skriver om vin, fritt att använda.
           </p>
           <nav className="flex flex-wrap gap-2 mt-6 text-sm font-bold" aria-label="På sidan">
             {nav.map(([href, label]) => (
@@ -209,8 +220,32 @@ export default function NumbersPage() {
           <Insights insights={insights} topics={TOPICS} />
         </Part>
 
-        <Part id="vinet" eyebrow={`Systembolagets försäljning ${y0}–${y1}`} title="Vinet i Sverige">
+        <Part id="vinet" eyebrow={`Systembolagets försäljning ${yFirst}–${yLast}`} title="Vinet i Sverige">
           <Lead>Sålda liter per artikel, sammanräknat. Vin är här rött, vitt, rosé och mousserande. Restauranger, webbutiker och resandeinförsel finns inte med.</Lead>
+
+          <H3 id="trend">Fem år i siffror</H3>
+          <Lead>Utvecklingen från {yFirst} till {yLast}. Andelarna visas som förändring i procentenheter. Hovra över en punkt för året. {yFirst} präglades av pandemins restriktioner för restauranger, så det året kan ligga högre än normalt.</Lead>
+          <div className="mt-5 grid gap-3 grid-cols-2 sm:grid-cols-3">
+            <TrendCard label="Allt vin" years={sb.years} values={sb.series} href="#farg" />
+            {sb.types.map((t) => <TrendCard key={t.name} label={t.name} years={sb.years} values={t.series} href="#farg" />)}
+            {sb.styles.map((t) => <TrendCard key={t.name} label={t.name} years={sb.years} values={t.series} href="#farg" />)}
+            <TrendCard label="Alkoholfritt vin" years={sb.years} values={sb.alcoholFreeSeries} href="#farg" />
+            <TrendCard label="Ekologiskt, andel" years={sb.years} values={sb.organicShareSeries} unit="andel" href="#farg" />
+            {sb.bib && <TrendCard label="Bag-in-box, andel" years={sb.years} values={sb.bib.shareSeries} unit="andel" href="#forpackning" />}
+          </div>
+          <AsTable>
+            <Table head={["", ...sb.years.map(String), `${yFirst}–${yLast}`]}>
+              {[["Allt vin", sb.series], ...sb.types.map((t) => [t.name, t.series] as const), ...sb.styles.map((t) => [t.name, t.series] as const), ["Alkoholfritt vin", sb.alcoholFreeSeries], ["Ekologiskt", sb.organicSeries]].map(([name, v]) => (
+                <tr key={name as string} className="border-b border-[var(--rule-xs)] last:border-0">
+                  <td className="p-3 font-semibold">{name as string}</td>
+                  {(v as number[]).map((x, i) => <td key={i} className="p-3 whitespace-nowrap">{f(Math.round(x / 1000))}</td>)}
+                  <td className="p-3 whitespace-nowrap">{delta(trend(v as number[]))}</td>
+                </tr>
+              ))}
+            </Table>
+            <p className="text-xs text-[var(--muted)] mt-2">Tusental liter.</p>
+            <CsvButton filename={`systembolaget-vin-${yFirst}-${yLast}.csv`} rows={[["", ...sb.years.map(String)], ["Allt vin", ...sb.series], ...sb.types.map((t) => [t.name, ...t.series]), ...sb.styles.map((t) => [t.name, ...t.series]), ["Alkoholfritt vin", ...sb.alcoholFreeSeries], ["Ekologiskt", ...sb.organicSeries], ...(sb.bib ? [["Bag-in-box", ...sb.packaging.find((p) => p.name === "Bag-in-box")!.series]] : [])]} />
+          </AsTable>
 
           <H3 id="farg">Färger och stilar</H3>
           <Lead>Förändringen i sålda liter från {y0} till {y1}. Allt vin tillsammans: {delta(sb.change)}. Stilarna som prosecco och amarone är sökta på artikelns namn eller region.</Lead>
@@ -222,7 +257,7 @@ export default function NumbersPage() {
             { label: "Glögg", value: rel(sb.glogg), tip: `Glögg och glühwein: ${liters(sb.glogg[1])} ${y1}` },
           ]} />
           <AsTable>
-            <SbTable rows={sb.types} label="Färg" year={y1} />
+            <SbTable rows={sb.types} label="Färg" year={y1} first={yFirst} />
           </AsTable>
 
           <H3 id="pris">Vad vinet kostar</H3>
@@ -231,15 +266,15 @@ export default function NumbersPage() {
           </Lead>
           <BarList color={ALL} unit="andel" rows={sb.bands.map((b) => ({ label: b.name, value: b.share, tip: `${b.name} per 75 cl: ${liters(b.liters[1])}, ${pctFine(b.share)} av allt vin, ${delta(b.change)} mot ${y0}` }))} />
           <AsTable>
-            <SbTable rows={sb.bands} label="Pris per 75 cl" year={y1} />
+            <SbTable rows={sb.bands} label="Pris per 75 cl" year={y1} first={yFirst} />
           </AsTable>
 
           <H3 id="lander">Länderna</H3>
           <Lead>Förändringen för de 15 största vinländerna.</Lead>
           <DivergingBars rows={sb.countries.slice(0, 15).map((c) => ({ label: c.name, value: c.change, tip: `${c.name}: ${liters(c.liters[1])} ${y1}, ${pctFine(c.share)} av allt vin, ${delta(c.change)}` }))} />
           <AsTable>
-            <SbTable rows={sb.countries} label="Land" year={y1} />
-            <CsvButton filename={`systembolaget-vin-per-land-${y1}.csv`} rows={[["Land", `Liter ${y0}`, `Liter ${y1}`, "Förändring"], ...sb.countries.map((c) => [c.name, c.liters[0], c.liters[1], Math.round(c.change * 1000) / 1000])]} />
+            <SbTable rows={sb.countries} label="Land" year={y1} first={yFirst} />
+            <CsvButton filename={`systembolaget-vin-per-land-${y1}.csv`} rows={[["Land", ...sb.years.map((y) => `Liter ${y}`)], ...sb.countries.map((c) => [c.name, ...c.series])]} />
           </AsTable>
 
           <H3 id="varde">Liter eller kronor</H3>
@@ -267,15 +302,15 @@ export default function NumbersPage() {
           <Lead>Regionerna som ökade och minskade mest, bland dem som sålde minst {f(MIN_MOVER_LITERS / 1_000_000)} miljon liter {y1}.</Lead>
           <DivergingBars rows={[...sb.regionMovers.up, ...sb.regionMovers.down.slice().reverse()].map((r) => ({ label: r.name, sub: r.country, value: r.change, tip: `${r.name}, ${r.country}: ${liters(r.liters[1])} ${y1}, ${delta(r.change)}` }))} />
           <AsTable label="Visa alla regioner">
-            <SbTable rows={sb.regions} label="Region" year={y1} />
-            <CsvButton filename={`systembolaget-vin-per-region-${y1}.csv`} rows={[["Region", "Land", `Liter ${y0}`, `Liter ${y1}`, "Förändring"], ...sb.regions.map((r) => [r.name, r.country, r.liters[0], r.liters[1], Math.round(r.change * 1000) / 1000])]} />
+            <SbTable rows={sb.regions} label="Region" year={y1} first={yFirst} />
+            <CsvButton filename={`systembolaget-vin-per-region-${y1}.csv`} rows={[["Region", "Land", ...sb.years.map((y) => `Liter ${y}`)], ...sb.regions.map((r) => [r.name, r.country, ...r.series])]} />
           </AsTable>
 
           <H3 id="forpackning">Förpackningarna</H3>
           <Lead>Andel av sålda liter {y1}.</Lead>
           <BarList color={ALL} unit="andel" rows={sb.packaging.slice(0, 8).map((p) => ({ label: p.name, value: p.share, tip: `${p.name}: ${liters(p.liters[1])} ${y1}, ${delta(p.change)}` }))} />
           <AsTable>
-            <SbTable rows={sb.packaging} label="Förpackning" year={y1} />
+            <SbTable rows={sb.packaging} label="Förpackning" year={y1} first={yFirst} />
           </AsTable>
 
           <H3 id="topp">Mest sålda vinerna {y1}</H3>
@@ -292,7 +327,7 @@ export default function NumbersPage() {
 
         <Part id="utforska" eyebrow="Gräv själv" title="Utforska datan">
           <Lead>Allt vin på Systembolaget {y1}. Välj vad du vill gruppera efter och klicka dig nedåt: ett land, sedan färgerna i landet, sedan prisklasserna. Sortera på valfri kolumn och ladda ner det du hittat.</Lead>
-          <Explorer cube={sb.cube} year={y1} />
+          <Explorer cube={sb.explorerCube} first={yFirst} year={y1} />
         </Part>
 
         <Part id="naturvin" eyebrow="Det som går att mäta" title="Naturvinet">
@@ -300,7 +335,7 @@ export default function NumbersPage() {
             Det finns ingen officiell statistik över naturvin i Sverige. Systembolaget har ingen kategori för det, och webbutikerna redovisar ingen försäljning. Det vi kan mäta är de naturviner från vår lista som säljs på Systembolaget: {sb.natural.wines} viner som vi har kunnat para ihop med en artikel i försäljningsfilen. Siffran är därför en nedre gräns.
           </Lead>
           <Lead>
-            {capital(liters(sb.natural.liters[1]))} såldes {y1}, {pctFine(sb.naturalShare)} av allt vin. Det är {delta(naturalChange)} mot {y0}, medan vinet i stort {sb.change < 0 ? "minskade" : "ökade"} {unsigned(sb.change)}.
+            {capital(liters(sb.natural.liters[1]))} såldes {y1}, {pctFine(sb.naturalShare)} av allt vin. Det är {delta(naturalChange)} mot {y0}, medan vinet i stort {sb.change < 0 ? "minskade" : "ökade"} {unsigned(sb.change)}. Bakåt i tiden säger siffran mindre, eftersom många av vinerna inte fanns på Systembolaget då: {liters(sb.natural.series[0])} {yFirst}.
           </Lead>
           <Table head={["Vin", `Liter ${y1}`, "Förändring"]}>
             {sb.natural.top.map((t) => (
@@ -328,7 +363,7 @@ export default function NumbersPage() {
           <Lead>Förändringen från {w.oiv.years[0]} till {w.oiv.years[1]} enligt OIV, och försäljningen på Systembolaget i liter som jämförelse. OIV räknar konsumtion som produktion plus import minus export, så siffrorna är inte mätta på samma sätt.</Lead>
           <DivergingBars rows={[
             { label: "Världen", value: w.oiv.consumptionChange, tip: `Världen: ${mhl(w.oiv.consumption[1])} ${w.oiv.years[1]}` },
-            { label: "Sverige", sub: "Systembolaget", value: sb.change, tip: `Sverige, sålda liter på Systembolaget: ${liters(sb.wine.liters[1])} ${y1}` },
+            { label: "Sverige", sub: "Systembolaget", value: sb.change, tip: `Sverige, sålda liter på Systembolaget: ${liters(sb.total[1])} ${y1}` },
             ...w.oiv.countries.map((c) => ({ label: c.name, value: c.change, tip: `${c.name}: ${mhl(c.mhl[1])} ${w.oiv.years[1]}, ${delta(c.change)}` })),
           ]} />
           <AsTable>
@@ -352,7 +387,7 @@ export default function NumbersPage() {
           <h2 className="text-3xl md:text-4xl">Så har vi räknat</h2>
           <div className="text-[var(--muted)] leading-relaxed mt-3 space-y-3">
             <p>
-              Underlaget är Systembolagets fil med försäljning per artikel för {y0} och {y1}, som de publicerar på <a href={sb.source.url} className={link}>omsystembolaget.se</a>. Den innehåller varje artikel som sålts, med land, region, förpackning, pris, ekologisk märkning och sålda liter. Vi räknade ihop den {date(sb.source.generated)}.
+              Underlaget är Systembolagets filer med försäljning per artikel för {yFirst}–{yLast}, som de publicerar på <a href={sb.source.url} className={link}>omsystembolaget.se</a>. Den innehåller varje artikel som sålts, med land, region, förpackning, pris, ekologisk märkning och sålda liter. Vi räknade ihop den {date(sb.source.generated)}.
             </p>
             <p>
               Vin är rött, vitt, rosé och mousserande. Starkvin, glögg, sake och liknande räknas inte, utom där glöggen nämns för sig. Regioner där Systembolaget bara anger landet räknas inte som regioner.
