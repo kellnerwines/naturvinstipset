@@ -1,0 +1,165 @@
+"""
+Gör om Systembolagets artikellistor (försäljning i liter per artikel och år) till
+data/systembolaget-statistik.json, som /siffror läser. Bara summor sparas, inte hela listorna.
+
+Filerna finns på https://www.omsystembolaget.se/foretagsfakta/systembolaget-i-siffror/forsaljningsstatistik/
+("Försäljning per artikel under <år> (excel)"). Ladda ner de två senaste åren och kör:
+
+    python3 -m venv /tmp/sb && /tmp/sb/bin/pip install openpyxl
+    /tmp/sb/bin/python scripts/systembolaget-statistik.py Artikellistan_2024.xlsx Artikellistan_2025.xlsx
+
+Skriptet hämtar också Naturvinstipsets publicerade viner från /api/wines och räknar hur mycket
+av dem som såldes på Systembolaget. Ett vin räknas bara om artikelns namn eller producent
+stämmer med vinet; annars hamnar det under "mismatched" så att länken kan rättas.
+"""
+
+import collections, datetime, json, os, re, sys, unicodedata, urllib.request
+import openpyxl
+
+SOURCE_URL = "https://www.omsystembolaget.se/foretagsfakta/systembolaget-i-siffror/forsaljningsstatistik/"
+WINES_URL = "https://www.naturvinstipset.se/api/wines"
+UA = "NaturvinstipsetBot/1.0 (+https://www.naturvinstipset.se; kellnerwines)"
+WINE = ["Rött vin", "Vitt vin", "Rosévin", "Mousserande vin"]
+
+
+def load(path):
+    ws = openpyxl.load_workbook(path, read_only=True).worksheets[0]
+    rows = list(ws.iter_rows(values_only=True))
+    head = next(i for i, r in enumerate(rows) if r and r[0] == "Artnr")
+    return [dict(zip(rows[head], r)) for r in rows[head + 1:] if r and r[0] is not None]
+
+
+def liters(rows):
+    return round(sum(r["Försäljning i liter"] or 0 for r in rows))
+
+
+def norm(s):
+    s = unicodedata.normalize("NFD", s or "").encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", " ", s)
+
+
+def by(rows, key):
+    out = collections.Counter()
+    for r in rows:
+        out[key(r)] += r["Försäljning i liter"] or 0
+    return out
+
+
+def main(old_path, new_path):
+    years = [int(re.search(r"(20\d\d)", os.path.basename(p)).group(1)) for p in (old_path, new_path)]
+    data = [load(old_path), load(new_path)]
+    wine = [[r for r in rs if r["Varugrupp"] == "Vin" and r["Varugrupp detalj"] in WINE] for rs in data]
+
+    def pair(f):
+        return [round(f(i)) for i in range(2)]
+
+    def grouped(key, minimum=0, limit=None):
+        a, b = by(wine[0], key), by(wine[1], key)
+        keys = [k for k in b if k and b[k] >= minimum]
+        keys.sort(key=lambda k: -b[k])
+        return [(k, [round(a.get(k, 0)), round(b[k])]) for k in keys[:limit]]
+
+    # Pris för en vanlig flaska (750 ml) vägt efter hur mycket som såldes: hälften av litrarna
+    # kostar mindre än medianen. Priset är artikelns pris när listan togs fram, inte årets snitt.
+    def bottle(i):
+        rs = sorted((r for r in wine[i] if r["Buteljtyp"] == "Helbutelj" and r["Volym i ml"] == 750 and (r["Försäljning i liter"] or 0) > 0),
+                    key=lambda r: r["Aktuellt pris"])
+        total, acc, median = liters(rs), 0, None
+        for r in rs:
+            acc += r["Försäljning i liter"]
+            if median is None and acc >= total / 2:
+                median = r["Aktuellt pris"]
+        share = lambda limit: round(liters([r for r in rs if r["Aktuellt pris"] >= limit]) / total, 4)
+        return {"median": median, "over200": share(200), "over300": share(300)}
+
+    # Kuben som utforskaren på /siffror räknar ur: liter, antal artiklar och uppskattade kronor per
+    # land, färg, förpackning, ekologiskt och prisklass. Prisklassen är priset omräknat till 75 cl,
+    # så att en box på 3 liter jämförs med en flaska. Kronorna är artikelns pris gånger sålda enheter.
+    bands = [0, 80, 100, 150, 200, 300, 500]
+    band = lambda r: max(i for i, b in enumerate(bands) if (r["Aktuellt pris"] or 0) / (r["Volym i ml"] or 750) * 750 >= b)
+    dims = {k: sorted({r[k] for rs in wine for r in rs if r[k]}) for k in ("Land", "Varugrupp detalj", "Buteljtyp")}
+    cube = collections.defaultdict(lambda: [0.0] * 6)
+    for i in range(2):
+        for r in wine[i]:
+            sold = r["Försäljning i liter"] or 0
+            if not r["Land"] or not r["Buteljtyp"]:
+                continue
+            key = (dims["Land"].index(r["Land"]), dims["Varugrupp detalj"].index(r["Varugrupp detalj"]), dims["Buteljtyp"].index(r["Buteljtyp"]), int(bool(r["Ekologisk"])), band(r))
+            c = cube[key]
+            c[i] += sold
+            c[2 + i] += 1 if sold > 0 else 0
+            c[4 + i] += sold * 1000 / (r["Volym i ml"] or 750) * (r["Aktuellt pris"] or 0)
+
+    alcohol_free = lambda rs: [r for r in rs if (r["Rubrik"] or "").startswith("ALKOHOLFRITT, ") and not re.search(r"glögg|cider", r["Rubrik"], re.I)]
+    rubrik = lambda rs, prefix: [r for r in rs if (r["Rubrik"] or "").upper().startswith(prefix)]
+
+    out = {
+        "source": {"name": "Systembolaget, försäljning per artikel", "url": SOURCE_URL, "generated": datetime.date.today().isoformat()},
+        "years": years,
+        "wine": {"liters": pair(lambda i: liters(wine[i])), "articles": pair(lambda i: sum(1 for r in wine[i] if (r["Försäljning i liter"] or 0) > 0))},
+        "types": [{"name": k, "liters": v} for k, v in grouped(lambda r: r["Varugrupp detalj"])],
+        "countries": [{"name": k, "liters": v} for k, v in grouped(lambda r: r["Land"], minimum=100_000)],
+        # Regioner där artikeln bara anger landet ("Italien, Italien") räknas inte som region.
+        "regions": [{"country": k[0], "name": k[1], "liters": v} for k, v in grouped(lambda r: (r["Land"], r["Region"]) if r["Region"] and r["Region"] != r["Land"] else None, minimum=100_000)],
+        "packaging": [{"name": k, "liters": v} for k, v in grouped(lambda r: r["Buteljtyp"], minimum=100_000)],
+        "organic": pair(lambda i: liters([r for r in wine[i] if r["Ekologisk"]])),
+        "bottle": [bottle(0), bottle(1)],
+        "top": [{"name": r["Namn"], "producer": r["Producentnamn"], "country": r["Land"], "package": r["Buteljtyp"], "liters": round(r["Försäljning i liter"])}
+                for r in sorted(wine[1], key=lambda r: -(r["Försäljning i liter"] or 0))[:10]],
+        "champagne": pair(lambda i: liters(rubrik(data[i], "CHAMPAGNE"))),
+        # Stilar som syns i vindebatten, sökta på namn, region eller rubrik.
+        "styles": [{"name": name, "liters": pair(lambda i, test=test: liters([r for r in data[i] if test(r)]))} for name, test in [
+            ("Champagne", lambda r: (r["Rubrik"] or "").upper().startswith("CHAMPAGNE")),
+            ("Prosecco", lambda r: "prosecco" in f"{r['Namn']} {r['Kvittonamn']} {r['Region']}".lower()),
+            ("Cava", lambda r: r["Region"] == "Cava" or "cava" in (r["Namn"] or "").lower()),
+            ("Amarone", lambda r: "amarone" in f"{r['Namn']} {r['Kvittonamn']}".lower()),
+            ("Portvin", lambda r: r["Land"] == "Portugal" and re.search(r"port", r["Rubrik"] or "", re.I)),
+        ]],
+        "glogg": pair(lambda i: liters(rubrik(data[i], "GLÖGG"))),
+        "alcoholFreeWine": pair(lambda i: liters(alcohol_free(data[i]))),
+        "cube": {
+            "countries": dims["Land"], "types": dims["Varugrupp detalj"], "packages": dims["Buteljtyp"], "bands": bands,
+            # [land, färg, förpackning, eko, prisklass, liter år 1, liter år 2, artiklar år 1, artiklar år 2, kronor år 1, kronor år 2]
+            "rows": [list(k) + [round(v) for v in c] for k, c in sorted(cube.items()) if c[0] or c[1]],
+        },
+    }
+
+    # Naturvinstipsets viner på Systembolaget: artikelnumret står sist i produktadressen.
+    req = urllib.request.Request(WINES_URL, headers={"User-Agent": UA})
+    wines = [w for w in json.load(urllib.request.urlopen(req)) if w.get("published")]
+    articles = [{str(r["Artnr"]): r for r in rs} for rs in data]
+    matched, mismatched = [], []
+    for w in wines:
+        urls = [o["url"] for o in w.get("offers") or [] if o.get("shop") == "Systembolaget"] + [w.get("systembolagetUrl") or ""]
+        nr = next((m.group(1) for u in urls if (m := re.search(r"-(\d{5,})/?$", u))), None)
+        if not nr:
+            continue
+        sb = articles[1].get(nr) or articles[0].get(nr)
+        if not sb:
+            continue
+        ours = {t for t in norm(f"{w['name']} {w['producer']}").split() if len(t) >= 4}
+        theirs = set(norm(f"{sb['Namn']} {sb['Producentnamn']}").split())
+        if not ours & theirs:
+            mismatched.append({"slug": w["slug"], "sb": f"{sb['Producentnamn']}, {sb['Namn']}", "artnr": nr})
+            continue
+        sold = [round((articles[i].get(nr) or {}).get("Försäljning i liter") or 0) for i in range(2)]
+        matched.append({"slug": w["slug"], "name": w["name"], "producer": w["producer"], "liters": sold})
+    matched.sort(key=lambda m: -m["liters"][1])
+    out["natural"] = {
+        "checked": datetime.date.today().isoformat(),
+        "wines": len(matched),
+        "liters": [sum(m["liters"][i] for m in matched) for i in range(2)],
+        "top": matched[:10],
+        "mismatched": mismatched,
+    }
+
+    with open("data/systembolaget-statistik.json", "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    print(f"Skrev data/systembolaget-statistik.json: {len(matched)} naturviner matchade, {len(mismatched)} stämde inte")
+    for m in mismatched:
+        print(f"  {m['slug']}: Systembolagets artikel {m['artnr']} är {m['sb']}")
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:3])
