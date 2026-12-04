@@ -1,0 +1,1043 @@
+{
+ "source": {
+  "name": "Systembolaget, försäljning per artikel",
+  "url": "https://www.omsystembolaget.se/foretagsfakta/systembolaget-i-siffror/forsaljningsstatistik/",
+  "generated": "2026-12-04"
+ },
+ "years": [
+  2024,
+  2025
+ ],
+ "wine": {
+  "liters": [
+   204260790,
+   196765081
+  ],
+  "articles": [
+   16652,
+   16932
+  ]
+ },
+ "types": [
+  {
+   "name": "Rött vin",
+   "liters": [
+    91405696,
+    86442784
+   ]
+  },
+  {
+   "name": "Vitt vin",
+   "liters": [
+    70419901,
+    68901916
+   ]
+  },
+  {
+   "name": "Mousserande vin",
+   "liters": [
+    24446170,
+    24298762
+   ]
+  },
+  {
+   "name": "Rosévin",
+   "liters": [
+    17989023,
+    17121619
+   ]
+  }
+ ],
+ "countries": [
+  {
+   "name": "Italien",
+   "liters": [
+    53108845,
+    51390944
+   ]
+  },
+  {
+   "name": "Frankrike",
+   "liters": [
+    33222709,
+    35526248
+   ]
+  },
+  {
+   "name": "Spanien",
+   "liters": [
+    30795843,
+    27505378
+   ]
+  },
+  {
+   "name": "Sydafrika",
+   "liters": [
+    17847877,
+    16106163
+   ]
+  },
+  {
+   "name": "Australien",
+   "liters": [
+    13044044,
+    12549355
+   ]
+  },
+  {
+   "name": "Chile",
+   "liters": [
+    11335635,
+    11563903
+   ]
+  },
+  {
+   "name": "Tyskland",
+   "liters": [
+    9966915,
+    10195145
+   ]
+  },
+  {
+   "name": "USA",
+   "liters": [
+    11172675,
+    8635795
+   ]
+  },
+  {
+   "name": "Portugal",
+   "liters": [
+    8471116,
+    8120548
+   ]
+  },
+  {
+   "name": "Argentina",
+   "liters": [
+    3219559,
+    2922359
+   ]
+  },
+  {
+   "name": "Ungern",
+   "liters": [
+    2923231,
+    2558745
+   ]
+  },
+  {
+   "name": "Nya Zeeland",
+   "liters": [
+    2210553,
+    2451441
+   ]
+  },
+  {
+   "name": "Bulgarien",
+   "liters": [
+    2919079,
+    2411532
+   ]
+  },
+  {
+   "name": "Österrike",
+   "liters": [
+    1945316,
+    1977492
+   ]
+  },
+  {
+   "name": "Moldavien",
+   "liters": [
+    521394,
+    1138268
+   ]
+  },
+  {
+   "name": "EU",
+   "liters": [
+    947852,
+    1055650
+   ]
+  },
+  {
+   "name": "Grekland",
+   "liters": [
+    148590,
+    166532
+   ]
+  }
+ ],
+ "regions": [
+  {
+   "country": "Sydafrika",
+   "name": "Western Cape",
+   "liters": [
+    13498618,
+    12077586
+   ]
+  },
+  {
+   "country": "Italien",
+   "name": "Apulien",
+   "liters": [
+    9548263,
+    9113977
+   ]
+  },
+  {
+   "country": "Chile",
+   "name": "Valle Central",
+   "liters": [
+    9049319,
+    8553527
+   ]
+  },
+  {
+   "country": "Italien",
+   "name": "Venetien",
+   "liters": [
+    9000399,
+    8187017
+   ]
+  },
+  {
+   "country": "USA",
+   "name": "Kalifornien",
+   "liters": [
+    10341822,
+    7968499
+   ]
+  },
+  {
+   "country": "Australien",
+   "name": "South Eastern Australia",
+   "liters": [
+    8445646,
+    7613702
+   ]
+  },
+  {
+   "country": "Frankrike",
+   "name": "Languedoc-Roussillon",
+   "liters": [
+    6455621,
+    6987343
+   ]
+  },
+  {
+   "country": "Spanien",
+   "name": "Cava",
+   "liters": [
+    7761323,
+    6723636
+   ]
+  },
+  {
+   "country": "Italien",
+   "name": "Piemonte",
+   "liters": [
+    5274226,
+    5363020
+   ]
+  },
+  {
+   "country": "Italien",
+   "name": "Sicilien",
+   "liters": [
+    4970945,
+    4879186
+   ]
+  },
+  {
+   "country": "Frankrike",
+   "name": "Bourgogne",
+   "liters": [
+    3768644,
+    4435054
+   ]
+  },
+  {
+   "country": "Frankrike",
+   "name": "Rhonedalen",
+   "liters": [
+    4183426,
+    4350046
+   ]
+  },
+  {
+   "country": "Spanien",
+   "name": "Kastilien-La Mancha",
+   "liters": [
+    3694697,
+    3588375
+   ]
+  },
+  {
+   "country": "Australien",
+   "name": "South Australia",
+   "liters": [
+    3234789,
+    3400283
+   ]
+  },
+  {
+   "country": "Tyskland",
+   "name": "Pfalz",
+   "liters": [
+    2860125,
+    3232039
+   ]
+  },
+  {
+   "country": "Italien",
+   "name": "Toscana",
+   "liters": [
+    2652095,
+    2723596
+   ]
+  },
+  {
+   "country": "Spanien",
+   "name": "Rioja",
+   "liters": [
+    2533380,
+    2470148
+   ]
+  },
+  {
+   "country": "Argentina",
+   "name": "Cuyo",
+   "liters": [
+    2736638,
+    2455246
+   ]
+  },
+  {
+   "country": "Bulgarien",
+   "name": "Trakiska låglandet",
+   "liters": [
+    2918154,
+    2295877
+   ]
+  },
+  {
+   "country": "Portugal",
+   "name": "Lisboa",
+   "liters": [
+    2762210,
+    2282731
+   ]
+  },
+  {
+   "country": "Nya Zeeland",
+   "name": "Marlborough",
+   "liters": [
+    2088255,
+    2270822
+   ]
+  },
+  {
+   "country": "Frankrike",
+   "name": "Champagne",
+   "liters": [
+    1833269,
+    1843184
+   ]
+  },
+  {
+   "country": "Ungern",
+   "name": "Balaton",
+   "liters": [
+    1973833,
+    1733291
+   ]
+  },
+  {
+   "country": "Frankrike",
+   "name": "Frankrike sydväst",
+   "liters": [
+    1610753,
+    1609020
+   ]
+  },
+  {
+   "country": "Österrike",
+   "name": "Niederösterreich",
+   "liters": [
+    1500984,
+    1514022
+   ]
+  },
+  {
+   "country": "Tyskland",
+   "name": "Rheinhessen",
+   "liters": [
+    1374473,
+    1447537
+   ]
+  },
+  {
+   "country": "Frankrike",
+   "name": "Loiredalen",
+   "liters": [
+    1239447,
+    1443360
+   ]
+  },
+  {
+   "country": "Portugal",
+   "name": "Tejo",
+   "liters": [
+    1409437,
+    1418074
+   ]
+  },
+  {
+   "country": "Frankrike",
+   "name": "Alsace",
+   "liters": [
+    1405764,
+    1370450
+   ]
+  },
+  {
+   "country": "Italien",
+   "name": "Abruzzerna",
+   "liters": [
+    1614103,
+    1359461
+   ]
+  },
+  {
+   "country": "Spanien",
+   "name": "Katalonien",
+   "liters": [
+    1440140,
+    1285866
+   ]
+  },
+  {
+   "country": "Tyskland",
+   "name": "Mosel",
+   "liters": [
+    1314777,
+    1225420
+   ]
+  },
+  {
+   "country": "Italien",
+   "name": "Marche",
+   "liters": [
+    1120624,
+    1169992
+   ]
+  },
+  {
+   "country": "Portugal",
+   "name": "Alentejo",
+   "liters": [
+    1055526,
+    1057660
+   ]
+  },
+  {
+   "country": "Frankrike",
+   "name": "Bordeaux",
+   "liters": [
+    788255,
+    1041877
+   ]
+  },
+  {
+   "country": "Frankrike",
+   "name": "Provence",
+   "liters": [
+    996387,
+    969764
+   ]
+  },
+  {
+   "country": "Italien",
+   "name": "Trevenezie",
+   "liters": [
+    752071,
+    917733
+   ]
+  },
+  {
+   "country": "Portugal",
+   "name": "Vinho Verde",
+   "liters": [
+    844755,
+    854298
+   ]
+  },
+  {
+   "country": "Tyskland",
+   "name": "Rhein",
+   "liters": [
+    928182,
+    843552
+   ]
+  },
+  {
+   "country": "Portugal",
+   "name": "Península de Setúbal",
+   "liters": [
+    794222,
+    839794
+   ]
+  },
+  {
+   "country": "Spanien",
+   "name": "Murcia",
+   "liters": [
+    937147,
+    748610
+   ]
+  },
+  {
+   "country": "Tyskland",
+   "name": "Rheingau",
+   "liters": [
+    652466,
+    698971
+   ]
+  },
+  {
+   "country": "Chile",
+   "name": "Aconcagua",
+   "liters": [
+    328731,
+    656638
+   ]
+  },
+  {
+   "country": "USA",
+   "name": "Washington State",
+   "liters": [
+    662562,
+    546780
+   ]
+  },
+  {
+   "country": "Spanien",
+   "name": "Kastilien-León",
+   "liters": [
+    552808,
+    536363
+   ]
+  },
+  {
+   "country": "Italien",
+   "name": "Trentino-Alto Adige",
+   "liters": [
+    366933,
+    359390
+   ]
+  },
+  {
+   "country": "Frankrike",
+   "name": "Jura",
+   "liters": [
+    262399,
+    346945
+   ]
+  },
+  {
+   "country": "Frankrike",
+   "name": "Méditerranée",
+   "liters": [
+    323099,
+    283150
+   ]
+  },
+  {
+   "country": "Australien",
+   "name": "Victoria",
+   "liters": [
+    207456,
+    260259
+   ]
+  },
+  {
+   "country": "Spanien",
+   "name": "Galicien",
+   "liters": [
+    212889,
+    202739
+   ]
+  },
+  {
+   "country": "Ungern",
+   "name": "Duna–Tisza közi",
+   "liters": [
+    226803,
+    193710
+   ]
+  },
+  {
+   "country": "Österrike",
+   "name": "Burgenland",
+   "liters": [
+    159514,
+    147020
+   ]
+  },
+  {
+   "country": "Portugal",
+   "name": "Dão",
+   "liters": [
+    171476,
+    134923
+   ]
+  },
+  {
+   "country": "Portugal",
+   "name": "Douro",
+   "liters": [
+    93824,
+    122298
+   ]
+  },
+  {
+   "country": "Italien",
+   "name": "Molise",
+   "liters": [
+    128692,
+    118081
+   ]
+  },
+  {
+   "country": "Bulgarien",
+   "name": "Danube Plain",
+   "liters": [
+    718,
+    115383
+   ]
+  },
+  {
+   "country": "Grekland",
+   "name": "Makedonien",
+   "liters": [
+    66580,
+    108988
+   ]
+  }
+ ],
+ "packaging": [
+  {
+   "name": "Bag-in-box",
+   "liters": [
+    106282192,
+    99835844
+   ]
+  },
+  {
+   "name": "Helbutelj",
+   "liters": [
+    74571691,
+    73511336
+   ]
+  },
+  {
+   "name": "PET-flaska",
+   "liters": [
+    5528002,
+    5489297
+   ]
+  },
+  {
+   "name": "Hellitersbutelj",
+   "liters": [
+    4872288,
+    5471504
+   ]
+  },
+  {
+   "name": "Tetra Brik",
+   "liters": [
+    5631031,
+    5408662
+   ]
+  },
+  {
+   "name": "Tetra Prisma",
+   "liters": [
+    2676641,
+    2492569
+   ]
+  },
+  {
+   "name": "Halvbutelj",
+   "liters": [
+    2280448,
+    2155422
+   ]
+  },
+  {
+   "name": "Påse",
+   "liters": [
+    958858,
+    961936
+   ]
+  },
+  {
+   "name": "Burk",
+   "liters": [
+    521622,
+    594732
+   ]
+  },
+  {
+   "name": "Magnum",
+   "liters": [
+    344508,
+    326276
+   ]
+  },
+  {
+   "name": "Kvartsbutelj",
+   "liters": [
+    338370,
+    303456
+   ]
+  },
+  {
+   "name": "Tetra Brik Mini",
+   "liters": [
+    200030,
+    188018
+   ]
+  }
+ ],
+ "organic": [
+  51368674,
+  47272849
+ ],
+ "bottle": [
+  {
+   "median": 109,
+   "over200": 0.067,
+   "over300": 0.0246
+  },
+  {
+   "median": 109,
+   "over200": 0.0685,
+   "over300": 0.0252
+  }
+ ],
+ "top": [
+  {
+   "name": "Castillo de Gredos White wine",
+   "producer": "Bodegas Vinartis",
+   "country": "Spanien",
+   "package": "Bag-in-box",
+   "liters": 2170269
+  },
+  {
+   "name": "Les Fumées Blanches Sauvignon Blanc",
+   "producer": "François Lurton",
+   "country": "Frankrike",
+   "package": "Bag-in-box",
+   "liters": 2166795
+  },
+  {
+   "name": "Puy Chéri Syrah Rosé",
+   "producer": "Foncalieu",
+   "country": "Frankrike",
+   "package": "Bag-in-box",
+   "liters": 1951476
+  },
+  {
+   "name": "Il Barone Rosso",
+   "producer": "ViniMundi",
+   "country": "Italien",
+   "package": "Bag-in-box",
+   "liters": 1913577
+  },
+  {
+   "name": "Lisa 1503 Bianco D'Artista",
+   "producer": "Oenoforos",
+   "country": "Spanien",
+   "package": "Bag-in-box",
+   "liters": 1736661
+  },
+  {
+   "name": "Lisa 1503",
+   "producer": "Nordic Sea Winery",
+   "country": "Italien",
+   "package": "Bag-in-box",
+   "liters": 1734573
+  },
+  {
+   "name": "In the MOOD for Chenin Blanc",
+   "producer": "Perdeberg Winery",
+   "country": "Sydafrika",
+   "package": "Bag-in-box",
+   "liters": 1714323
+  },
+  {
+   "name": "Crazy Cat Chenin Blanc",
+   "producer": "VINMUNDI",
+   "country": "Sydafrika",
+   "package": "Bag-in-box",
+   "liters": 1672428
+  },
+  {
+   "name": "Chapel Hill Riesling Sauvignon Blanc",
+   "producer": "Balatonboglár Winery",
+   "country": "Ungern",
+   "package": "Bag-in-box",
+   "liters": 1563795
+  },
+  {
+   "name": "Leva Chardonnay Dimiat & Muscat",
+   "producer": "Vinex Slavyantsi",
+   "country": "Bulgarien",
+   "package": "Bag-in-box",
+   "liters": 1543272
+  }
+ ],
+ "champagne": [
+  1833477,
+  1843267
+ ],
+ "glogg": [
+  2469818,
+  2364326
+ ],
+ "alcoholFreeWine": [
+  1587080,
+  1678606
+ ],
+ "natural": {
+  "checked": "2026-12-04",
+  "wines": 89,
+  "liters": [
+   90809,
+   95790
+  ],
+  "top": [
+   {
+    "slug": "sb-8313601",
+    "name": "Grüner Veltliner",
+    "producer": "Arndorfer",
+    "liters": [
+     28939,
+     33289
+    ]
+   },
+   {
+    "slug": "sb-5590401",
+    "name": "Vin de Soda",
+    "producer": "Scheuermann",
+    "liters": [
+     30352,
+     27661
+    ]
+   },
+   {
+    "slug": "casa-de-sarmento-branco-bruto-2021",
+    "name": "Casa de Sarmento Branco Bruto",
+    "producer": "Casa de Sarmento",
+    "liters": [
+     0,
+     20552
+    ]
+   },
+   {
+    "slug": "cortado-2024",
+    "name": "Cortado",
+    "producer": "Domaine de Majas",
+    "liters": [
+     3761,
+     3220
+    ]
+   },
+   {
+    "slug": "sb-5207501",
+    "name": "Orange",
+    "producer": "Arndorfer",
+    "liters": [
+     2988,
+     2130
+    ]
+   },
+   {
+    "slug": "sb-7124201",
+    "name": "Riesling",
+    "producer": "Scheuermann",
+    "liters": [
+     3794,
+     2068
+    ]
+   },
+   {
+    "slug": "sb-7276001",
+    "name": "Rotwein",
+    "producer": "Arndorfer",
+    "liters": [
+     2704,
+     1441
+    ]
+   },
+   {
+    "slug": "sb-7087901",
+    "name": "Rioja",
+    "producer": "Viña Ilusión",
+    "liters": [
+     2179,
+     1322
+    ]
+   },
+   {
+    "slug": "sb-5015101",
+    "name": "Vin de Weiß",
+    "producer": "Scheuermann",
+    "liters": [
+     1102,
+     574
+    ]
+   },
+   {
+    "slug": "tinto-do-tareco-2023",
+    "name": "Tinto do Tareco",
+    "producer": "XXVI Talha",
+    "liters": [
+     860,
+     517
+    ]
+   }
+  ],
+  "mismatched": [
+   {
+    "slug": "fred-12-nv",
+    "sb": "Domaine Jean Grivot, Nuits St Georges Les Charmois",
+    "artnr": "9323901"
+   },
+   {
+    "slug": "el-marujo-joven-2022",
+    "sb": "Catherine et Claude Marechal, Bourgogne \"Cuvée Gravel\"",
+    "artnr": "7174201"
+   },
+   {
+    "slug": "encruzado-2023",
+    "sb": "St Hugo Wines, St Hugo Eden Valley Riesling",
+    "artnr": "7394701"
+   },
+   {
+    "slug": "sb-9038201",
+    "sb": "E Guigal, Côte Rôtie La Landonne Guigal",
+    "artnr": "9038201"
+   },
+   {
+    "slug": "sb-9538301",
+    "sb": "Domaine Vincent Careme, Vouvray Brut Nature Domaine Vincent Careme",
+    "artnr": "9538301"
+   },
+   {
+    "slug": "sb-9222701",
+    "sb": "Castello Romitorio, Brunello di Montalcino Filo di Seta Castello Romitorio",
+    "artnr": "9222701"
+   },
+   {
+    "slug": "sb-9019201",
+    "sb": "Michel Lafarge, Bourgogne rouge Michel Lafarge",
+    "artnr": "9019201"
+   },
+   {
+    "slug": "sb-7288901",
+    "sb": "Vincent Girardin, Volnay 1er Cru Les Santenots Vincent Girardin",
+    "artnr": "7288901"
+   },
+   {
+    "slug": "sb-7806401",
+    "sb": "Domaine Faiveley, Mercurey 1er Cru Le Clos du Roy Domaine Faiveley",
+    "artnr": "7806401"
+   },
+   {
+    "slug": "sb-9448801",
+    "sb": "Domaine Sigalas, Domaine Sigalas Sigalas Santorini Assyrtiko",
+    "artnr": "9448801"
+   },
+   {
+    "slug": "sb-9052501",
+    "sb": "Small Wonder, Small Wonder Chardonnay",
+    "artnr": "9052501"
+   },
+   {
+    "slug": "sb-7125201",
+    "sb": "Bodegas Luzon, Las Hermanas Autor",
+    "artnr": "7125201"
+   },
+   {
+    "slug": "sb-9273801",
+    "sb": "Bodegas Lanzaga - Telmo Rodriguez, El Velado",
+    "artnr": "9273801"
+   },
+   {
+    "slug": "sb-7432401",
+    "sb": "Spider Pig wines, The Red Hog Spider Pig wines",
+    "artnr": "7432401"
+   },
+   {
+    "slug": "sb-7596001",
+    "sb": "Ciu Ciu, Ciù Ciù di Bartolomei Trebbiano",
+    "artnr": "7596001"
+   },
+   {
+    "slug": "sb-9209401",
+    "sb": "Giacomo Grimaldi di Grimaldi Ferruccio, Barolo Le Coste Riserva Giacomo Grimaldi",
+    "artnr": "9209401"
+   },
+   {
+    "slug": "sb-9004501",
+    "sb": "Badenhorst Family Wines, Ramnasgras Cinsault Badenhorst",
+    "artnr": "9004501"
+   },
+   {
+    "slug": "sb-9413601",
+    "sb": "Weingut Peter Jakob Kühn, Klosterberg Riesling Erste Lage Peter Jakob Kühn",
+    "artnr": "9413601"
+   },
+   {
+    "slug": "sb-9017801",
+    "sb": "Felton Road Wines, Felton Road Bannockburn Pinot Noir",
+    "artnr": "9017801"
+   },
+   {
+    "slug": "sb-9268001",
+    "sb": "Pfitscher, Pfitscher Pinot Nero Riserva Matan",
+    "artnr": "9268001"
+   },
+   {
+    "slug": "sb-9433801",
+    "sb": "André et Michel Quenard, Chignin Bergeron Les Terrasses",
+    "artnr": "9433801"
+   },
+   {
+    "slug": "sb-9203701",
+    "sb": "Mastroberardino, Radici Taurasi Riserva Mastroberardino",
+    "artnr": "9203701"
+   },
+   {
+    "slug": "sb-9445001",
+    "sb": "Hirsch Vineyards, Hirsch San Andreas Fault Pinot Noir",
+    "artnr": "9445001"
+   },
+   {
+    "slug": "sb-9460901",
+    "sb": "Giacomo Grimaldi di Grimaldi Ferruccio, Barolo Ravera Giacomo Grimaldi",
+    "artnr": "9460901"
+   },
+   {
+    "slug": "sb-7134001",
+    "sb": "Solar da Pena Soc. Agr, Solar da Pena How About? Vinho Verde",
+    "artnr": "7134001"
+   }
+  ]
+ }
+}
