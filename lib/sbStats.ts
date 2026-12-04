@@ -3,6 +3,7 @@
 // Systembolaget publicerar ett nytt år; här räknas andelar och förändringar ur den.
 
 import raw from "../data/systembolaget-statistik.json";
+import world from "../data/internationellt.json";
 
 type Pair = [number, number];
 export type SbRow = { name: string; country?: string; liters: Pair };
@@ -82,3 +83,20 @@ export function sbStats(d: SbData = raw as unknown as SbData) {
 }
 
 export type SbStats = ReturnType<typeof sbStats>;
+
+// ─── Internationellt ─────────────────────────────────────────────────────────
+
+/** OIV:s och IWSR:s siffror (data/internationellt.json), med källornas egna förändringar i procent. */
+export function worldStats() {
+  const { oiv, iwsr } = world;
+  return {
+    oiv: {
+      ...oiv,
+      consumptionChange: oiv.changes.consumption,
+      productionChange: oiv.changes.production,
+      exportsVolumeChange: oiv.changes.exportsVolume,
+      exportsValueChange: oiv.changes.exportsValue,
+    },
+    iwsr,
+  };
+}

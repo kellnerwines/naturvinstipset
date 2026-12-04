@@ -1,0 +1,169 @@
+{
+ "oiv": {
+  "name": "OIV, State of the World Wine Sector in 2025",
+  "url": "https://www.oiv.int/sites/default/files/2026-05/OIV-State_of_the_World_Wine_Sector_in_2025.pdf",
+  "published": "2026-05-12",
+  "note": "Siffrorna är skrivna av ur rapporten och pressmeddelandet, med OIV:s egna förändringar i procent (de går inte att räkna fram exakt ur de avrundade hektolitrarna). Konsumtionen är OIV:s skenbara konsumtion: produktion plus import minus export, justerat för lager. Miljoner hektoliter (mhl).",
+  "years": [
+   2024,
+   2025
+  ],
+  "consumption": [
+   214,
+   208
+  ],
+  "consumptionSince2018": -0.14,
+  "production": [
+   225,
+   227
+  ],
+  "exportsVolume": [
+   99.5,
+   94.8
+  ],
+  "exportsValueBnEur": [
+   36.2,
+   33.8
+  ],
+  "vineyardMha": 7.0,
+  "vineyardChange": -0.008,
+  "sparklingExports": {
+   "volumeChange": -0.027,
+   "valueChange": -0.061,
+   "volumeShare": 0.112,
+   "valueShare": 0.243
+  },
+  "countries": [
+   {
+    "name": "USA",
+    "mhl": [
+     33.3,
+     31.9
+    ],
+    "change": -0.043
+   },
+   {
+    "name": "Frankrike",
+    "mhl": [
+     22.7,
+     22.0
+    ],
+    "change": -0.032
+   },
+   {
+    "name": "Italien",
+    "mhl": [
+     22.3,
+     20.2
+    ],
+    "change": -0.094
+   },
+   {
+    "name": "Tyskland",
+    "mhl": [
+     18.6,
+     17.8
+    ],
+    "change": -0.043
+   },
+   {
+    "name": "Storbritannien",
+    "mhl": [
+     12.6,
+     12.3
+    ],
+    "change": -0.024
+   },
+   {
+    "name": "Spanien",
+    "mhl": [
+     9.9,
+     9.4
+    ],
+    "change": -0.052
+   },
+   {
+    "name": "Portugal",
+    "mhl": [
+     5.3,
+     5.6
+    ],
+    "change": 0.056
+   },
+   {
+    "name": "Kina",
+    "mhl": [
+     5.5,
+     4.8
+    ],
+    "change": -0.13
+   },
+   {
+    "name": "Brasilien",
+    "mhl": [
+     3.1,
+     4.4
+    ],
+    "change": 0.419
+   },
+   {
+    "name": "Japan",
+    "mhl": [
+     3.1,
+     3.3
+    ],
+    "change": 0.068
+   },
+   {
+    "name": "Nederländerna",
+    "mhl": [
+     3.4,
+     2.9
+    ],
+    "change": -0.127
+   },
+   {
+    "name": "Österrike",
+    "mhl": [
+     2.2,
+     2.4
+    ],
+    "change": 0.06
+   }
+  ],
+  "changes": {
+   "consumption": -0.027,
+   "production": 0.006,
+   "exportsVolume": -0.047,
+   "exportsValue": -0.067
+  }
+ },
+ "iwsr": {
+  "name": "IWSR, Alternative wine offers opportunities, but barriers persist",
+  "url": "https://www.theiwsr.com/insight/alternative-wine-offers-opportunities-but-barriers-persist/",
+  "published": "2026-05-28",
+  "note": "Bygger på IWSR:s rapport Opportunities in sustainable, organic and alternative wine 2025, med fem kärnmarknader: Australien, USA, Kina, Kanada och Storbritannien.",
+  "markets": [
+   "Australien",
+   "USA",
+   "Kina",
+   "Kanada",
+   "Storbritannien"
+  ],
+  "youngAlternativeConnection": 0.64,
+  "organicVolumeCagr2019to2024": [
+   {
+    "name": "Australien",
+    "cagr": 0.14
+   },
+   {
+    "name": "Kanada",
+    "cagr": 0.02
+   },
+   {
+    "name": "Storbritannien",
+    "cagr": 0.01
+   }
+  ]
+ }
+}

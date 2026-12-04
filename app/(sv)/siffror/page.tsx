@@ -7,14 +7,15 @@ import CsvButton from "@/components/siffror/CsvButton";
 import Explorer from "@/components/siffror/Explorer";
 import Insights, { type Insight } from "@/components/siffror/Insights";
 import { breadcrumbJsonLd, ogImages, publisherRef, SITE } from "@/lib/seo";
-import { change, MIN_MOVER_LITERS, sbStats } from "@/lib/sbStats";
+import { change, MIN_MOVER_LITERS, sbStats, worldStats } from "@/lib/sbStats";
 
 /*
   Vin i siffror: vad som säljs i Sverige, för den som skriver om vin. Underlaget är Systembolagets
   försäljning per artikel för hela vinsortimentet (data/systembolaget-statistik.json, framtagen med
   scripts/systembolaget-statistik.py), inte Naturvinstipsets eget urval, som är handplockat och inte
   säger något om marknaden. Naturvinet redovisas bara där det går att mäta: viner från vår lista som
-  säljs på Systembolaget, som en nedre gräns. Inga siffror är handskrivna.
+  säljs på Systembolaget, som en nedre gräns. Världen kommer från OIV och IWSR (data/internationellt.json,
+  avskrivet ur källorna med länk). Inga siffror är handskrivna i koden.
 */
 
 const TITLE = "Vin i siffror";
@@ -111,10 +112,14 @@ function Lead({ children }: { children: ReactNode }) {
   return <p className="text-[var(--muted)] leading-relaxed mt-2">{children}</p>;
 }
 
-const TOPICS = ["Volym", "Pris", "Länder och regioner", "Stil och förpackning", "Naturvin"];
+const TOPICS = ["Volym", "Pris", "Länder och regioner", "Stil och förpackning", "Naturvin", "Världen"];
 
 export default function NumbersPage() {
   const sb = sbStats();
+  const w = worldStats();
+  const mhl = (x: number) => `${x.toLocaleString("sv-SE", { maximumFractionDigits: 1 })} miljoner hektoliter`;
+  const worldUp = [...w.oiv.countries].sort((a, b) => b.change - a.change)[0];
+  const worldDown = [...w.oiv.countries].sort((a, b) => a.change - b.change)[0];
   const [y0, y1] = sb.years;
   const bottle = sb.bottle[1];
   const rel = (p: [number, number]) => change(p);
@@ -145,8 +150,13 @@ export default function NumbersPage() {
   add(sb.natural.liters[0] > 0 && { topic: "Naturvin", source: "Systembolaget", href: "#naturvin", big: delta(naturalChange), text: `för de naturviner på Systembolaget som vi har kunnat räkna, medan allt vin ${sb.change < 0 ? "minskade" : "ökade"} ${unsigned(sb.change)}.` });
   add({ topic: "Naturvin", source: "Systembolaget", href: "#naturvin", big: pctFine(sb.naturalShare), text: `av vinförsäljningen på Systembolaget är naturvin som vi kan mäta, ${liters(sb.natural.liters[1])}. Det verkliga talet är högre, eftersom Systembolaget inte märker naturvin.` });
 
+  add({ topic: "Världen", source: "OIV", href: "#varlden", big: delta(w.oiv.consumptionChange), text: `för vinkonsumtionen i världen ${w.oiv.years[1]}, till ${mhl(w.oiv.consumption[1])}. Sedan 2018 har den minskat ${unsigned(w.oiv.consumptionSince2018)}. På Systembolaget var minskningen ${unsigned(sb.change)}.` });
+  add(worldDown && { topic: "Världen", source: "OIV", href: "#varlden", big: delta(worldDown.change), text: `för vinkonsumtionen i ${worldDown.name}, mest av de stora marknaderna. Mest ökade ${worldUp.name}, ${delta(worldUp.change)}.` });
+  add({ topic: "Världen", source: "OIV", href: "#varlden", big: pct(w.oiv.sparklingExports.valueShare), text: `av världens vinexport i kronor räknat är mousserande, men bara ${pct(w.oiv.sparklingExports.volumeShare)} av volymen.` });
+  add({ topic: "Naturvin", source: "IWSR", href: "#naturvin", big: pct(w.iwsr.youngAlternativeConnection), text: `av de unga vindrickarna i ${w.iwsr.markets.length} stora marknader känner starkt för alternativa viner, enligt IWSR. Naturvin rankas som den största möjligheten bland dem.` });
+
   const url = `${SITE}/siffror`;
-  const nav = [["#insikter", "Snabba insikter"], ["#vinet", "Vinet i Sverige"], ["#utforska", "Utforska datan"], ["#naturvin", "Naturvinet"], ["#anvand", "Använd siffrorna"]];
+  const nav = [["#insikter", "Snabba insikter"], ["#vinet", "Vinet i Sverige"], ["#utforska", "Utforska datan"], ["#naturvin", "Naturvinet"], ["#varlden", "Vinet i världen"], ["#anvand", "Använd siffrorna"]];
 
   return (
     <div>
@@ -167,7 +177,11 @@ export default function NumbersPage() {
           temporalCoverage: `${y0}/${y1}`,
           keywords: ["vintrender", "vinförsäljning", "Systembolaget", "naturvin", "vinpriser", "bag-in-box", "ekologiskt vin"],
           variableMeasured: ["Försäljning i liter", "Uppskattad försäljning i kronor", "Antal artiklar", "Land", "Region", "Färg", "Förpackning", "Prisklass", "Ekologiskt"],
-          isBasedOn: { "@type": "Dataset", name: sb.source.name, url: sb.source.url, creator: { "@type": "Organization", name: "Systembolaget" } },
+          isBasedOn: [
+            { "@type": "Dataset", name: sb.source.name, url: sb.source.url, creator: { "@type": "Organization", name: "Systembolaget" } },
+            { "@type": "Report", name: w.oiv.name, url: w.oiv.url, datePublished: w.oiv.published, creator: { "@type": "Organization", name: "OIV" } },
+            { "@type": "Article", name: w.iwsr.name, url: w.iwsr.url, datePublished: w.iwsr.published, creator: { "@type": "Organization", name: "IWSR" } },
+          ],
         },
         breadcrumbJsonLd([{ name: TITLE, path: "/siffror" }]),
       ]} />
@@ -295,6 +309,41 @@ export default function NumbersPage() {
               </tr>
             ))}
           </Table>
+
+          <H3 id="naturvin-varlden">Utanför Sverige</H3>
+          <Lead>
+            Inte heller internationellt finns någon heltäckande statistik för naturvin. Marknadsanalysföretaget IWSR mäter i stället hur stora möjligheterna är för hållbara, ekologiska och alternativa viner i {w.iwsr.markets.join(", ").replace(/, ([^,]*)$/, " och $1")}. Där rankas naturvin som den största möjligheten, och minst {pct(w.iwsr.youngAlternativeConnection)} av de regelbundna vindrickarna i generation Z och millenniegenerationen säger att de känner starkt för alternativa viner.
+            {" "}Ekologiskt vin har ökat i volym, med {w.iwsr.organicVolumeCagr2019to2024.map((o) => `${delta(o.cagr)} om året i ${o.name}`).join(", ")} mellan 2019 och 2024. <a href={w.iwsr.url} className={link}>Källa: IWSR, {date(w.iwsr.published)}</a>.
+          </Lead>
+        </Part>
+
+        <Part id="varlden" eyebrow={`OIV:s årsrapport för ${w.oiv.years[1]}`} title="Vinet i världen">
+          <Lead>
+            Världen drack {mhl(w.oiv.consumption[1])} vin {w.oiv.years[1]}, {delta(w.oiv.consumptionChange)} mot året innan och {unsigned(w.oiv.consumptionSince2018)} mindre än 2018. Produktionen var {mhl(w.oiv.production[1])} ({delta(w.oiv.productionChange)}), och exporten föll {unsigned(w.oiv.exportsVolumeChange)} i volym och {unsigned(w.oiv.exportsValueChange)} i värde, till {w.oiv.exportsValueBnEur[1].toLocaleString("sv-SE")} miljarder euro. Vinodlingarna i världen krympte för sjätte året i rad, till {w.oiv.vineyardMha.toLocaleString("sv-SE")} miljoner hektar.
+          </Lead>
+
+          <H3 id="varlden-lander">Konsumtionen i de stora marknaderna</H3>
+          <Lead>Förändringen från {w.oiv.years[0]} till {w.oiv.years[1]} enligt OIV, och försäljningen på Systembolaget i liter som jämförelse. OIV räknar konsumtion som produktion plus import minus export, så siffrorna är inte mätta på samma sätt.</Lead>
+          <DivergingBars rows={[
+            { label: "Världen", value: w.oiv.consumptionChange, tip: `Världen: ${mhl(w.oiv.consumption[1])} ${w.oiv.years[1]}` },
+            { label: "Sverige", sub: "Systembolaget", value: sb.change, tip: `Sverige, sålda liter på Systembolaget: ${liters(sb.wine.liters[1])} ${y1}` },
+            ...w.oiv.countries.map((c) => ({ label: c.name, value: c.change, tip: `${c.name}: ${mhl(c.mhl[1])} ${w.oiv.years[1]}, ${delta(c.change)}` })),
+          ]} />
+          <AsTable>
+            <Table head={["Land", `${w.oiv.years[0]}, mhl`, `${w.oiv.years[1]}, mhl`, "Förändring"]}>
+              {w.oiv.countries.map((c) => (
+                <tr key={c.name} className="border-b border-[var(--rule-xs)] last:border-0">
+                  <td className="p-3 font-semibold">{c.name}</td>
+                  <td className="p-3">{c.mhl[0].toLocaleString("sv-SE")}</td>
+                  <td className="p-3">{c.mhl[1].toLocaleString("sv-SE")}</td>
+                  <td className="p-3 whitespace-nowrap">{delta(c.change)}</td>
+                </tr>
+              ))}
+            </Table>
+          </AsTable>
+          <p className="text-sm text-[var(--muted)] mt-4">
+            Källa: <a href={w.oiv.url} className={link}>{w.oiv.name}</a>, {date(w.oiv.published)}. Sverige finns inte med i OIV:s tabell, som tar med länder som dricker minst 2 miljoner hektoliter.
+          </p>
         </Part>
 
         <section id="metod" className="scroll-mt-24 mt-20 pt-12 border-t-[3px] border-[var(--ink)]">
@@ -310,6 +359,9 @@ export default function NumbersPage() {
               Priset är artikelns pris när Systembolaget tog fram listan, inte årets genomsnittspris. Prisklasserna räknar om priset till 75 cl, så att en box på 3 liter och en flaska jämförs på samma sätt. Kronorna är uppskattade: sålda liter gånger artikelns literpris. De visar storleksordningen, inte Systembolagets omsättning. Den typiska flaskan är medianen bland flaskor på 75 cl, vägd efter sålda liter.
             </p>
             <p>
+              Världssiffrorna är OIV:s, ur rapporten om vinsektorn {w.oiv.years[1]} som publicerades {date(w.oiv.published)}, och IWSR:s, ur deras analys av alternativa viner från {date(w.iwsr.published)}. Vi har skrivit av dem med länk och inte räknat om dem.
+            </p>
+            <p>
               Naturvinet är de viner på Naturvinstipsets lista som säljs på Systembolaget och som vi har kunnat para ihop med en artikel i filen den {date(sb.natural.checked)}. Ett vin räknas bara om namnet eller producenten stämmer med artikeln. Naturvin har ingen gemensam definition eller certifiering, och vår lista är ett urval: <Link href="/om-listan" className={link}>så väljer vi vinerna</Link>.
             </p>
           </div>
@@ -322,6 +374,9 @@ export default function NumbersPage() {
           </p>
           <p className="mt-4 text-sm bg-[var(--bg)] border-2 border-[var(--ink)] p-4 break-words">
             Källa: Naturvinstipset, {TITLE.toLowerCase()}, ur Systembolagets försäljningsstatistik, {url}
+          </p>
+          <p className="mt-3 text-sm text-[var(--muted)]">
+            För världssiffrorna, nämn gärna OIV eller IWSR som källa.
           </p>
         </div>
       </div>

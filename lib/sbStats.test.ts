@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { change, sbStats } from "./sbStats";
+import { change, sbStats, worldStats } from "./sbStats";
 
 describe("Vinet på Systembolaget", () => {
   const s = sbStats();
@@ -18,5 +18,13 @@ describe("Vinet på Systembolaget", () => {
 
   it("naturvinet har bara viner som matchats mot en artikel", () => {
     expect(s.natural.top.every((t) => t.slug && t.liters.length === 2)).toBe(true);
+  });
+});
+
+describe("Vinet i världen", () => {
+  it("använder OIV:s egna procent och stämmer ungefär med hektolitrarna", () => {
+    const w = worldStats();
+    expect(w.oiv.consumptionChange).toBe(-0.027);
+    for (const c of w.oiv.countries) expect(Math.abs(c.change - change(c.mhl as [number, number]))).toBeLessThan(0.06);
   });
 });
