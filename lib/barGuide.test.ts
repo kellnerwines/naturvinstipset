@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { bars } from "./bars";
-import { barGuides, instagramEmbedUrl } from "./barGuide";
+import { barGuides } from "./barGuide";
 
 describe("barGuides", () => {
   it("hör bara till barer som finns", () => {
@@ -18,13 +18,8 @@ describe("barGuides", () => {
         expect(new URL(r.url).protocol, slug).toBe("https:");
         expect(r.summary.length, slug).toBeLessThan(300);
       }
+      for (const post of g.instagramPosts ?? []) expect(post, slug).toMatch(/^https:\/\/www\.instagram\.com\/[\w.]+\/(p|reel)\/[\w-]+\/$/);
     }
   });
 });
 
-describe("instagramEmbedUrl", () => {
-  it("bygger inbäddningsadressen", () => {
-    expect(instagramEmbedUrl("https://www.instagram.com/reel/ABC123/?igsh=x")).toBe("https://www.instagram.com/reel/ABC123/embed");
-    expect(instagramEmbedUrl("https://www.instagram.com/p/ABC123")).toBe("https://www.instagram.com/p/ABC123/embed");
-  });
-});
