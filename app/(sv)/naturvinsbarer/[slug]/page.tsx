@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import { bars, citySlug, getBarBySlug, getBarsByCity, imageSource, instagramUrl, mapsUrl } from "@/lib/bars";
+import { getBarGuide, instagramEmbedUrl } from "@/lib/barGuide";
 
 export async function generateStaticParams() {
   return bars.map((b) => ({ slug: b.slug }));
@@ -29,6 +30,8 @@ export default async function BarPage({ params }: { params: Promise<{ slug: stri
   if (!bar) notFound();
 
   const nearby = getBarsByCity(bar.city).filter((b) => b.slug !== bar.slug);
+  const guide = getBarGuide(bar.slug);
+  const rated = guide.reviews?.filter((r) => r.rating) ?? [];
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": bar.type === "Restaurang" ? "Restaurant" : "BarOrPub",
@@ -39,6 +42,9 @@ export default async function BarPage({ params }: { params: Promise<{ slug: stri
     ...(bar.website ? { url: bar.website } : {}),
     ...(bar.image ? { image: `https://www.naturvinstipset.se${bar.image}` } : {}),
     ...(bar.instagram ? { sameAs: [instagramUrl(bar.instagram)] } : {}),
+    ...(guide.phone ? { telephone: guide.phone } : {}),
+    ...(guide.email ? { email: guide.email } : {}),
+    ...(guide.booking && !guide.bookingLabel ? { acceptsReservations: guide.booking } : {}),
   };
   const link = "inline-flex items-center text-sm font-bold border-2 border-[var(--ink)] text-[var(--ink)] rounded-full px-4 py-2 hover:bg-[var(--ink)] hover:text-[var(--paper)] transition-colors";
 
@@ -55,6 +61,18 @@ export default async function BarPage({ params }: { params: Promise<{ slug: stri
       </p>
       {bar.opening ? <p className="inline-block ml-2 bg-[var(--paper)] text-[var(--fg)] border-2 border-[var(--ink)] text-sm font-bold px-2 py-0.5 mb-4">{bar.opening}</p> : null}
       <h1 className="text-6xl md:text-8xl mb-5">{bar.name}</h1>
+      {rated.length ? (
+        <ul className="flex flex-wrap gap-2 mb-6">
+          {rated.map((r) => (
+            <li key={r.source}>
+              <a href={r.url} target="_blank" rel="noopener" className="inline-flex items-baseline gap-1.5 border-2 border-[var(--ink)] bg-[var(--paper)] text-sm px-2.5 py-1 hover:bg-[var(--ink)] hover:text-[var(--paper)] transition-colors">
+                <span className="font-bold">{r.source}</span>
+                <span>{r.rating}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : null}
       {bar.image ? (
         <figure className="mb-8">
           <div className="relative aspect-[3/2] border-[3px] border-[var(--ink)] overflow-hidden bg-[var(--surface)]">
@@ -87,6 +105,17 @@ export default async function BarPage({ params }: { params: Promise<{ slug: stri
         </p>
       ) : null}
 
+      {guide.booking || guide.bookingNote ? (
+        <div className="mb-6">
+          {guide.booking ? (
+            <a href={guide.booking} target="_blank" rel="noopener" className="inline-flex items-center text-base font-bold border-2 border-[var(--ink)] bg-[var(--accent)] text-[var(--fg)] rounded-full px-5 py-2.5 hover:bg-[var(--ink)] hover:text-[var(--paper)] transition-colors">
+              {guide.bookingLabel ?? "Boka bord"}
+            </a>
+          ) : null}
+          {guide.bookingNote ? <p className="text-sm text-[var(--muted)] mt-2">{guide.bookingNote}</p> : null}
+        </div>
+      ) : null}
+
       <div className="flex flex-wrap gap-3 mb-10">
         {bar.wineList ? <a href={bar.wineList} target="_blank" rel="noopener" className={link}>Vinlista</a> : null}
         {bar.website ? <a href={bar.website} target="_blank" rel="noopener" className={link}>Webbplats</a> : null}
@@ -104,8 +133,10 @@ export default async function BarPage({ params }: { params: Promise<{ slug: stri
               ["Vinet", bar.wine_focus],
               ["Mat", bar.food ? "Ja" : "Snacks eller ingen mat"],
               ...(bar.opening ? [["Status", bar.opening]] : []),
+              ...(guide.phone ? [["Telefon", <a key="tel" href={`tel:${guide.phone.replace(/[^\d+]/g, "")}`} className="underline hover:text-[var(--accent)]">{guide.phone}</a>]] : []),
+              ...(guide.email ? [["Mejl", <a key="mail" href={`mailto:${guide.email}`} className="underline hover:text-[var(--accent)] break-all">{guide.email}</a>]] : []),
             ].map(([label, value]) => (
-              <tr key={label} className="border-b-2 border-[var(--rule)] last:border-0">
+              <tr key={label as string} className="border-b-2 border-[var(--rule)] last:border-0">
                 <td className="px-4 py-2.5 font-bold whitespace-nowrap w-32">{label}</td>
                 <td className="px-4 py-2.5">{value}</td>
               </tr>
@@ -113,6 +144,37 @@ export default async function BarPage({ params }: { params: Promise<{ slug: stri
           </tbody>
         </table>
       </div>
+
+      {guide.reviews?.length ? (
+        <section className="mb-12">
+          <h2 className="text-4xl mb-5">Vad guiderna säger</h2>
+          <ul className="grid gap-4">
+            {guide.reviews.map((r) => (
+              <li key={r.source} className="border-[3px] border-[var(--ink)] bg-[var(--paper)] p-4">
+                <p className="text-sm mb-1.5">
+                  <span className="font-bold">{r.source}</span>
+                  {r.rating ? <span> · {r.rating}</span> : null}
+                  <span className="text-[var(--muted)]"> · {r.published}</span>
+                </p>
+                <p className="leading-relaxed mb-2">{r.summary}</p>
+                <a href={r.url} target="_blank" rel="noopener" className="text-sm font-bold text-[var(--ink)] underline hover:text-[var(--accent)]">Läs hela hos {r.source.replace(/ \(.*\)$/, "")} →</a>
+              </li>
+            ))}
+          </ul>
+          <p className="text-xs text-[var(--muted)] mt-3">Sammanfattningarna är våra egna. Betyget gäller när vi läste källan, och datumet visar när texten publicerades.</p>
+        </section>
+      ) : null}
+
+      {guide.instagramPosts?.length ? (
+        <section className="mb-12">
+          <h2 className="text-4xl mb-5">På Instagram</h2>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {guide.instagramPosts.map((post) => (
+              <iframe key={post} src={instagramEmbedUrl(post)} title={`Instagraminlägg om ${bar.name}`} loading="lazy" className="w-full h-[560px] border-2 border-[var(--ink)] bg-white" />
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <p className="text-sm text-[var(--muted)] mb-12">
         Öppettider och vinlista ändras ofta. Kolla {bar.instagram ? "Instagram" : "webbplatsen"} innan du går dit.
