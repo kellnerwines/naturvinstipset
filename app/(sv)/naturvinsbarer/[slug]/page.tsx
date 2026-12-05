@@ -5,7 +5,8 @@ import { notFound } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import { bars, citySlug, getBarBySlug, getBarsByCity, imageSource, instagramUrl, mapsUrl } from "@/lib/bars";
-import { getBarGuide, instagramEmbedUrl } from "@/lib/barGuide";
+import { getBarGuide } from "@/lib/barGuide";
+import InstagramPost from "@/components/InstagramPost";
 
 export async function generateStaticParams() {
   return bars.map((b) => ({ slug: b.slug }));
@@ -168,9 +169,9 @@ export default async function BarPage({ params }: { params: Promise<{ slug: stri
       {guide.instagramPosts?.length ? (
         <section className="mb-12">
           <h2 className="text-4xl mb-5">På Instagram</h2>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2 items-start">
             {guide.instagramPosts.map((post) => (
-              <iframe key={post} src={instagramEmbedUrl(post)} title={`Instagraminlägg om ${bar.name}`} loading="lazy" className="w-full h-[560px] border-2 border-[var(--ink)] bg-white" />
+              <InstagramPost key={post} url={post} />
             ))}
           </div>
         </section>

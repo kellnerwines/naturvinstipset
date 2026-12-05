@@ -24,7 +24,7 @@ export type BarGuide = {
   email?: string;
   phone?: string;
   reviews?: BarReview[];
-  /** Publika Instagraminlägg eller reels om stället, som fulla länkar. Bäddas in med Instagrams egen inbäddning. */
+  /** Publika Instagraminlägg eller reels om stället, som fulla länkar. Visas med Instagrams egen inbäddning när besökaren klickar. */
   instagramPosts?: string[];
 };
 
@@ -37,6 +37,7 @@ const michelin = (slug: string) => `https://guide.michelin.com/en/stockholm-regi
 
 export const barGuides: Record<string, BarGuide> = {
   "ambar-stockholm": {
+    instagramPosts: ["https://www.instagram.com/stockholm/p/CCG9kApjCFt/"],
     bookingNote: "Bord kan bokas för sällskap från fyra personer, annars drop-in.",
     booking: "https://ambarvinbar.se/hitta-till-ambar-vinbar/",
     bookingLabel: "Boka för fyra eller fler",
@@ -47,20 +48,24 @@ export const barGuides: Record<string, BarGuide> = {
     ],
   },
   "alba-vinbar-stockholm": { email: "info@albavinbar.se", phone: "08-36 96 50" },
-  "hosoi-stockholm": { booking: "https://app.bokabord.se/reservation/?hash=f5a66a20bf61b43e83df23c212c8cae0", email: "info@hosoistockholm.com" },
+  "hosoi-stockholm": { booking: "https://app.bokabord.se/reservation/?hash=f5a66a20bf61b43e83df23c212c8cae0", email: "info@hosoistockholm.com", instagramPosts: ["https://www.instagram.com/stockholmfood/reel/C--wZVRNC9E/"] },
   "matateljen-stockholm": {
+    instagramPosts: ["https://www.instagram.com/thatsup_stockholm/p/DOD8A_wDNFT/"],
     reviews: [
       { source: WG, url: wg("restaurants/8875-"), rating: "Very Fine Level", published: "utan datum", summary: "Ett nynordiskt och hantverksmässigt kök i en stor industrilokal i Slakthusområdet, precis det lite hemliga ställe man hoppas hitta." },
     ],
   },
   "ring-katarina-stockholm": {
+    instagramPosts: ["https://www.instagram.com/svenskadagbladet/p/CxTUAHcoc9r/"],
     booking: "https://ringkatarina.se/bokning/",
     email: "hej@ringkatarina.se",
     reviews: [
       { source: TIMEOUT, url: timeout, rating: "5 av 5", published: "oktober 2026", summary: "Samma gäng som Racamaca. Varm service, vardagsrumskänsla och en glaslista som byts varje dag." },
+      { source: "SvD", url: "https://www.instagram.com/svenskadagbladet/p/CxTUAHcoc9r/", published: "september 2023", summary: "Inte lika unik och helgjuten som systerkrogen Racamaca, men matkritikern blir på gott humör, mest tack vare vinet och personal som gärna låter en smaka från nyinkomna flaskor." },
     ],
   },
   "folii-stockholm": {
+    instagramPosts: ["https://www.instagram.com/matthew.hearle/reel/DbWFzhkMpe2/", "https://www.instagram.com/bosiechampagne/p/BhNM1xqB70U/"],
     bookingNote: "Mest drop-in. Bord för afterwork måndag till torsdag går att boka.",
     booking: "https://app.waiteraid.com/reservation/?hash=e259849e4f38295ab180f2cd2d531ebb&version=new",
     bookingLabel: "Boka afterworkbord",
@@ -70,6 +75,7 @@ export const barGuides: Record<string, BarGuide> = {
     ],
   },
   "frammat-stockholm": {
+    instagramPosts: ["https://www.instagram.com/andershusa/reel/CkxyYu-q1Pi/", "https://www.instagram.com/carnivorr/reel/C9SY6TdtT2o/"],
     booking: "https://frammat.com/boka",
     email: "frammat.sthlm@gmail.com",
     phone: "076-835 35 52",
@@ -78,6 +84,7 @@ export const barGuides: Record<string, BarGuide> = {
     ],
   },
   "bar-montan-stockholm": {
+    instagramPosts: ["https://www.instagram.com/whiteguidessverige/p/DK7dTMJIsSE/", "https://www.instagram.com/kebabspotting/reel/Cu1_MWxIb9S/"],
     reviews: [
       { source: WG, url: wg("restaurants/12692-"), rating: "Very Fine Level", published: "juni 2025", summary: "Ruffig betongcharm i Slakthusområdet och smaker man inte visste att man gillade, granne med mer kända Solen." },
     ],
@@ -91,15 +98,18 @@ export const barGuides: Record<string, BarGuide> = {
     ],
   },
   "gaia-matbar-stockholm": {
+    instagramPosts: ["https://www.instagram.com/stockholmfood/reel/DI5sbIXiq5u/", "https://www.instagram.com/svenskadagbladet/p/CxlUTWroPC8/"],
     booking: "https://app.bokabord.se/reservation/?hash=5828f5bb00cabca6502653e7e8ac5623",
     email: "info@gaiamatbar.se",
     phone: "076-021 45 11",
     reviews: [
       { source: WG, url: wg("restaurants/12590-"), rating: "Very Fine Level", published: "januari 2025", summary: "En personlig krog med höga ambitioner i en enkel lokal i Midsommarkransen, och ett bevis på att det händer saker utanför tullarna." },
+      { source: "SvD", url: "https://www.instagram.com/svenskadagbladet/p/CxlUTWroPC8/", published: "september 2023", summary: "En stimmig kvarterskrog med några av Stockholms bästa smårätter, värd resan ut till Midsommarkransen." },
     ],
   },
-  "chewies-bar-stockholm": { bookingNote: "Bara drop-in.", email: "chewiesbar.stockholm@gmail.com", phone: "08-411 28 29" },
+  "chewies-bar-stockholm": { bookingNote: "Bara drop-in.", email: "chewiesbar.stockholm@gmail.com", phone: "08-411 28 29", instagramPosts: ["https://www.instagram.com/hunderbarasverige/reel/CsjTKwahPEx/"] },
   "cafe-nizza-stockholm": {
+    instagramPosts: ["https://www.instagram.com/bobech/p/BgQsGA9ge3Y/", "https://www.instagram.com/vilmamuhr/reel/DfJ1iaYNIU7/"],
     booking: "https://app.vendion.com/book/cafe-nizza-ab",
     email: "info@cafenizza.se",
     phone: "08-640 99 50",
@@ -109,6 +119,7 @@ export const barGuides: Record<string, BarGuide> = {
     ],
   },
   "dryck-wine-bar-stockholm": {
+    instagramPosts: ["https://www.instagram.com/wineloosers/p/CZo4j4nNA1z/"],
     booking: "https://www.dryckvinbar.se/boka-bord",
     email: "tut@dryckvinbar.se",
     phone: "076-128 91 87",
@@ -117,12 +128,14 @@ export const barGuides: Record<string, BarGuide> = {
     ],
   },
   "racamaca-stockholm": {
+    instagramPosts: ["https://www.instagram.com/sofiablixt/reel/C8UirxOiBbJ/", "https://www.instagram.com/foodetc/p/B4foH_LgNP7/"],
     bookingNote: "Bara drop-in. Chambre séparée för 8–12 personer går att boka.",
     booking: "https://app.bokabord.se/reservation/?hash=1d2ced08bbe8a41a89faf909db5f7294",
     bookingLabel: "Boka chambre séparée",
     email: "restaurangen@racamaca.se",
   },
   "grus-grus-stockholm": {
+    instagramPosts: ["https://www.instagram.com/supperbymatt/reel/DVXxKVRDRHY/", "https://www.instagram.com/stockholmfood/reel/DWvdY70jUKL/"],
     booking: "http://grusgrusvinbaren.se/boka-bord/",
     email: "info@grusgrusvinbaren.se",
     phone: "08-610 66 00",
@@ -130,7 +143,7 @@ export const barGuides: Record<string, BarGuide> = {
       { source: WG, url: wg("bars/10635-"), rating: "Masters Level", published: "februari 2020", summary: "Mycket kunnigt vinlag och rustika smårätter i en trång och stökig vinbar intill klassiska Tranan." },
     ],
   },
-  "nektar-mat-vin-stockholm": { booking: "https://app.bokabord.se/reservation/?hash=1a5bdeb2642e4483a67625d611f050aa", email: "info@nektarstockholm.com", phone: "08-771 14 70" },
+  "nektar-mat-vin-stockholm": { booking: "https://app.bokabord.se/reservation/?hash=1a5bdeb2642e4483a67625d611f050aa", email: "info@nektarstockholm.com", phone: "08-771 14 70", instagramPosts: ["https://www.instagram.com/stockholmfood/reel/DJLxOApiCuO/"] },
   "agnes-stockholm": {
     booking: "https://app.waiteraid.com/reservation/?hash=1e49551d0d8b677c1dc6ad956301cec7&version=new",
     email: "info@restaurangagnes.com",
@@ -140,6 +153,7 @@ export const barGuides: Record<string, BarGuide> = {
     ],
   },
   "savant-bar-stockholm": {
+    instagramPosts: ["https://www.instagram.com/stockholmfood/p/Bv7BaOgHxFA/", "https://www.instagram.com/matthew.hearle/reel/DbWFzhkMpe2/"],
     bookingNote: "Bara drop-in i baren. Chef's table går att boka.",
     booking: "https://boka.savantbar.se/",
     bookingLabel: "Boka chef's table",
@@ -150,6 +164,7 @@ export const barGuides: Record<string, BarGuide> = {
     ],
   },
   "tyge-sessil-stockholm": {
+    instagramPosts: ["https://www.instagram.com/matthew.hearle/reel/DbWFzhkMpe2/", "https://www.instagram.com/madeleinetrysefjord/reel/DfFBXx4M7Pd/"],
     bookingNote: "Tar oftast inte bokningar.",
     email: "info@tygesessil.se",
     reviews: [
@@ -158,6 +173,7 @@ export const barGuides: Record<string, BarGuide> = {
     ],
   },
   "vina-stockholm": {
+    instagramPosts: ["https://www.instagram.com/stockholmfood/p/Bz2XVx7I_Bc/"],
     bookingNote: "Bokning via mejl.",
     email: "vinabokning@gmail.com",
     reviews: [
@@ -166,11 +182,13 @@ export const barGuides: Record<string, BarGuide> = {
     ],
   },
   "bar-ninja-stockholm": {
+    instagramPosts: ["https://www.instagram.com/br_lifeandwine/p/DNgHflWIy-I/", "https://www.instagram.com/matthew.hearle/reel/DbWFzhkMpe2/"],
     reviews: [
       { source: TIMEOUT, url: timeout, rating: "5 av 5", published: "oktober 2026", summary: "Naturvinsbaren som drivs av importören Wine Trade, känd för sin Beaujolais." },
     ],
   },
   "babette-stockholm": {
+    instagramPosts: ["https://www.instagram.com/stockholmfood/p/Cb11ecPNjlz/", "https://www.instagram.com/stephanierung/reel/DfbudOTo2eT/"],
     email: "info@babette.se",
     phone: "08-50 90 22 24",
     reviews: [
@@ -179,6 +197,7 @@ export const barGuides: Record<string, BarGuide> = {
     ],
   },
   "triton-stockholm": {
+    instagramPosts: ["https://www.instagram.com/stockholmfood/reel/Dd9NGZIt13x/", "https://www.instagram.com/rebeccaspostcards/reel/CzqEmHSM5aW/"],
     bookingNote: "Drop-in går om det finns plats.",
     email: "kontakt@triton.restaurant",
     reviews: [
@@ -188,6 +207,7 @@ export const barGuides: Record<string, BarGuide> = {
     ],
   },
   "schmaltz-stockholm": {
+    instagramPosts: ["https://www.instagram.com/kebabspotting/reel/Ct_8GkUs1l9/", "https://www.instagram.com/timmvladimir/reel/DgImfsPIJ6w/"],
     booking: "https://schmaltz.se/boka",
     reviews: [
       { source: WG, url: wg("restaurants/11482-"), rating: "Very Fine Level", published: "april 2025", summary: "New York-deli på Östermalm med en avslappnad elegans, där det märks att man vet vad man håller på med." },
@@ -201,9 +221,10 @@ export const barGuides: Record<string, BarGuide> = {
       { source: MICHELIN, url: michelin("mathias-dahlgren-matbaren"), rating: "Med i guiden", published: "läst december 2026", summary: "Modern bistro i Grand Hôtel med skandinaviska rätter till bra pris, serverade vid en bar mot det öppna köket." },
     ],
   },
-  "fabelbar-stockholm": { bookingNote: "Bokning via mejl eller Instagram, annars drop-in.", email: "fabelbar@fabelbar.se" },
-  "klover-stockholm": { bookingNote: "Tar inte bokningar." },
+  "fabelbar-stockholm": { bookingNote: "Bokning via mejl eller Instagram, annars drop-in.", email: "fabelbar@fabelbar.se", instagramPosts: ["https://www.instagram.com/crumbleandwine/p/CWlcWUTsg2D/", "https://www.instagram.com/michelle_hsng/reel/DafUe28s9Va/"] },
+  "klover-stockholm": { bookingNote: "Tar inte bokningar.", instagramPosts: ["https://www.instagram.com/jennyfrennberg/reel/DV0_vcvCF4K/"] },
   "bar-la-lune-goteborg": {
+    instagramPosts: ["https://www.instagram.com/albazreviews/reel/Dd_Xc0eAzU2/", "https://www.instagram.com/vintarar/reel/C3-fbqUCdN6/"],
     email: "info@barlalune.se",
     reviews: [
       { source: WG, url: wg("restaurants/12144-"), rating: "Fine Level", published: "juni 2022", summary: "Har gått från liten vinbar till mer restaurang, med bättre mat och bordsbokning, och vinerna är fortfarande skälet att stanna." },
@@ -211,6 +232,7 @@ export const barGuides: Record<string, BarGuide> = {
   },
   "folk-goteborg": { booking: "https://module.lafourchette.com/sv_SE/module/620097-3c0bb", email: "hej@folkgbg.se", phone: "072-236 20 34" },
   "julie-malmo": {
+    instagramPosts: ["https://www.instagram.com/julialoennegren/p/Ck4NcACNDrT/"],
     bookingNote: "Bara drop-in. Vinkällaren går att boka för provningar.",
     email: "vin@juliemalmo.se",
     phone: "073-503 75 60",
@@ -237,10 +259,8 @@ export const barGuides: Record<string, BarGuide> = {
   },
   "vinkiosken-orebro": { bookingNote: "Tar inte bokningar.", email: "vinkiosken@gmail.com", phone: "019-554 25 21" },
   "lokal-uppsala": { bookingNote: "Bokning via mejl.", email: "lokalvinbar@gmail.com" },
-  "la-ruelle-uppsala": { booking: "https://app.bokabord.se/reservation/?hash=1f313ac09891d2a413fd44eb23c8aa51&version=new", email: "info@laruelle.se", phone: "018-55 00 10" },
+  "la-ruelle-uppsala": { booking: "https://app.bokabord.se/reservation/?hash=1f313ac09891d2a413fd44eb23c8aa51&version=new", email: "info@laruelle.se", phone: "018-55 00 10", instagramPosts: ["https://www.instagram.com/isabellewalllin/p/CfEh1AsDkvp/"] },
+  "bar-minimal-goteborg": { instagramPosts: ["https://www.instagram.com/fasenvadgott/p/DOfkTXIjPQA/"] },
 };
 
 export const getBarGuide = (slug: string): BarGuide => barGuides[slug] ?? {};
-
-/** Inbäddningsadress för ett publikt Instagraminlägg eller en reel. */
-export const instagramEmbedUrl = (post: string) => `${post.split("?")[0].replace(/\/?$/, "/")}embed`;
