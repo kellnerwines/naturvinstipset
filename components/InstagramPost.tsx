@@ -1,38 +1,47 @@
 "use client";
 
-// Ett publikt Instagraminlägg om en bar. Instagrams inbäddning sätter egna
-// cookies, så inlägget laddas först när besökaren klickar. Innan dess syns
-// bara ett kort med kontonamnet och en länk till inlägget.
+// Ett publikt Instagraminlägg om en bar, visat som Instagrams egen inbäddning
+// (iframe) med bild eller video och en länk under. Inbäddningen sätter egna
+// cookies, så den visas direkt bara för den som godkänt alla cookies. Andra
+// ser ett kort och kan själva välja att ladda inlägget.
 
 import { useEffect, useState } from "react";
 
-type Instgrm = { Embeds: { process: () => void } };
+const CONSENT_KEY = "cookie-consent";
 
-const SCRIPT = "https://www.instagram.com/embed.js";
+export const instagramEmbedUrl = (post: string) => `${post.split("?")[0].replace(/\/?$/, "/")}embed/`;
 
 export default function InstagramPost({ url }: { url: string }) {
   const [show, setShow] = useState(false);
   const account = new URL(url).pathname.split("/").filter(Boolean)[0];
   const isReel = url.includes("/reel/");
 
+  // Läser cookiesamtycket en gång vid start.
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
-    if (!show) return;
-    const w = window as Window & { instgrm?: Instgrm };
-    if (w.instgrm) { w.instgrm.Embeds.process(); return; }
-    if (document.querySelector(`script[src="${SCRIPT}"]`)) return;
-    const s = document.createElement("script");
-    s.src = SCRIPT;
-    s.async = true;
-    document.body.appendChild(s);
-  }, [show]);
+    try {
+      if (localStorage.getItem(CONSENT_KEY) === "all") setShow(true);
+    } catch {}
+  }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
+
+  const link = (
+    <a href={url} target="_blank" rel="noopener" className="font-bold text-[var(--ink)] underline hover:text-[var(--accent)]">
+      @{account} på Instagram →
+    </a>
+  );
 
   if (show) {
     return (
       <div>
-        <blockquote className="instagram-media" data-instgrm-permalink={url} data-instgrm-version="14" style={{ margin: 0, width: "100%", minWidth: 0 }}>
-          <a href={url} target="_blank" rel="noopener">Se inlägget från @{account} på Instagram</a>
-        </blockquote>
-        <a href={url} target="_blank" rel="noopener" className="inline-block mt-2 text-sm font-bold text-[var(--ink)] underline hover:text-[var(--accent)]">@{account} på Instagram →</a>
+        <iframe
+          src={instagramEmbedUrl(url)}
+          title={`${isReel ? "Video" : "Inlägg"} från @${account} på Instagram`}
+          loading="lazy"
+          allowFullScreen
+          className={`w-full ${isReel ? "h-[640px]" : "h-[560px]"} border-2 border-[var(--ink)] bg-white`}
+        />
+        <p className="text-sm mt-2">{link}</p>
       </div>
     );
   }
@@ -45,7 +54,7 @@ export default function InstagramPost({ url }: { url: string }) {
         <button type="button" onClick={() => setShow(true)} className="font-bold border-2 border-[var(--ink)] rounded-full px-4 py-1.5 hover:bg-[var(--ink)] hover:text-[var(--paper)] transition-colors">
           Visa {isReel ? "videon" : "inlägget"} här
         </button>
-        <a href={url} target="_blank" rel="noopener" className="font-bold text-[var(--ink)] underline self-center hover:text-[var(--accent)]">Öppna på Instagram →</a>
+        <span className="self-center">{link}</span>
       </div>
       <p className="text-xs text-[var(--muted)]">Om du väljer att visa inlägget här laddas det från Instagram, som kan sätta egna cookies.</p>
     </div>
