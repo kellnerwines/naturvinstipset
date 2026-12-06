@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { bars } from "./bars";
 import { barGuides } from "./barGuide";
+import { instagramEmbedUrl } from "../components/InstagramPost";
 
 describe("barGuides", () => {
   it("hör bara till barer som finns", () => {
@@ -23,3 +24,10 @@ describe("barGuides", () => {
   });
 });
 
+
+describe("instagramEmbedUrl", () => {
+  it("bygger inbäddningsadressen utan kontonamn", () => {
+    expect(instagramEmbedUrl("https://www.instagram.com/stockholmfood/reel/Dd9NGZIt13x/")).toBe("https://www.instagram.com/p/Dd9NGZIt13x/embed/captioned/");
+    expect(instagramEmbedUrl("https://www.instagram.com/whiteguidessverige/p/DK7dTMJIsSE/?igsh=x")).toBe("https://www.instagram.com/p/DK7dTMJIsSE/embed/captioned/");
+  });
+});

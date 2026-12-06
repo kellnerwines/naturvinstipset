@@ -9,7 +9,11 @@ import { useEffect, useState } from "react";
 
 const CONSENT_KEY = "cookie-consent";
 
-export const instagramEmbedUrl = (post: string) => `${post.split("?")[0].replace(/\/?$/, "/")}embed/`;
+// Inbäddningen fungerar bara med formen /p/<kod>/embed/, inte med kontonamnet i adressen.
+export const instagramEmbedUrl = (post: string) => {
+  const code = new URL(post).pathname.match(/\/(?:p|reel)\/([\w-]+)/)?.[1];
+  return `https://www.instagram.com/p/${code}/embed/captioned/`;
+};
 
 export default function InstagramPost({ url }: { url: string }) {
   const [show, setShow] = useState(false);
@@ -39,7 +43,7 @@ export default function InstagramPost({ url }: { url: string }) {
           title={`${isReel ? "Video" : "Inlägg"} från @${account} på Instagram`}
           loading="lazy"
           allowFullScreen
-          className={`w-full ${isReel ? "h-[640px]" : "h-[560px]"} border-2 border-[var(--ink)] bg-white`}
+          className={`w-full ${isReel ? "h-[760px]" : "h-[680px]"} border-2 border-[var(--ink)] bg-white`}
         />
         <p className="text-sm mt-2">{link}</p>
       </div>
