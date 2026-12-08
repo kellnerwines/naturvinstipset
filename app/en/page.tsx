@@ -22,7 +22,10 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: "https://www.naturvinstipset.se/en",
-    images: [{ url: "/og-logo.png", width: 1200, height: 630, alt: "Naturvinstipset" }],
+    images: [
+      { url: "/og-logo.png", width: 1200, height: 630, alt: "Naturvinstipset" },
+      { url: "/logo-kvadrat.png", width: 1200, height: 1200, alt: "Naturvinstipset" },
+    ],
   },
 };
 

@@ -13,7 +13,9 @@ export const siteJsonLd = [
     "@id": ORG_ID,
     name: "Naturvinstipset",
     url: SITE,
-    logo: `${SITE}/logo.png`,
+    // Kvadratisk med vit bakgrund: den genomskinliga logo.png hamnade på grå platta i Googles miniatyr.
+    logo: `${SITE}/logo-kvadrat.png`,
+    image: `${SITE}/logo-kvadrat.png`,
     contactPoint: { "@type": "ContactPoint", contactType: "customer support", url: `${SITE}/kontakt`, availableLanguage: ["sv", "en"] },
     description: "Svensk guide till naturvin på Systembolaget och från webbutiker med hemleverans, med Vinkompassen, Topp 100 och naturvinsbarer i hela Sverige.",
   },
