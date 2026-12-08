@@ -39,3 +39,14 @@ describe("Vinet i världen", () => {
     for (const c of w.oiv.countries) expect(Math.abs(c.change - change(c.mhl as [number, number]))).toBeLessThan(0.06);
   });
 });
+
+describe("Fördjupning per region", () => {
+  it("Bordeaux: produkterna summerar till regionen och drivarna förklarar ökningen", () => {
+    const s = sbStats();
+    const fc = s.focus.find((x) => x.region === "Bordeaux")!;
+    expect(fc.liters[1] / s.regions.find((r) => r.name === "Bordeaux")!.liters[1]).toBeCloseTo(1, 4);
+    expect(fc.types.reduce((a, t) => a + t.liters[1], 0)).toBe(fc.liters[1]);
+    expect(fc.driversShare).toBeGreaterThanOrEqual(0.8);
+    expect(fc.bands.reduce((a, b) => a + b.share[1], 0)).toBeCloseTo(1, 2);
+  });
+});

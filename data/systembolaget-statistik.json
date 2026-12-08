@@ -2,7 +2,7 @@
  "source": {
   "name": "Systembolaget, försäljning per artikel",
   "url": "https://www.omsystembolaget.se/foretagsfakta/systembolaget-i-siffror/forsaljningsstatistik/",
-  "generated": "2026-12-04"
+  "generated": "2026-12-08"
  },
  "years": [
   2021,
@@ -46698,15 +46698,319 @@
    ]
   ]
  },
+ "focus": [
+  {
+   "region": "Bordeaux",
+   "liters": [
+    822062,
+    789774,
+    748014,
+    788264,
+    1041871
+   ],
+   "types": [
+    {
+     "name": "Rött vin",
+     "liters": [
+      628425,
+      631432,
+      554475,
+      632587,
+      908418
+     ]
+    },
+    {
+     "name": "Vitt vin",
+     "liters": [
+      189666,
+      134858,
+      96650,
+      81639,
+      75398
+     ]
+    },
+    {
+     "name": "Rosévin",
+     "liters": [
+      2363,
+      2057,
+      1235,
+      5470,
+      1239
+     ]
+    },
+    {
+     "name": "Mousserande vin",
+     "liters": [
+      1608,
+      21427,
+      95654,
+      68568,
+      56816
+     ]
+    }
+   ],
+   "bands": [
+    [
+     58175,
+     21249,
+     8576,
+     4909,
+     57896
+    ],
+    [
+     26642,
+     93966,
+     76005,
+     79692,
+     106332
+    ],
+    [
+     372917,
+     364401,
+     400330,
+     458611,
+     607398
+    ],
+    [
+     231798,
+     187328,
+     160114,
+     141543,
+     152455
+    ],
+    [
+     87803,
+     73175,
+     67184,
+     58339,
+     78012
+    ],
+    [
+     30115,
+     36735,
+     26638,
+     35755,
+     28855
+    ],
+    [
+     14612,
+     12920,
+     9167,
+     9415,
+     10923
+    ]
+   ],
+   "newArticles": {
+    "count": 131,
+    "liters": 247903
+   },
+   "products": 434,
+   "top": [
+    {
+     "name": "Philippe Benoit Bordeaux",
+     "producer": "Mare Magnum",
+     "type": "Rött vin",
+     "package": "Helbutelj",
+     "volume": 750,
+     "origin": "Bordeaux",
+     "bottle": 119,
+     "liters": [
+      0,
+      0,
+      0,
+      0,
+      76617
+     ]
+    },
+    {
+     "name": "ChateauBriand Bordeaux",
+     "producer": "Carovin AB",
+     "type": "Rött vin",
+     "package": "Helbutelj",
+     "volume": 750,
+     "origin": "Bordeaux",
+     "bottle": 119,
+     "liters": [
+      0,
+      0,
+      0,
+      69412,
+      132446
+     ]
+    },
+    {
+     "name": "ChateauBriand Bordeaux",
+     "producer": "Carovin AB",
+     "type": "Rött vin",
+     "package": "Bag-in-box",
+     "volume": 3000,
+     "origin": "Bordeaux",
+     "bottle": 70,
+     "liters": [
+      0,
+      0,
+      0,
+      0,
+      57369
+     ]
+    },
+    {
+     "name": "Maison Francoise Bordeaux",
+     "producer": "Carovin AB",
+     "type": "Rött vin",
+     "package": "Helbutelj",
+     "volume": 750,
+     "origin": "Bordeaux",
+     "bottle": 99,
+     "liters": [
+      0,
+      0,
+      0,
+      11443,
+      58975
+     ]
+    },
+    {
+     "name": "Le Grand Manège Malbec",
+     "producer": "Anora Group PLC",
+     "type": "Rött vin",
+     "package": "PET-flaska",
+     "volume": 1000,
+     "origin": "Bordeaux",
+     "bottle": 83,
+     "liters": [
+      0,
+      0,
+      0,
+      0,
+      24647
+     ]
+    },
+    {
+     "name": "Château de Lussac",
+     "producer": "SCEA du Château de Lussac",
+     "type": "Rött vin",
+     "package": "Helbutelj",
+     "volume": 750,
+     "origin": "Lussac-Saint-Emilion",
+     "bottle": 179,
+     "liters": [
+      0,
+      0,
+      0,
+      10912,
+      27205
+     ]
+    },
+    {
+     "name": "Haut-Mouleyre Crémant de Bordeaux",
+     "producer": "Château Haut-Mouleyre",
+     "type": "Mousserande vin",
+     "package": "Helbutelj",
+     "volume": 750,
+     "origin": "Bordeaux",
+     "bottle": 109,
+     "liters": [
+      1116,
+      21023,
+      23115,
+      31130,
+      46665
+     ]
+    },
+    {
+     "name": "ChateauBriand Grand Réserve",
+     "producer": "Carovin AB",
+     "type": "Rött vin",
+     "package": "Helbutelj",
+     "volume": 750,
+     "origin": "Bordeaux",
+     "bottle": 149,
+     "liters": [
+      0,
+      0,
+      0,
+      0,
+      15080
+     ]
+    },
+    {
+     "name": "Clarendelle Bordeaux",
+     "producer": "Clarence Dillon Wines",
+     "type": "Rött vin",
+     "package": "Helbutelj",
+     "volume": 750,
+     "origin": "Bordeaux",
+     "bottle": 215,
+     "liters": [
+      0,
+      0,
+      0,
+      0,
+      13389
+     ]
+    },
+    {
+     "name": "Château Vieira Bordeaux Supérieur",
+     "producer": "Société Viticole de France",
+     "type": "Rött vin",
+     "package": "Helbutelj",
+     "volume": 750,
+     "origin": "Bordeaux Supérieur",
+     "bottle": 115,
+     "liters": [
+      0,
+      0,
+      0,
+      0,
+      12886
+     ]
+    },
+    {
+     "name": "Château Lavillotte Saint-Estèphe",
+     "producer": "Château Lavillotte",
+     "type": "Rött vin",
+     "package": "Helbutelj",
+     "volume": 750,
+     "origin": "Saint-Estèphe",
+     "bottle": 229,
+     "liters": [
+      0,
+      0,
+      0,
+      0,
+      11198
+     ]
+    },
+    {
+     "name": "Le Bâtard de Bordeaux",
+     "producer": "Enjoy Wine & Spirits",
+     "type": "Rött vin",
+     "package": "Helbutelj",
+     "volume": 750,
+     "origin": "Bordeaux",
+     "bottle": 119,
+     "liters": [
+      0,
+      0,
+      0,
+      0,
+      10952
+     ]
+    }
+   ]
+  }
+ ],
  "natural": {
-  "checked": "2026-12-04",
+  "checked": "2026-12-08",
   "wines": 90,
   "liters": [
-   12521,
-   40196,
-   65761,
-   77742,
-   95790
+   12458,
+   40180,
+   65758,
+   77723,
+   95774
   ],
   "top": [
    {
