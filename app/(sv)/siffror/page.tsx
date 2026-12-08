@@ -40,7 +40,7 @@ const pct = (x: number) => `${Math.round(x * 100)} %`;
 const delta = (x: number) => `${x >= 0 ? "+" : "−"}${Math.abs(x * 100).toLocaleString("sv-SE", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} %`;
 const unsigned = (x: number) => delta(x).replace(/^[+−]/, "");
 /** 196,8 miljoner liter, 95 790 liter */
-const liters = (x: number) => (x >= 1_000_000 ? `${(x / 1_000_000).toLocaleString("sv-SE", { maximumFractionDigits: 1 })} miljoner liter` : `${f(x)} liter`);
+const liters = (x: number) => (x >= 1_000_000 ? `${(x / 1_000_000).toLocaleString("sv-SE", { maximumFractionDigits: x < 10_000_000 ? 2 : 1 })} miljoner liter` : `${f(x)} liter`);
 const billions = (x: number) => `${(x / 1e9).toLocaleString("sv-SE", { maximumFractionDigits: 1 })} mdr kr`;
 const pctFine = (x: number) => `${(x * 100).toLocaleString("sv-SE", { maximumFractionDigits: x < 0.01 ? 2 : 1 })} %`;
 const date = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("sv-SE", { day: "numeric", month: "long", year: "numeric" });
@@ -154,6 +154,7 @@ export default function NumbersPage() {
   add(bigUp[0] && { topic: "Länder och regioner", source: "Systembolaget", href: "#lander", big: delta(bigUp[0].change), text: `för ${bigUp[0].name}, som ökade mest av de åtta största vinländerna medan vinet i stort ${sb.change < 0 ? "minskade" : "ökade"}.${bigUp.length === 1 ? " Det är det enda av dem som ökade." : ""}` });
   add(valueGap && { topic: "Länder och regioner", source: "Systembolaget", href: "#varde", big: pct(valueGap.kronorShare), text: `av pengarna som läggs på vin går till ${valueGap.name}, men bara ${pct(valueGap.literShare)} av litrarna. Snittpriset är ${kr(valueGap.bottle)} per 75 cl.` });
   add(regionUp && regionUp.change > 0 && { topic: "Länder och regioner", source: "Systembolaget", href: "#regioner", big: delta(regionUp.change), text: `för ${regionUp.name} i ${regionUp.country}, den region som ökade mest av dem som säljer över ${f(MIN_MOVER_LITERS / 1_000_000)} miljon liter.` });
+  for (const fc of sb.focus) add(fc.drivers.length > 0 && { topic: "Länder och regioner", source: "Systembolaget", href: `#${fc.region.toLowerCase()}`, big: delta(fc.change), text: `för ${fc.region} ${y1}. ${fc.drivers.length} produkter står för ${pct(fc.driversShare)} av ökningen, ${fc.drivers.every((t) => (t.bottle ?? 999) < 150) ? "alla för under 150 kr per 75 cl" : `bland dem ${fc.drivers[0].name}`}.` });
   add(sb.bib && { topic: "Stil och förpackning", source: "Systembolaget", href: "#forpackning", big: pct(sb.bib.share[1]), text: `av vinet säljs i bag-in-box, mot ${pct(sb.bib.share[0])} året innan. Boxvinet minskade ${unsigned(sb.bib.change)}.` });
   add({ topic: "Stil och förpackning", source: "Systembolaget", href: "#farg", big: pct(sb.organicShare[1]), text: `av vinet är ekologiskt märkt, mot ${pct(sb.organicShare[0])} året innan.` });
   add(sb.alcoholFreeWine[0] > 0 && { topic: "Stil och förpackning", source: "Systembolaget", href: "#farg", big: delta(rel(sb.alcoholFreeWine)), text: `för alkoholfritt vin, till ${liters(sb.alcoholFreeWine[1])}, medan vinet med alkohol ${sb.change < 0 ? "minskade" : "ökade"}.` });
@@ -305,6 +306,44 @@ export default function NumbersPage() {
             <SbTable rows={sb.regions} label="Region" year={y1} first={yFirst} />
             <CsvButton filename={`systembolaget-vin-per-region-${y1}.csv`} rows={[["Region", "Land", ...sb.years.map((y) => `Liter ${y}`)], ...sb.regions.map((r) => [r.name, r.country, ...r.series])]} />
           </AsTable>
+
+          {sb.focus.map((fc) => (
+            <div key={fc.region}>
+              <H3 id={fc.region.toLowerCase()}>{fc.region} {yFirst}–{yLast}</H3>
+              <Lead>
+                {fc.region} {fc.change >= 0 ? "ökade" : "minskade"} {unsigned(fc.change)} på Systembolaget {y1}, till {liters(fc.liters[1])}, och {fc.trend >= 0 ? "har ökat" : "har minskat"} {unsigned(fc.trend)} sedan {yFirst}.
+                {fc.drivers.length > 0 && ` ${fc.drivers.length} produkter står för ${pct(fc.driversShare)} av ökningen ${y1}. ${fc.newArticles.count} produkter som inte sålde något ${y0} sålde ${liters(fc.newArticles.liters)} ${y1}.`}
+                {" "}Systembolagets fil anger inte om en artikel ingår i det fasta sortimentet, i tillfälligt sortiment eller i beställningssortimentet, så den uppdelningen går inte att göra.
+              </Lead>
+              <div className="mt-5 grid gap-3 grid-cols-2 sm:grid-cols-3">
+                <TrendCard label={`${fc.region}, allt`} years={sb.years} values={fc.series} />
+                {fc.types.filter((t) => t.series[0] >= 10_000 && t.series[t.series.length - 1] >= 10_000).map((t) => <TrendCard key={t.name} label={t.name} years={sb.years} values={t.series} />)}
+              </div>
+
+              <p className="text-sm font-bold text-[var(--ink)] mt-8">Andel av {fc.region}-vinet per prisklass, räknat per 75 cl</p>
+              <CompareBars
+                a={{ label: String(y0), color: ALL }}
+                b={{ label: String(y1), color: NATURAL }}
+                rows={fc.bands.filter((b) => b.share[0] + b.share[1] > 0.005).map((b) => ({ label: b.name, a: b.share[0], b: b.share[1] }))}
+              />
+
+              <p className="text-sm font-bold text-[var(--ink)] mt-8">Produkterna som ökade mest {y1}</p>
+              <Table head={["Vin", "Förpackning", "Pris per 75 cl", `Liter ${y0}`, `Liter ${y1}`, "Ökning"]}>
+                {fc.top.filter((t) => t.added > 0).slice(0, 10).map((t) => (
+                  <tr key={`${t.name}|${t.producer}|${t.volume}|${t.package}`} className="border-b border-[var(--rule-xs)] last:border-0 align-top">
+                    <td className="p-3 font-semibold">{t.name}<span className="block text-xs font-normal text-[var(--muted)]">{t.producer}, {t.origin}, {lower(t.type)}</span></td>
+                    <td className="p-3 whitespace-nowrap">{t.package}{t.volume !== 750 ? `, ${f(t.volume / 1000)} l` : ""}</td>
+                    <td className="p-3 whitespace-nowrap">{t.bottle ? kr(t.bottle) : "–"}</td>
+                    <td className="p-3 whitespace-nowrap">{t.liters[0] ? f(t.liters[0]) : "–"}</td>
+                    <td className="p-3 whitespace-nowrap">{f(t.liters[1])}</td>
+                    <td className="p-3 whitespace-nowrap">+{f(t.added)}</td>
+                  </tr>
+                ))}
+              </Table>
+              <p className="text-xs text-[var(--muted)] mt-2">Namn och producent som i Systembolagets fil. En produkt är samma namn, producent, volym och förpackning, eftersom artikelnummer återanvänds. Priset är det senaste, omräknat till 75 cl.</p>
+              <CsvButton filename={`systembolaget-${fc.region.toLowerCase()}-${yFirst}-${yLast}.csv`} rows={[["Vin", "Producent", "Ursprung", "Färg", "Förpackning", "Volym ml", "Pris per 75 cl", ...sb.years.map((y) => `Liter ${y}`)], ...fc.top.map((t) => [t.name, t.producer, t.origin, t.type, t.package, t.volume, t.bottle ?? "", ...t.series])]} />
+            </div>
+          ))}
 
           <H3 id="forpackning">Förpackningarna</H3>
           <Lead>Andel av sålda liter {y1}.</Lead>

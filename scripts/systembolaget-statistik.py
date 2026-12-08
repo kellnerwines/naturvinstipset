@@ -130,6 +130,36 @@ def main(*paths):
         },
     }
 
+    # Fördjupning per region: vilka produkter som står för förändringen. En produkt är samma namn,
+    # producent, volym och förpackning, eftersom artikelnummer återanvänds mellan åren.
+    def focus(region, limit=12):
+        prods = {}
+        for i in range(n):
+            for r in wine[i]:
+                if r["Region"] != region:
+                    continue
+                k = (r["Namn"], r["Producentnamn"], r["Volym i ml"], r["Buteljtyp"])
+                p = prods.setdefault(k, {"name": r["Namn"], "producer": r["Producentnamn"], "type": r["Varugrupp detalj"], "package": r["Buteljtyp"],
+                                         "volume": r["Volym i ml"], "origin": r["Ursprung"], "liters": [0.0] * n})
+                p["liters"][i] += r["Försäljning i liter"] or 0
+                p["price"] = r["Aktuellt pris"]  # senaste årets pris
+        for p in prods.values():
+            p["liters"] = [round(v) for v in p["liters"]]
+            p["bottle"] = round(p["price"] / (p["volume"] or 750) * 750) if p.get("price") else None
+        rows = list(prods.values())
+        grown = sorted(rows, key=lambda p: -(p["liters"][last] - p["liters"][last - 1]))
+        return {
+            "region": region,
+            "liters": [sum(p["liters"][i] for p in rows) for i in range(n)],
+            "types": [{"name": t, "liters": [sum(p["liters"][i] for p in rows if p["type"] == t) for i in range(n)]} for t in WINE],
+            "bands": [[sum(p["liters"][i] for p in rows if p["bottle"] is not None and band({"Aktuellt pris": p["bottle"], "Volym i ml": 750}) == b) for i in range(n)] for b in range(len(bands))],
+            "newArticles": {"count": sum(1 for p in rows if p["liters"][last] > 0 and not p["liters"][last - 1]), "liters": sum(p["liters"][last] for p in rows if not p["liters"][last - 1])},
+            "products": len([p for p in rows if p["liters"][last] > 0]),
+            "top": [{k: p[k] for k in ("name", "producer", "type", "package", "volume", "origin", "bottle", "liters")} for p in grown[:limit]],
+        }
+
+    out["focus"] = [focus("Bordeaux")]
+
     # Naturvinstipsets viner på Systembolaget: artikelnumret står sist i produktadressen.
     req = urllib.request.Request(WINES_URL, headers={"User-Agent": UA})
     wines = [w for w in json.load(urllib.request.urlopen(req)) if w.get("published")]

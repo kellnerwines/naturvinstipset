@@ -27,6 +27,17 @@ export type SbData = {
   alcoholFreeWine: Series;
   /** rows: [land, färg, förpackning, eko, prisklass, liter per år …, artiklar per år …, kronor per år …] */
   cube: { countries: string[]; types: string[]; packages: string[]; bands: number[]; rows: number[][] };
+  /** Fördjupning per region: produkterna som står för förändringen. */
+  focus?: {
+    region: string;
+    liters: Series;
+    types: { name: string; liters: Series }[];
+    /** liter per prisklass (index som cube.bands) och år */
+    bands: Series[];
+    newArticles: { count: number; liters: number };
+    products: number;
+    top: { name: string; producer: string; type: string; package: string; volume: number; origin: string; bottle: number | null; liters: Series }[];
+  }[];
   natural: {
     checked: string;
     wines: number;
@@ -110,6 +121,27 @@ export function sbStats(d: SbData = raw as unknown as SbData) {
     bands,
     countryValue,
     explorerCube,
+    focus: (d.focus ?? []).map((f) => {
+      const l = lastTwo(f.liters);
+      const growth = l[1] - l[0];
+      const top = f.top.map((t) => ({ ...t, series: t.liters, liters: lastTwo(t.liters), added: lastTwo(t.liters)[1] - lastTwo(t.liters)[0] }));
+      // Hur många av de största ökningarna som tillsammans står för minst 80 procent av regionens ökning.
+      let acc = 0;
+      const drivers = growth > 0 ? top.filter((t) => t.added > 0 && (acc < growth * 0.8 ? ((acc += t.added), true) : false)) : [];
+      return {
+        ...f,
+        series: f.liters,
+        liters: l,
+        change: change(l),
+        trend: trend(f.liters),
+        growth,
+        top,
+        drivers,
+        driversShare: growth > 0 ? drivers.reduce((a, t) => a + t.added, 0) / growth : 0,
+        types: f.types.map((t) => ({ ...t, series: t.liters, liters: lastTwo(t.liters), change: change(lastTwo(t.liters)), trend: trend(t.liters) })),
+        bands: f.bands.map((b, i) => ({ name: bands[i].name, share: [lastTwo(b)[0] / (l[0] || 1), lastTwo(b)[1] / (l[1] || 1)] as Pair })),
+      };
+    }),
   };
 }
 
