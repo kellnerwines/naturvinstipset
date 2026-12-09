@@ -147,6 +147,7 @@ export function DivergingBars({ rows }: { rows: { label: string; sub?: string; v
 const FORMATS = {
   liter: (v: number) => (v >= 1e6 ? `${(v / 1e6).toLocaleString("sv-SE", { maximumFractionDigits: v < 1e7 ? 2 : 1 })} mn liter` : `${Math.round(v).toLocaleString("sv-SE")} liter`),
   andel: (v: number) => pct(v, 1),
+  antal: (v: number) => `${Math.round(v).toLocaleString("sv-SE")} st`,
 };
 
 /** Trendruta: en linje över åren, med första och sista värdet och förändringen. Hovra på en punkt för året. */

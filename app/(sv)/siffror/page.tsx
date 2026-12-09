@@ -312,8 +312,7 @@ export default function NumbersPage() {
               <H3 id={fc.region.toLowerCase()}>{fc.region} {yFirst}–{yLast}</H3>
               <Lead>
                 {fc.region} {fc.change >= 0 ? "ökade" : "minskade"} {unsigned(fc.change)} på Systembolaget {y1}, till {liters(fc.liters[1])}, och {fc.trend >= 0 ? "har ökat" : "har minskat"} {unsigned(fc.trend)} sedan {yFirst}.
-                {fc.drivers.length > 0 && ` ${fc.drivers.length} produkter står för ${pct(fc.driversShare)} av ökningen ${y1}. ${fc.newArticles.count} produkter som inte sålde något ${y0} sålde ${liters(fc.newArticles.liters)} ${y1}.`}
-                {" "}Systembolagets fil anger inte om en artikel ingår i det fasta sortimentet, i tillfälligt sortiment eller i beställningssortimentet, så den uppdelningen går inte att göra.
+                {fc.drivers.length > 0 && fc.growth > 0 && ` ${fc.drivers.length} produkter står för ${pct(fc.driversShare)} av ökningen ${y1}. ${fc.newArticles.count} produkter som inte sålde något ${y0} sålde ${liters(fc.newArticles.liters)} ${y1}.`}
               </Lead>
               <div className="mt-5 grid gap-3 grid-cols-2 sm:grid-cols-3">
                 <TrendCard label={`${fc.region}, allt`} years={sb.years} values={fc.series} />
@@ -327,7 +326,7 @@ export default function NumbersPage() {
                 rows={fc.bands.filter((b) => b.share[0] + b.share[1] > 0.005).map((b) => ({ label: b.name, a: b.share[0], b: b.share[1] }))}
               />
 
-              <p className="text-sm font-bold text-[var(--ink)] mt-8">Produkterna som ökade mest {y1}</p>
+              <p className="text-sm font-bold text-[var(--ink)] mt-8">Produkterna som {fc.growth >= 0 ? "ökade" : "förändrades"} mest {y1}</p>
               <Table head={["Vin", "Förpackning", "Pris per 75 cl", `Liter ${y0}`, `Liter ${y1}`, "Ökning"]}>
                 {fc.top.filter((t) => t.added > 0).slice(0, 10).map((t) => (
                   <tr key={`${t.name}|${t.producer}|${t.volume}|${t.package}`} className="border-b border-[var(--rule-xs)] last:border-0 align-top">
@@ -341,6 +340,43 @@ export default function NumbersPage() {
                 ))}
               </Table>
               <p className="text-xs text-[var(--muted)] mt-2">Namn och producent som i Systembolagets fil. En produkt är samma namn, producent, volym och förpackning, eftersom artikelnummer återanvänds. Priset är det senaste, omräknat till 75 cl.</p>
+              <p id={`${fc.region.toLowerCase()}-tillfalligt`} className="scroll-mt-24 text-sm font-bold text-[var(--ink)] mt-10">{fc.region} i tillfälligt sortiment</p>
+              <Lead>
+                {fc.temporary.articles[fc.temporary.articles.length - 1]} {fc.region}-viner i tillfälligt sortiment och webblanseringar sålde något {y1}, mot {fc.temporary.articles[0]} {yFirst}
+                {" "}och {Math.min(...fc.temporary.articles)} som lägst. De står för {pctFine(fc.temporary.share[fc.temporary.share.length - 1])} av alla sådana viner, mot {pctFine(fc.temporary.share[0])} {yFirst}.
+                {" "}Mittenpriset var {kr(fc.temporary.medianPrice[fc.temporary.medianPrice.length - 1] ?? 0)} per 75 cl, mot {kr(fc.temporary.medianPrice[0] ?? 0)} {yFirst}.
+              </Lead>
+              <div className="mt-5 grid gap-3 grid-cols-2 sm:grid-cols-3">
+                <TrendCard label="Antal viner" years={sb.years} values={fc.temporary.articles} unit="antal" />
+                <TrendCard label="Andel av alla tillfälliga" years={sb.years} values={fc.temporary.share} unit="andel" />
+                <TrendCard label="Sålda liter" years={sb.years} values={fc.temporary.liters} />
+              </div>
+              <AsTable label="Visa per år och prisklass">
+                <Table head={["", ...sb.years.map(String)]}>
+                  <tr className="border-b border-[var(--rule-xs)]"><td className="p-3 font-semibold">Viner</td>{fc.temporary.articles.map((a, i) => <td key={i} className="p-3">{a}</td>)}</tr>
+                  <tr className="border-b border-[var(--rule-xs)]"><td className="p-3 font-semibold">Andel av alla tillfälliga</td>{fc.temporary.share.map((a, i) => <td key={i} className="p-3 whitespace-nowrap">{pctFine(a)}</td>)}</tr>
+                  <tr className="border-b border-[var(--rule-xs)]"><td className="p-3 font-semibold">Liter</td>{fc.temporary.liters.map((a, i) => <td key={i} className="p-3 whitespace-nowrap">{f(a)}</td>)}</tr>
+                  <tr className="border-b border-[var(--rule-xs)]"><td className="p-3 font-semibold">Mittenpris per 75 cl</td>{fc.temporary.medianPrice.map((a, i) => <td key={i} className="p-3 whitespace-nowrap">{a ? kr(a) : "–"}</td>)}</tr>
+                  {fc.temporary.bands.filter((b) => b.articles.some(Boolean)).map((b) => (
+                    <tr key={b.name} className="border-b border-[var(--rule-xs)] last:border-0"><td className="p-3 text-[var(--muted)]">{b.name}</td>{b.articles.map((a, i) => <td key={i} className="p-3">{a}</td>)}</tr>
+                  ))}
+                </Table>
+                <p className="text-xs text-[var(--muted)] mt-2">Prisklasserna räknar antal viner, med priset omräknat till 75 cl.</p>
+              </AsTable>
+              {fc.temporary.top.length > 0 && (
+                <>
+                  <p className="text-sm font-bold text-[var(--ink)] mt-8">Mest sålda {fc.region} i tillfälligt sortiment {y1}</p>
+                  <Table head={["Vin", "Pris", `Liter ${y1}`]}>
+                    {fc.temporary.top.map((t) => (
+                      <tr key={`${t.name}|${t.producer}|${t.volume}`} className="border-b border-[var(--rule-xs)] last:border-0 align-top">
+                        <td className="p-3 font-semibold">{t.name}<span className="block text-xs font-normal text-[var(--muted)]">{t.producer}, {t.origin}, {lower(t.type)}</span></td>
+                        <td className="p-3 whitespace-nowrap">{kr(t.price)}{t.volume !== 750 ? <span className="block text-xs text-[var(--muted)]">{f(t.volume / 10)} cl</span> : null}</td>
+                        <td className="p-3 whitespace-nowrap">{f(t.liters)}</td>
+                      </tr>
+                    ))}
+                  </Table>
+                </>
+              )}
               <CsvButton filename={`systembolaget-${fc.region.toLowerCase()}-${yFirst}-${yLast}.csv`} rows={[["Vin", "Producent", "Ursprung", "Färg", "Förpackning", "Volym ml", "Pris per 75 cl", ...sb.years.map((y) => `Liter ${y}`)], ...fc.top.map((t) => [t.name, t.producer, t.origin, t.type, t.package, t.volume, t.bottle ?? "", ...t.series])]} />
             </div>
           ))}
@@ -436,6 +472,9 @@ export default function NumbersPage() {
             </p>
             <p>
               Världssiffrorna är OIV:s, ur rapporten om vinsektorn {w.oiv.years[1]} som publicerades {date(w.oiv.published)}, och IWSR:s, ur deras analys av alternativa viner från {date(w.iwsr.published)}. Vi har skrivit av dem med länk och inte räknat om dem.
+            </p>
+            <p>
+              Försäljningsfilen anger inte om en artikel ingår i fast, tillfälligt eller beställningssortiment. Tillfälligt sortiment räknar vi därför som artiklar i Systembolagets 9-serie, alltså sjusiffriga artikelnummer som börjar på 9. Vi kontrollerade det mot Systembolagets produktsidor i december 2026: av 302 sådana artiklar var 266 tillfälligt sortiment, 10 webblanseringar, 25 beställningssortiment och 1 fast sortiment. Siffran räknar viner som sålde något under året, inte bara de som lanserades då.
             </p>
             <p>
               Naturvinet är de viner på Naturvinstipsets lista som säljs på Systembolaget och som vi har kunnat para ihop med en artikel i filen den {date(sb.natural.checked)}. Ett vin räknas bara om namnet eller producenten stämmer med artikeln. Naturvin har ingen gemensam definition eller certifiering, och vår lista är ett urval: <Link href="/om-listan" className={link}>så väljer vi vinerna</Link>.

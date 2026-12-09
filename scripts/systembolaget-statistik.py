@@ -11,6 +11,12 @@ Ladda ner åren som ska med, äldst först, och kör:
 
 Varje serie i filen har ett värde per år, i samma ordning som "years".
 
+Försäljningsfilen anger inte sortiment. Tillfälligt sortiment och webblanseringar räknas därför
+som artiklar i Systembolagets 9-serie (sjusiffriga artikelnummer som börjar på 9). Vi kontrollerade
+det mot Systembolagets produktsidor i december 2026: av de 302 artiklar i 9-serien vi slog upp
+(allt Bordeaux och en del av Bourgogne) var 266 tillfälligt sortiment, 10 webblanseringar,
+25 beställningssortiment och 1 fast sortiment.
+
 Skriptet hämtar också Naturvinstipsets publicerade viner från /api/wines och räknar hur mycket
 av dem som såldes på Systembolaget. Ett vin räknas bara om artikelns namn eller producent
 stämmer med vinet; annars hamnar det under "mismatched" så att länken kan rättas.
@@ -46,6 +52,9 @@ def by(rows, key):
     for r in rows:
         out[key(r)] += r["Försäljning i liter"] or 0
     return out
+
+
+FOCUS = ["Bordeaux", "Bourgogne"]
 
 
 def main(*paths):
@@ -132,6 +141,11 @@ def main(*paths):
 
     # Fördjupning per region: vilka produkter som står för förändringen. En produkt är samma namn,
     # producent, volym och förpackning, eftersom artikelnummer återanvänds mellan åren.
+    # Tillfälligt sortiment och webblanseringar: Systembolagets 9-serie (se överst i filen).
+    temporary = lambda r: len(str(r["Artnr"])) == 7 and str(r["Artnr"]).startswith("9")
+    sold = lambda r: (r["Försäljning i liter"] or 0) > 0
+    ts_all = [sum(1 for r in wine[i] if temporary(r) and sold(r)) for i in range(n)]
+
     def focus(region, limit=12):
         prods = {}
         for i in range(n):
@@ -156,9 +170,25 @@ def main(*paths):
             "newArticles": {"count": sum(1 for p in rows if p["liters"][last] > 0 and not p["liters"][last - 1]), "liters": sum(p["liters"][last] for p in rows if not p["liters"][last - 1])},
             "products": len([p for p in rows if p["liters"][last] > 0]),
             "top": [{k: p[k] for k in ("name", "producer", "type", "package", "volume", "origin", "bottle", "liters")} for p in grown[:limit]],
+            "temporary": temporary_of(region),
         }
 
-    out["focus"] = [focus("Bordeaux")]
+    def temporary_of(region):
+        per_year = [[r for r in wine[i] if r["Region"] == region and temporary(r) and sold(r)] for i in range(n)]
+        bottle = lambda r: r["Aktuellt pris"] / (r["Volym i ml"] or 750) * 750
+        median = lambda xs: round(sorted(xs)[len(xs) // 2]) if xs else None
+        return {
+            "articles": [len(rs) for rs in per_year],
+            "liters": [liters(rs) for rs in per_year],
+            "share": [round(len(rs) / ts_all[i], 4) if ts_all[i] else 0 for i, rs in enumerate(per_year)],
+            "medianPrice": [median([bottle(r) for r in rs]) for rs in per_year],
+            "bands": [[sum(1 for r in rs if band(r) == b) for rs in per_year] for b in range(len(bands))],
+            "top": [{"name": r["Namn"], "producer": r["Producentnamn"], "type": r["Varugrupp detalj"], "origin": r["Ursprung"], "price": r["Aktuellt pris"], "volume": r["Volym i ml"], "liters": round(r["Försäljning i liter"])}
+                    for r in sorted(per_year[last], key=lambda r: -r["Försäljning i liter"])[:10]],
+        }
+
+    out["focus"] = [focus(r) for r in FOCUS]
+    out["temporaryArticles"] = ts_all
 
     # Naturvinstipsets viner på Systembolaget: artikelnumret står sist i produktadressen.
     req = urllib.request.Request(WINES_URL, headers={"User-Agent": UA})
