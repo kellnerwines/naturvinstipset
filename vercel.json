@@ -3,6 +3,7 @@
     { "path": "/api/cron/klick", "schedule": "17 3 * * *" },
     { "path": "/api/cron/sync", "schedule": "0 2 1 * *" },
     { "path": "/api/cron/sync?shop=systembolaget", "schedule": "30 4 * * *" },
-    { "path": "/api/cron/slapp", "schedule": "0 5 * * 1" }
+    { "path": "/api/cron/slapp", "schedule": "0 5 * * 1" },
+    { "path": "/api/cron/nyhetsbrev", "schedule": "0 7 * * 4" }
   ]
 }

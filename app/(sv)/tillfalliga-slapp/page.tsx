@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getWines, getRatings, combinedRating, type Wine, type Rating } from "@/lib/blob";
 import { releaseDay, swedishToday, temporaryReleases, type Release } from "@/lib/temporaryReleases";
 import WineCard from "@/components/WineCard";
+import NewsletterSignup from "@/components/NewsletterSignup";
 import { ogImages } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -61,6 +62,9 @@ export default async function TillfalligaSlappPage() {
       </div>
 
       <div className="max-w-6xl mx-auto px-6 py-12">
+        <div className="max-w-2xl mb-16">
+          <NewsletterSignup />
+        </div>
         {upcoming.length ? (
           upcoming.map((r) => <ReleaseGrid key={r.date} release={r} ratings={ratings} />)
         ) : (
