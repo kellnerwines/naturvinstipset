@@ -179,6 +179,17 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             if (/^https:\/\/www\.instagram\.com\/[\w.]+\/(?:p|reel)\/[\w-]+\/?$/.test(block)) {
               return <div key={i} className="my-10"><InstagramPost url={block} /></div>;
             }
+            // En rad som bara är en länk som slutar med pil, [Köp … →](url), blir en knapp
+            const cta = block.match(/^\[([^\]]+ →)\]\((https?:\/\/[^)]+)\)$/);
+            if (cta) {
+              return (
+                <p key={i}>
+                  <a href={cta[2].replace("https://www.naturvinstipset.se", "")} rel="nofollow noopener" target="_blank" className="inline-block font-bold text-[var(--paper)] bg-[var(--fg)] rounded-full px-6 py-3 hover:opacity-80 transition-opacity">
+                    {cta[1]}
+                  </a>
+                </p>
+              );
+            }
             return <p key={i}>{parseInline(block)}</p>;
           })}
         </div>
