@@ -19,6 +19,9 @@ export type FeedItem = {
   importer?: string;
   /** Alkoholhalt i volymprocent (bara Systembolaget). */
   alcohol?: number;
+  /** Säljstart YYYY-MM-DD och om varan är i tillfälligt sortiment (bara Systembolaget). */
+  launchDate?: string;
+  temporary?: boolean;
   /** Komplett vin att skapa om det inte redan finns. Saknas när sidan inte gick att läsa. */
   newWine?: Wine;
   /** Butikens beskrivning visar att produkten inte är vin (cider, blanddryck …): skapas inte, döljs om den finns. */
@@ -128,6 +131,8 @@ export function applySync(existing: Wine[], feeds: ShopFeed[], now: string): { w
       if (feed.shop === SB) w = { ...w, sbCheckedAt: now };
       // Alkoholhalten läses av från Systembolaget; den uppfinns aldrig.
       if (feed.shop === SB && item.alcohol && w.alcohol !== item.alcohol && !isLocked(w, "alcohol")) { w = { ...w, alcohol: item.alcohol }; fieldChanged = true; }
+      if (feed.shop === SB && item.launchDate && w.sbLaunchDate !== item.launchDate) { w = { ...w, sbLaunchDate: item.launchDate }; fieldChanged = true; }
+      if (feed.shop === SB && item.temporary !== undefined && !!w.sbTemporary !== item.temporary) { w = { ...w, sbTemporary: item.temporary }; fieldChanged = true; }
       if (feed.shop === SB && (!w.shop || w.shop === SB) && item.price > 0 && String(item.price) !== w.price && !isLocked(w, "price")) {
         w = { ...w, price: String(item.price) }; fieldChanged = true;
       }

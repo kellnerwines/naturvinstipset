@@ -48,6 +48,8 @@ export type Wine = {
   importer?: string;             // svensk importör enligt webbutiken, t.ex. "Wine Rebels" (Flaskvis)
   sbCheckedAt?: string;          // när synken senast läste vinets sida hos Systembolaget (ISO)
   alcohol?: number;              // alkoholhalt i volymprocent enligt Systembolaget, t.ex. 12.5
+  sbLaunchDate?: string;         // säljstart hos Systembolaget (YYYY-MM-DD)
+  sbTemporary?: boolean;         // ingår i Systembolagets tillfälliga sortiment
   imageCheckedAt?: string;       // när flaskbilden senast kontrollerades för enfärgad bakgrund (ISO)
   syncHidden?: string;           // varför synken avpublicerade vinet (6.1); publiceras igen när orsaken är borta
 };

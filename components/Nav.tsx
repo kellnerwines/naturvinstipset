@@ -10,6 +10,7 @@ const linksSv = [
   { href: "/", label: "Vinkompassen" },
   { href: "/topp-100", label: "Topp 100" },
   { href: "/viner", label: "Alla viner" },
+  { href: "/tillfalliga-slapp", label: "Tillfälliga släpp" },
   { href: "/vad-ar-naturvin", label: "Vad är naturvin?" },
   { href: "/naturvinsbarer", label: "Naturvinsbarer" },
   { href: "/om-listan", label: "Om listan" },
