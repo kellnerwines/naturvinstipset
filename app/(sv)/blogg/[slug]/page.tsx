@@ -9,6 +9,7 @@ import OwnImportBadge from "@/components/OwnImportBadge";
 import BlogLikeButton from "@/components/BlogLikeButton";
 import BlogComments from "@/components/BlogComments";
 import InstagramPost from "@/components/InstagramPost";
+import HeroVideo from "@/components/HeroVideo";
 import JsonLd from "@/components/JsonLd";
 import { SITE, breadcrumbJsonLd, publisherRef } from "@/lib/seo";
 
@@ -110,6 +111,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         ) : (
           <div className="absolute inset-0 bg-[var(--fg)]" />
         )}
+        {post.videoUrl ? <HeroVideo src={post.videoUrl} /> : null}
 
         {/* Gradient — heavier at bottom so title is legible */}
         <div
@@ -147,6 +149,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <p className="text-[11px] text-[var(--muted)] -mt-8 mb-10">
             Foto:{" "}
             {post.imageCreditUrl ? <a href={post.imageCreditUrl} rel="noopener" target="_blank" className="underline underline-offset-2">{post.imageCredit}</a> : post.imageCredit}
+            {post.videoUrl && post.videoCredit ? (
+              <>
+                {" · Video: "}
+                {post.videoCreditUrl ? <a href={post.videoCreditUrl} rel="noopener" target="_blank" className="underline underline-offset-2">{post.videoCredit}</a> : post.videoCredit}
+              </>
+            ) : null}
           </p>
         ) : null}
         {post.excerpt && (
