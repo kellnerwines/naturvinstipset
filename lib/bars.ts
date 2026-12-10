@@ -230,14 +230,14 @@ export const bars: Bar[] = [
   },
   {
     slug: "matbaren-mathias-dahlgren-stockholm", name: "Matbaren Mathias Dahlgren", city: "Stockholm", address: "Södra Blasieholmshamnen 6", neighborhood: "Blasieholmen",
-    lat: 59.32932, lng: 18.07622, website: "https://mathiasdahlgren.se/matbaren/", instagram: "bymathiasdahlgren",
+    lat: 59.32932, lng: 18.07622, website: "https://mathiasdahlgren.se/matbaren/", instagram: "matbarenmathiasdahlgren",
     type: "Restaurang", wine_focus: "Naturvin till smårätter", food: true,
     description: "Mathias Dahlgrens matbar på Grand Hôtel, med Bib Gourmand i Michelinguiden. Små rätter från ett kök med mycket grönsaker, och naturvin på glas vid baren.",
     image: "/barer/matbaren-mathias-dahlgren-stockholm.jpg", imageApproved: false,
   },
   {
     slug: "bar-oas-stockholm", name: "Bar Oas", city: "Stockholm", address: "Drottninggatan 73C", neighborhood: "City",
-    lat: 59.33265, lng: 18.06263,
+    lat: 59.33265, lng: 18.06263, instagram: "bar_oas",
     type: "Vinbar", wine_focus: "Naturvin och cava", food: true,
     description: "Liten, hemtrevlig vinbar mitt på Drottninggatan. Naturviner, cava och smårätter i tapasstil, en lugn oas mitt i city.",
     image: "/barer/bar-oas-stockholm.jpg", imageApproved: false,

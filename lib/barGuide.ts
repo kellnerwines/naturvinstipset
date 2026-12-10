@@ -47,7 +47,7 @@ export const barGuides: Record<string, BarGuide> = {
       { source: TIMEOUT, url: timeout, rating: "4 av 5", published: "oktober 2026", summary: "Ungefär en tredjedel av listan är orangevin, och det finns sherry och dumplings. Känns mer som ett vardagsrum än en bar." },
     ],
   },
-  "alba-vinbar-stockholm": { email: "info@albavinbar.se", phone: "08-36 96 50" },
+  "alba-vinbar-stockholm": { email: "info@albavinbar.se", phone: "08-36 96 50", instagramPosts: ["https://www.instagram.com/alba_nytorget/reel/DgNpHrFtSEq/"] },
   "hosoi-stockholm": { booking: "https://app.bokabord.se/reservation/?hash=f5a66a20bf61b43e83df23c212c8cae0", email: "info@hosoistockholm.com", instagramPosts: ["https://www.instagram.com/stockholmfood/reel/C--wZVRNC9E/"] },
   "matateljen-stockholm": {
     instagramPosts: ["https://www.instagram.com/thatsup_stockholm/p/DOD8A_wDNFT/"],
@@ -90,6 +90,7 @@ export const barGuides: Record<string, BarGuide> = {
     ],
   },
   "woodstockholm-stockholm": {
+    instagramPosts: ["https://www.instagram.com/annietaste/p/DgNueW1CGVI/"],
     booking: "https://app.bokabord.se/reservation/?hash=6f4e22917c2a3e8aefdd1332215dbb5c",
     phone: "08-36 93 99",
     reviews: [
@@ -145,6 +146,7 @@ export const barGuides: Record<string, BarGuide> = {
   },
   "nektar-mat-vin-stockholm": { booking: "https://app.bokabord.se/reservation/?hash=1a5bdeb2642e4483a67625d611f050aa", email: "info@nektarstockholm.com", phone: "08-771 14 70", instagramPosts: ["https://www.instagram.com/stockholmfood/reel/DJLxOApiCuO/"] },
   "agnes-stockholm": {
+    instagramPosts: ["https://www.instagram.com/vidglaset/reel/De6ZUCJt0R3/"],
     booking: "https://app.waiteraid.com/reservation/?hash=1e49551d0d8b677c1dc6ad956301cec7&version=new",
     email: "info@restaurangagnes.com",
     phone: "08-410 470 19",
@@ -214,6 +216,7 @@ export const barGuides: Record<string, BarGuide> = {
     ],
   },
   "matbaren-mathias-dahlgren-stockholm": {
+    instagramPosts: ["https://www.instagram.com/agnesfallman/reel/DgSqxqpxkrF/", "https://www.instagram.com/bjornskaldemansmat/p/DfyplQZgG96/"],
     email: "reservations@mdghs.com",
     phone: "08-679 35 84",
     reviews: [
@@ -230,7 +233,7 @@ export const barGuides: Record<string, BarGuide> = {
       { source: WG, url: wg("restaurants/12144-"), rating: "Fine Level", published: "juni 2022", summary: "Har gått från liten vinbar till mer restaurang, med bättre mat och bordsbokning, och vinerna är fortfarande skälet att stanna." },
     ],
   },
-  "folk-goteborg": { booking: "https://module.lafourchette.com/sv_SE/module/620097-3c0bb", email: "hej@folkgbg.se", phone: "072-236 20 34" },
+  "folk-goteborg": { booking: "https://module.lafourchette.com/sv_SE/module/620097-3c0bb", email: "hej@folkgbg.se", phone: "072-236 20 34", instagramPosts: ["https://www.instagram.com/isitfunky/reel/DgYRLyKCMuc/"] },
   "julie-malmo": {
     instagramPosts: ["https://www.instagram.com/julialoennegren/p/Ck4NcACNDrT/"],
     bookingNote: "Bara drop-in. Vinkällaren går att boka för provningar.",
@@ -240,8 +243,9 @@ export const barGuides: Record<string, BarGuide> = {
       { source: WG, url: wg("bars/10639-"), rating: "Masters Level", published: "april 2020", summary: "Sprudlande naturvinsbar med ett fint ostutbud, som fylls snabbt efter jobbet och har en sommelier som alltid hittar en plats." },
     ],
   },
-  "ava-vinbar-malmo": { bookingNote: "Mest drop-in. Bokning tidigast två veckor och senast en dag i förväg.", booking: "https://avavinbar.se/boka/", email: "hej@avavinbar.se" },
+  "ava-vinbar-malmo": { bookingNote: "Mest drop-in. Bokning tidigast två veckor och senast en dag i förväg.", booking: "https://avavinbar.se/boka/", email: "hej@avavinbar.se", instagramPosts: ["https://www.instagram.com/avavinbar/reel/DfmET36Rrkd/"] },
   "far-i-hatten-malmo": {
+    instagramPosts: ["https://www.instagram.com/dryckesbutiken_sverige/p/De9Fa2bDa6t/"],
     booking: "https://www.farihatten.se/boka-bord",
     email: "bokning@farihatten.se",
     phone: "040-615 36 51",
@@ -250,6 +254,7 @@ export const barGuides: Record<string, BarGuide> = {
     ],
   },
   "riket-malmo": {
+    instagramPosts: ["https://www.instagram.com/dryckesbutiken_sverige/p/DfFPfRADZ-r/"],
     booking: "https://book.easytable.com/book/?id=6ce26&lang=auto",
     email: "bokning@riket.net",
     phone: "076-635 36 11",
@@ -257,10 +262,14 @@ export const barGuides: Record<string, BarGuide> = {
       { source: WG, url: wg("restaurants/8876-"), rating: "Very Fine Level", published: "september 2020", summary: "Naturvin och en lite punkig stämning vid Davidshallstorg, där både mys och fest står på max." },
     ],
   },
-  "vinkiosken-orebro": { bookingNote: "Tar inte bokningar.", email: "vinkiosken@gmail.com", phone: "019-554 25 21" },
-  "lokal-uppsala": { bookingNote: "Bokning via mejl.", email: "lokalvinbar@gmail.com" },
+  "vinkiosken-orebro": { bookingNote: "Tar inte bokningar.", email: "vinkiosken@gmail.com", phone: "019-554 25 21", instagramPosts: ["https://www.instagram.com/restaurangveto/p/DfZr77dMgg_/"] },
+  "lokal-uppsala": { bookingNote: "Bokning via mejl.", email: "lokalvinbar@gmail.com", instagramPosts: ["https://www.instagram.com/backyardwines.se/p/DfevkrbNf4B/"] },
   "la-ruelle-uppsala": { booking: "https://app.bokabord.se/reservation/?hash=1f313ac09891d2a413fd44eb23c8aa51&version=new", email: "info@laruelle.se", phone: "018-55 00 10", instagramPosts: ["https://www.instagram.com/isabellewalllin/p/CfEh1AsDkvp/"] },
   "bar-minimal-goteborg": { instagramPosts: ["https://www.instagram.com/fasenvadgott/p/DOfkTXIjPQA/"] },
+  "hornstulls-bodega-stockholm": { instagramPosts: ["https://www.instagram.com/signesvintips/p/DdjSkbzAmTI/", "https://www.instagram.com/stockholmfood/reel/DeoFxcgN5NY/"] },
+  "vaxthuset-stockholm": { instagramPosts: ["https://www.instagram.com/happycow/p/DJcFFeOquKF/"] },
+  "bar-oas-stockholm": { instagramPosts: ["https://www.instagram.com/signesvintips/p/Ddmg8N4kbDG/"] },
+  "kakes-kompis-stockholm": { instagramPosts: ["https://www.instagram.com/kakeskompis/p/DekECNOIfZl/"] },
 };
 
 export const getBarGuide = (slug: string): BarGuide => barGuides[slug] ?? {};
