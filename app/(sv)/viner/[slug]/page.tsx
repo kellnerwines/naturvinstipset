@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getWines, getRatings, combinedRating, getSettings, hasEditorialRating } from "@/lib/blob";
+import { getWines, getRatings, combinedRating, getSettings, hasEditorialRating, getBlogs, isPostLive } from "@/lib/blob";
 import { StarDisplay } from "@/components/Stars";
 import RatingForm from "@/components/RatingForm";
 import LikeButton from "@/components/LikeButton";
@@ -112,9 +112,10 @@ const typeField: Record<string, string> = {
 
 export default async function WinePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [wines, ratings, settings] = await Promise.all([getWines(), getRatings(), getSettings()]);
+  const [wines, ratings, settings, blogs] = await Promise.all([getWines(), getRatings(), getSettings(), getBlogs()]);
   const wine = wines.find((w) => w.slug === slug && hasWinePage(w));
   if (!wine) notFound();
+  const reviews = blogs.filter((b) => b.reviewOf === wine.slug && isPostLive(b));
 
   const wineRatings = ratings.filter((r) => r.wineId === wine.id);
   const likeCount = wineRatings.filter((r) => r.liked).length;
@@ -324,6 +325,15 @@ export default async function WinePage({ params }: { params: Promise<{ slug: str
           )}
         </div>
       )}
+
+      {reviews.map((r) => (
+        <Link key={r.id} href={`/blogg/${r.slug}`} className="block mb-14 max-w-2xl border-[3px] border-[var(--ink)] bg-[var(--paper)] p-5 hover:bg-[var(--surface)] transition-colors">
+          <p className="text-xs font-semibold text-[var(--muted)] mb-1">Naturvinstipsets recension</p>
+          <p className="text-2xl font-[family-name:var(--font-display)] font-black uppercase leading-tight">{r.title}</p>
+          {r.excerpt ? <p className="text-[15px] leading-relaxed mt-2">{r.excerpt}</p> : null}
+          <p className="text-sm font-semibold underline underline-offset-4 mt-3">Läs recensionen →</p>
+        </Link>
+      ))}
 
       {/* AEO intro + long description */}
       <div className="mb-14 max-w-2xl">
