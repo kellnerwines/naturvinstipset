@@ -94,6 +94,8 @@ export type BlogPost = {
   videoUrl?: string;
   videoCredit?: string;
   videoCreditUrl?: string;
+  /** Vinets slug när inlägget är vår recension av ett vin; vinsidan länkar då hit. */
+  reviewOf?: string;
 };
 
 /** Publicerat och publiceringsdagen har kommit (svensk tid). Inlägg med framtida datum syns först då. */

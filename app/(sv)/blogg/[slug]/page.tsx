@@ -44,7 +44,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const post = found && (isPostLive(found) || preview) ? found : undefined;
   if (!post) notFound();
   // Vinlistan hämtas live med kompassens motor, så att inlägget alltid visar viner som finns i lager.
-  const live = post.wineQuery ? answer(await getWines(), post.wineQuery, 6) : null;
+  const wines = post.wineQuery || post.reviewOf ? await getWines() : [];
+  const live = post.wineQuery ? answer(wines, post.wineQuery, 6) : null;
+  const reviewed = post.reviewOf ? wines.find((w) => w.slug === post.reviewOf && w.published) : undefined;
 
   const postInteractions = allInteractions.filter((i) => i.blogId === post.id);
   const likeCount = postInteractions.filter((i) => i.type === "like").length;
@@ -201,6 +203,26 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             return <p key={i}>{parseInline(block)}</p>;
           })}
         </div>
+
+        {reviewed ? (
+          <section className="mt-14 border-[3px] border-[var(--ink)] bg-[var(--paper)] flex gap-5 p-5 items-center">
+            {reviewed.primaryImageUrl ? (
+              <Link href={`/viner/${reviewed.slug}`} className="shrink-0 w-20 h-32 relative" tabIndex={-1} aria-hidden="true">
+                <Image src={reviewed.primaryImageUrl} alt="" fill className="object-contain mix-blend-multiply" unoptimized />
+              </Link>
+            ) : null}
+            <div>
+              <p className="text-xs text-[var(--muted)] mb-1">Vinet i artikeln</p>
+              <p className="font-bold leading-snug">
+                {reviewed.name}{reviewed.year && reviewed.year !== "NV" ? ` ${reviewed.year}` : ""}
+              </p>
+              <p className="text-sm text-[var(--muted)] mt-0.5">{[reviewed.producer, reviewed.wineType, reviewed.country].filter(Boolean).join(" · ")}</p>
+              <Link href={`/viner/${reviewed.slug}`} className="inline-block mt-3 text-sm font-semibold underline underline-offset-4 hover:opacity-60">
+                Se vinet på Naturvinstipset →
+              </Link>
+            </div>
+          </section>
+        ) : null}
 
         {live && live.results.length ? (
           <section className="mt-14 border-t border-[var(--rule)] pt-10">
