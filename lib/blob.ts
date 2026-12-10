@@ -90,6 +90,10 @@ export type BlogPost = {
   /** Fotokredit, t.ex. "Nick Grappone på Unsplash", och länk till bilden. */
   imageCredit?: string;
   imageCreditUrl?: string;
+  /** Bakgrundsvideo i toppen (mp4, utan ljud), visas ovanpå imageUrl när den kan spelas. */
+  videoUrl?: string;
+  videoCredit?: string;
+  videoCreditUrl?: string;
 };
 
 /** Publicerat och publiceringsdagen har kommit (svensk tid). Inlägg med framtida datum syns först då. */
