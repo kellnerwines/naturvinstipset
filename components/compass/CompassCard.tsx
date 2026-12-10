@@ -61,7 +61,7 @@ export default function CompassCard({
     // På desktop ligger korten två och två med den stående flaskbilden överst.
     <article className={`bg-[var(--card)] border-[3px] border-[var(--ink)] p-4 ${first ? "outline outline-[3px] outline-[var(--accent)] outline-offset-0" : ""}`}>
       <div className="grid grid-cols-[72px_1fr] sm:grid-cols-[88px_1fr] md:grid-cols-1 gap-x-4 md:gap-y-4">
-        <Link href={`/viner/${w.slug}`} className="flex items-center justify-center h-[132px] sm:h-[150px] md:h-[240px] border-2 border-[var(--ink)]" style={{ backgroundColor: `var(${COLOR_VAR[typeOf(w) as Color] ?? "--surface"})` }} tabIndex={-1} aria-hidden="true">
+        <Link href={`/viner/${w.slug}`} className="flex items-center justify-center h-[132px] sm:h-[150px] md:h-[240px] border-2 border-[var(--ink)]" style={{ backgroundColor: COLOR_VAR[typeOf(w) as Color] ? `var(${COLOR_VAR[typeOf(w) as Color]}-bg)` : "var(--surface)" }} tabIndex={-1} aria-hidden="true">
           {w.img && !imgFailed ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={w.img} alt="" loading="lazy" className="h-[120px] w-[66px] sm:h-[136px] sm:w-[80px] md:h-[85%] md:w-auto object-contain" onError={() => setImgFailed(true)} />
