@@ -163,6 +163,17 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 </h2>
               );
             }
+            // ![alt](/bild.jpg "bildtext") på egen rad blir en bild i texten
+            const img = block.match(/^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$/);
+            if (img) {
+              return (
+                <figure key={i} className="my-10">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={img[2]} alt={img[1]} loading="lazy" className="mx-auto max-h-[560px] w-auto mix-blend-multiply" />
+                  {img[3] ? <figcaption className="text-[11px] text-[var(--muted)] mt-2 text-center">{img[3]}</figcaption> : null}
+                </figure>
+              );
+            }
             return <p key={i}>{parseInline(block)}</p>;
           })}
         </div>
