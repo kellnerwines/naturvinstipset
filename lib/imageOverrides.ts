@@ -111,6 +111,8 @@ export const CUTOUT_SLUGS = new Set<string>([
   "sc-domaine-les-volets-rouges-les-labourons-2023",
   "sc-la-vrille-et-le-papillon-caprice-du-chameau",
   "sc-la-vrille-et-le-papillon-silene",
+  // Produktfoto med grå bakgrund; utklippt 2026-12-10.
+  "lluerna-2021",
 ]);
 
 export function withCutoutImage(w: Wine): Wine {
