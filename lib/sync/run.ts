@@ -1,7 +1,8 @@
 // Kör synken mot webbutikerna (BRIEF-KOMPASSEN.md, avsnitt 6). Anropas av
 // Vercel Cron en gång per månad och av "Synka nu" i admin. Vanlig kod utan AI.
 
-import { backupWines, getSyncLog, getWines, putWineImage, saveSyncLog, saveWines, type Wine } from "../blob";
+import { backupWines, getReleases, getSyncLog, getWines, putWineImage, saveSyncLog, saveWines, type Wine } from "../blob";
+import { approvedReleases } from "./releases";
 import { downloadImage, imageKey, mapLimit, needsImageMigration, processBottleImage } from "../wineImages";
 import { applySync, type ShopReport } from "./apply";
 import { flaskvisFeed, justWineFeed, philipsonFeed, societeCacheeFeed, vinNaturFeed, wineTradeFeed } from "./feeds";
@@ -44,7 +45,7 @@ export async function runSync(opts: { trigger: "cron" | "admin"; dryRun?: boolea
     !opts.only || opts.only === "winetrade" ? wineTradeFeed(knownIds(existing, "winetrade.se"), deadline, now) : null,
     !opts.only || opts.only === "justwine" ? justWineFeed(knownIds(existing, "justwine.se"), deadline, now) : null,
     !opts.only || opts.only === "societecachee" ? societeCacheeFeed(knownIds(existing, "societecachee.com"), deadline, now) : null,
-    opts.only === "systembolaget" ? systembolagetFeed(existing, deadline, now) : null,
+    opts.only === "systembolaget" ? systembolagetFeed(existing, deadline, now, approvedReleases(await getReleases())) : null,
   ]);
   const { wines, reports, alerts } = applySync(existing, feeds.filter((f) => f !== null), now);
   // Viner utan matkategorier får dem ur vintyp, druva och land, så att kompassens matfilter hittar dem.

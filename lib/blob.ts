@@ -224,6 +224,11 @@ export const saveSettings = (s: SiteSettings) => writeJson(SETTINGS_KEY, [s]);
 
 // ─── Synklogg och backup (BRIEF-KOMPASSEN.md, 6.3) ────────────────────────────
 
+// Genomgången av tillfälligt sortiment (lib/sync/releases.ts): ett vin per rad med admins beslut.
+const RELEASES_KEY = "naturvin/sb-releases.json";
+export const getReleases  = () => readJson<import("./sync/releases").ReleaseEntry>(RELEASES_KEY);
+export const saveReleases = (d: import("./sync/releases").ReleaseEntry[]) => writeJson(RELEASES_KEY, d);
+
 const SYNC_LOG_KEY = "naturvin/sync-log.json";
 export const getSyncLog  = <T,>() => readJson<T>(SYNC_LOG_KEY);
 export const saveSyncLog = <T,>(d: T[]) => writeJson(SYNC_LOG_KEY, d);

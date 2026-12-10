@@ -184,12 +184,14 @@ const checkedAt = (w: Wine) => w.sbCheckedAt ?? "";
  * dagar (äldst först), plus de importvin som saknas i katalogen. complete är alltid false:
  * ett vin som inte hanns med räknas inte som slut.
  */
-export async function systembolagetFeed(existing: Wine[], deadline: number, now: string): Promise<ShopFeed> {
+export async function systembolagetFeed(existing: Wine[], deadline: number, now: string, approved: { nr: string; importer: string }[] = []): Promise<ShopFeed> {
   const feed: ShopFeed = { shop: SYSTEMBOLAGET, source: "systembolaget.se", complete: false, items: [], errors: [] };
   const cutoff = new Date(Date.parse(now) - RECHECK_DAYS * 86_400_000).toISOString();
   const known = existing.map((w) => sbNumber(w.systembolagetUrl) ?? sbNumber(w.offers?.find((o) => o.shop === SYSTEMBOLAGET)?.url)).filter((n): n is string => !!n);
 
-  const missing = SB_IMPORT.filter((i) => !known.some((n) => sameNumber(n, i.nr)));
+  // Godkända ur genomgången av tillfälligt sortiment (lib/sync/releases.ts) har fullt artikelnummer, så producenten behöver inte stämmas av.
+  const imports = [...SB_IMPORT, ...approved.map((a) => ({ ...a, producer: "" }))];
+  const missing = imports.filter((i, k) => !known.some((n) => sameNumber(n, i.nr)) && imports.findIndex((j) => j.nr === i.nr) === k);
   const hiddenCutoff = new Date(Date.parse(now) - HIDDEN_RECHECK_DAYS * 86_400_000).toISOString();
   // Viner utan importör som inte kontrollerats sedan importören började fyllas i tas först, en gång.
   const backfill = (w: Wine) => !w.importer && checkedAt(w) < IMPORTER_BACKFILL;
