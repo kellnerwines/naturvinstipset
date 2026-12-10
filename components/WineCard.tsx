@@ -13,16 +13,15 @@ import JsonLd from "./JsonLd";
 
 type Props = { wine: Wine; rating: number; ratingCount: number; likeCount: number; rank?: number; wineOfMonth?: boolean };
 
-// Platta tryckfärger per vintyp (globals.css); texten på färgfältet är mörk eller ljus efter fältet.
-const typeColor: Record<string, string> = {
-  Vitt:        "var(--wine-vitt)",
-  Rött:        "var(--wine-rott)",
-  Rosé:        "var(--wine-rose)",
-  Orange:      "var(--wine-orange)",
-  "Pét Nat":   "var(--wine-petnat)",
-  Mousserande: "var(--wine-mousserande)",
+// Tryckfärger per vintyp (globals.css): den starka i mätarna, den mjuka (-bg) bakom flaskan.
+const typeVar: Record<string, string> = {
+  Vitt:        "--wine-vitt",
+  Rött:        "--wine-rott",
+  Rosé:        "--wine-rose",
+  Orange:      "--wine-orange",
+  "Pét Nat":   "--wine-petnat",
+  Mousserande: "--wine-mousserande",
 };
-const lightText = new Set(["Rött"]);
 
 function Meter({ label, value, color }: { label: string; value: number; color?: string }) {
   const filled = Math.round(Math.max(0, Math.min(5, value)));
@@ -45,8 +44,10 @@ function Meter({ label, value, color }: { label: string; value: number; color?: 
 export default function WineCard({ wine, rating, ratingCount, likeCount, rank, wineOfMonth }: Props) {
   const [open, setOpen] = useState(false);
 
-  const color = typeColor[wine.wineType] ?? "var(--surface)";
-  const onColor = lightText.has(wine.wineType) ? "text-[var(--paper)]" : "text-[var(--ink)]";
+  const v = typeVar[wine.wineType];
+  const color = v ? `var(${v})` : "var(--surface)";
+  const field = v ? `var(${v}-bg)` : "var(--surface)";
+  const onColor = "text-[var(--ink)]";
   const hasProfile = wine.syra != null || wine.fyllighet != null || wine.funk != null;
 
   const articleNumber = getArticleNumber(wine);
@@ -58,7 +59,7 @@ export default function WineCard({ wine, rating, ratingCount, likeCount, rank, w
       {jsonLd && <JsonLd data={jsonLd} />}
 
       {/* ── Färgfält med flaskan, plats och vintyp ─────────────────────── */}
-      <Link href={`/viner/${wine.slug}`} className="block relative group border-b-[3px] border-[var(--ink)]" style={{ backgroundColor: color }}>
+      <Link href={`/viner/${wine.slug}`} className="block relative group border-b-[3px] border-[var(--ink)]" style={{ backgroundColor: field }}>
         <div className="relative w-full aspect-[4/5] overflow-hidden">
           {wine.primaryImageUrl ? (
             <Image

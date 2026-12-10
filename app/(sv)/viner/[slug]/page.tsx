@@ -104,10 +104,10 @@ function ProfileMeter({ label, value }: { label: string; value: number }) {
   );
 }
 
-// Platta tryckfärger per vintyp (globals.css), samma som på vinkorten.
+// Mjuka färgfält per vintyp bakom flaskan (globals.css), samma som på vinkorten.
 const typeField: Record<string, string> = {
-  Rött: "var(--wine-rott)", Vitt: "var(--wine-vitt)", Rosé: "var(--wine-rose)", Orange: "var(--wine-orange)",
-  Mousserande: "var(--wine-mousserande)", "Pét Nat": "var(--wine-petnat)",
+  Rött: "var(--wine-rott-bg)", Vitt: "var(--wine-vitt-bg)", Rosé: "var(--wine-rose-bg)", Orange: "var(--wine-orange-bg)",
+  Mousserande: "var(--wine-mousserande-bg)", "Pét Nat": "var(--wine-petnat-bg)",
 };
 
 export default async function WinePage({ params }: { params: Promise<{ slug: string }> }) {

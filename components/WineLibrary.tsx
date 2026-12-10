@@ -10,8 +10,8 @@ import OwnImportBadge from "@/components/OwnImportBadge";
 import LibraryFilter, { type LibraryOptions, type LibraryState } from "@/components/LibraryFilter";
 
 const TYPE_FIELD: Record<string, string> = {
-  Rött: "var(--wine-rott)", Vitt: "var(--wine-vitt)", Rosé: "var(--wine-rose)", Orange: "var(--wine-orange)",
-  Mousserande: "var(--wine-mousserande)", "Pét Nat": "var(--wine-petnat)",
+  Rött: "var(--wine-rott-bg)", Vitt: "var(--wine-vitt-bg)", Rosé: "var(--wine-rose-bg)", Orange: "var(--wine-orange-bg)",
+  Mousserande: "var(--wine-mousserande-bg)", "Pét Nat": "var(--wine-petnat-bg)",
 };
 const price = (w: Wine) => Number(String(w.price ?? "").replace(",", ".")) || 0;
 

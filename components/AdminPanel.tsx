@@ -390,6 +390,7 @@ export default function AdminPanel() {
                 <div><label className={labelCls}>Innehåll</label><textarea rows={10} className={inputCls} value={editBlog.content ?? ""} onChange={(e) => setEditBlog({ ...editBlog, content: e.target.value })} /></div>
                 <div><label className={labelCls}>Publiceringsdatum</label><input type="date" className={inputCls} value={(editBlog.publishedAt ?? "").slice(0, 10)} onChange={(e) => setEditBlog({ ...editBlog, publishedAt: e.target.value })} /></div>
                 <ImageField label="Omslagsbild" value={editBlog.imageUrl ?? ""} onChange={(v) => setEditBlog({ ...editBlog, imageUrl: v })} />
+                <div><label className={labelCls}>Bakgrundsvideo (mp4, töm fältet för att visa omslagsbilden)</label><input className={inputCls} value={editBlog.videoUrl ?? ""} onChange={(e) => setEditBlog({ ...editBlog, videoUrl: e.target.value })} /></div>
                 <div className="flex items-center gap-2">
                   <input type="checkbox" id="pub-blog" checked={editBlog.published ?? false} onChange={(e) => setEditBlog({ ...editBlog, published: e.target.checked })} />
                   <label htmlFor="pub-blog" className="text-sm">Publicerat</label>

@@ -31,6 +31,14 @@
   --wine-petnat:      #9DB57A;
   --wine-mousserande: #8FB1D9;
 
+  /* Mjuka varianter bakom flaskorna: samma färg, mest papper */
+  --wine-vitt-bg:        color-mix(in srgb, var(--wine-vitt) 28%, var(--paper));
+  --wine-rott-bg:        color-mix(in srgb, var(--wine-rott) 18%, var(--paper));
+  --wine-rose-bg:        color-mix(in srgb, var(--wine-rose) 28%, var(--paper));
+  --wine-orange-bg:      color-mix(in srgb, var(--wine-orange) 22%, var(--paper));
+  --wine-petnat-bg:      color-mix(in srgb, var(--wine-petnat) 28%, var(--paper));
+  --wine-mousserande-bg: color-mix(in srgb, var(--wine-mousserande) 28%, var(--paper));
+
   /* Äldre namn som komponenterna använder: knappar och länkar följer nu tryckfärgerna */
   --green:       #23409A;
   --green-light: #E6DFD2;
