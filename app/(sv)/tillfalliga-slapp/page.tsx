@@ -54,15 +54,15 @@ export default async function TillfalligaSlappPage() {
           </p>
           <h1 className="text-5xl md:text-7xl mb-4">Naturvin i tillfälliga sortimentet</h1>
           <p className="text-base text-[var(--muted)] leading-relaxed max-w-lg">
-            Systembolaget släpper nya viner i det tillfälliga sortimentet nästan varje fredag, ofta i små mängder.
-            Vi går igenom varje släpp och plockar ut naturvinerna: ekologiskt eller biodynamiskt odlade och
-            spontanjästa, utan tecken på mycket svavel eller dosage.
+            Systembolaget släpper nya viner i det tillfälliga sortimentet nästan varje fredag, ofta i små mängder
+            som tar slut fort. Vi går igenom varje släpp och plockar ut naturvinerna: ekologiskt eller biodynamiskt
+            odlade och jästa med druvornas egen jäst.
           </p>
         </div>
       </div>
 
       <div className="max-w-6xl mx-auto px-6 py-12">
-        <div className="max-w-2xl mb-16">
+        <div className="max-w-2xl mx-auto mb-16">
           <NewsletterSignup />
         </div>
         {upcoming.length ? (

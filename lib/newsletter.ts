@@ -66,7 +66,7 @@ export async function addSubscriber(email: string) {
 function wineCell(w: Wine): string {
   const url = `${SITE}/viner/${w.slug}`;
   const img = w.primaryImageUrl ? `<img src="${esc(abs(w.primaryImageUrl))}" alt="" width="90" style="display:block;max-height:180px;width:auto;margin:0 auto 12px">` : "";
-  const sb = w.systembolagetUrl ? `<a href="${esc(w.systembolagetUrl)}" style="color:#1d2a6b;font-weight:bold">Köp på Systembolaget →</a>` : "";
+  const sb = w.systembolagetUrl ? `<p style="margin:0;font-size:14px"><a href="${esc(w.systembolagetUrl)}" style="color:#6b6b6b">Till Systembolaget</a></p>` : "";
   return `<td valign="top" width="50%" style="padding:10px">
   <div style="border:3px solid #1d2a6b;background:#ffffff;padding:16px;text-align:center">
     <a href="${url}">${img}</a>
@@ -74,6 +74,8 @@ function wineCell(w: Wine): string {
     <p style="margin:4px 0 0;font-size:18px;font-weight:900;text-transform:uppercase;color:#1d2a6b"><a href="${url}" style="color:#1d2a6b;text-decoration:none">${esc(w.name)}</a></p>
     <p style="margin:2px 0 8px;font-size:14px;color:#6b6b6b">${esc(w.producer)} · ${esc(w.country)}</p>
     <p style="margin:0 0 10px;font-size:16px;font-weight:bold">${esc(w.price ?? "")} kr</p>
+    ${w.description ? `<p style="margin:0 0 12px;font-size:14px;line-height:1.45;color:#333;text-align:left">${esc(w.description)}</p>` : ""}
+    <p style="margin:0 0 8px;font-size:14px"><a href="${url}" style="color:#1d2a6b;font-weight:bold">Läs mer om vinet och producenten →</a></p>
     ${sb}
   </div></td>`;
 }
@@ -94,8 +96,10 @@ export function newsletterContent(upcoming: Release[]): { subject: string; html:
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%"><tr><td>
 <p style="margin:0 10px;font-size:20px;font-weight:900;color:#1d2a6b;text-transform:uppercase">Naturvinstipset</p>
+<a href="${SITE}/tillfalliga-slapp"><img src="${SITE}/nyhetsbrev-hero.jpg" alt="En rad vinflaskor i ett skyltfönster" width="580" style="display:block;width:100%;max-width:580px;height:auto;margin:20px auto 0;border:3px solid #1d2a6b"></a>
 <h1 style="font-size:34px;line-height:1.05;text-transform:uppercase;color:#1d2a6b;margin:24px 10px 8px">Naturvin i tillfälliga sortimentet</h1>
-<p style="margin:0 10px;font-size:16px;line-height:1.5;color:#444">Här är veckans naturvin bland Systembolagets kommande släpp: ekologiskt eller biodynamiskt odlade och spontanjästa. De kommer ofta i små mängder, så var ute i tid.</p>
+<p style="margin:0 10px 10px;font-size:16px;line-height:1.5;color:#444">Varje fredag släpper Systembolaget en hög nya viner i det tillfälliga sortimentet. De flesta är helt vanliga, men några är riktigt fina naturviner, och de brukar inte stå kvar länge på hyllan.</p>
+<p style="margin:0 10px;font-size:16px;line-height:1.5;color:#444">Vi har gått igenom släppen och plockat ut de viner som är ekologiskt eller biodynamiskt odlade och jästa med druvornas egen jäst. Säljstart är kl 10, i butik och på systembolaget.se. Mer om varje vin och producenten hittar du hos oss.</p>
 ${sections}
 <p style="margin:32px 10px 0;font-size:14px"><a href="${SITE}/tillfalliga-slapp" style="color:#1d2a6b;font-weight:bold">Se alla släpp på Naturvinstipset →</a></p>
 <p style="margin:32px 10px 0;font-size:12px;color:#6b6b6b">Du får det här för att du anmält dig på naturvinstipset.se. <a href="${UNSUBSCRIBE}" style="color:#6b6b6b">Avsluta prenumerationen</a>.</p>
