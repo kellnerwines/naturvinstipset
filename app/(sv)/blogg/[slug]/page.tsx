@@ -8,6 +8,7 @@ import { isAuthenticated } from "@/lib/auth";
 import OwnImportBadge from "@/components/OwnImportBadge";
 import BlogLikeButton from "@/components/BlogLikeButton";
 import BlogComments from "@/components/BlogComments";
+import InstagramPost from "@/components/InstagramPost";
 import JsonLd from "@/components/JsonLd";
 import { SITE, breadcrumbJsonLd, publisherRef } from "@/lib/seo";
 
@@ -161,6 +162,32 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 <h2 key={i} className="text-base font-bold text-[var(--fg)] mt-10 mb-2 tracking-tight">
                   {block.slice(3)}
                 </h2>
+              );
+            }
+            // ![alt](/bild.jpg "bildtext") på egen rad blir en bild i texten
+            const img = block.match(/^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$/);
+            if (img) {
+              return (
+                <figure key={i} className="my-10">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={img[2]} alt={img[1]} loading="lazy" className="mx-auto max-h-[560px] w-auto mix-blend-multiply" />
+                  {img[3] ? <figcaption className="text-[11px] text-[var(--muted)] mt-2 text-center">{img[3]}</figcaption> : null}
+                </figure>
+              );
+            }
+            // En Instagramlänk med kontonamn (instagram.com/<konto>/p/<kod>/) på egen rad bäddas in
+            if (/^https:\/\/www\.instagram\.com\/[\w.]+\/(?:p|reel)\/[\w-]+\/?$/.test(block)) {
+              return <div key={i} className="my-10"><InstagramPost url={block} /></div>;
+            }
+            // En rad som bara är en länk som slutar med pil, [Köp … →](url), blir en knapp
+            const cta = block.match(/^\[([^\]]+ →)\]\((https?:\/\/[^)]+)\)$/);
+            if (cta) {
+              return (
+                <p key={i}>
+                  <a href={cta[2].replace("https://www.naturvinstipset.se", "")} rel="nofollow noopener" target="_blank" className="inline-block font-bold text-[var(--paper)] bg-[var(--fg)] rounded-full px-6 py-3 hover:opacity-80 transition-opacity">
+                    {cta[1]}
+                  </a>
+                </p>
               );
             }
             return <p key={i}>{parseInline(block)}</p>;
