@@ -10,6 +10,7 @@ import BlogLikeButton from "@/components/BlogLikeButton";
 import BlogComments from "@/components/BlogComments";
 import InstagramPost from "@/components/InstagramPost";
 import HeroVideo from "@/components/HeroVideo";
+import { reviewOf } from "@/lib/reviews";
 import JsonLd from "@/components/JsonLd";
 import { SITE, breadcrumbJsonLd, publisherRef } from "@/lib/seo";
 
@@ -44,9 +45,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const post = found && (isPostLive(found) || preview) ? found : undefined;
   if (!post) notFound();
   // Vinlistan hämtas live med kompassens motor, så att inlägget alltid visar viner som finns i lager.
-  const wines = post.wineQuery || post.reviewOf ? await getWines() : [];
+  const reviewSlug = reviewOf(post);
+  const wines = post.wineQuery || reviewSlug ? await getWines() : [];
   const live = post.wineQuery ? answer(wines, post.wineQuery, 6) : null;
-  const reviewed = post.reviewOf ? wines.find((w) => w.slug === post.reviewOf && w.published) : undefined;
+  const reviewed = reviewSlug ? wines.find((w) => w.slug === reviewSlug && w.published) : undefined;
 
   const postInteractions = allInteractions.filter((i) => i.blogId === post.id);
   const likeCount = postInteractions.filter((i) => i.type === "like").length;

@@ -13,6 +13,7 @@ import { buyLinks, hasAnyOffer, retailerNote, whereSentence } from "@/lib/buyLin
 import { FOOD } from "@/lib/compass/engine";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/seo";
+import { reviewOf } from "@/lib/reviews";
 import { countrySlug, grapeSlug, grapesOf, producerName, producerSlug } from "@/lib/entities";
 import type { Wine } from "@/lib/blob";
 import { hasWinePage, isSoldOut, similarWines } from "@/lib/soldOut";
@@ -115,7 +116,7 @@ export default async function WinePage({ params }: { params: Promise<{ slug: str
   const [wines, ratings, settings, blogs] = await Promise.all([getWines(), getRatings(), getSettings(), getBlogs()]);
   const wine = wines.find((w) => w.slug === slug && hasWinePage(w));
   if (!wine) notFound();
-  const reviews = blogs.filter((b) => b.reviewOf === wine.slug && isPostLive(b));
+  const reviews = blogs.filter((b) => reviewOf(b) === wine.slug && isPostLive(b));
 
   const wineRatings = ratings.filter((r) => r.wineId === wine.id);
   const likeCount = wineRatings.filter((r) => r.liked).length;
@@ -244,6 +245,16 @@ export default async function WinePage({ params }: { params: Promise<{ slug: str
               </div>
             ))}
           </dl>
+
+          {reviews[0] ? (
+            <Link href={`/blogg/${reviews[0].slug}`} className="flex items-center justify-between gap-3 mb-4 border-[3px] border-[var(--ink)] bg-[var(--paper)] px-5 py-3 hover:bg-[var(--surface)] transition-colors">
+              <span>
+                <span className="block text-xs font-semibold text-[var(--muted)]">Vi har skrivit om vinet</span>
+                <span className="block font-bold leading-snug">{reviews[0].title}</span>
+              </span>
+              <span className="shrink-0 text-sm font-semibold underline underline-offset-4">Läs recensionen →</span>
+            </Link>
+          ) : null}
 
           {/* CTA – ett per säljställe med vinet i lager */}
           {links.map((l, i) => (
