@@ -52,6 +52,22 @@ Vom Kalkmergel kommer, som namnet säger, från kalkmärgel, en blandning av kal
 
 I glaset: jordgubbar, skogshallon och blodapelsin med lagerblad, kanel och lite fat. Servera runt 16 grader till stekt fisk, ljust kött eller vegetariskt.`,
   },
+  "9500301": {
+    description: "Grenache och syrah från en av södra Rhônes högst belägna vingårdar. Jäst utan tillsatt jäst, varken klarad eller filtrerad. Björnbär, lavendel och peppar.",
+    longDescription: `Clos Bellane ligger på kalkstensplatån ovanför Valréas, runt 400 meter över havet, högre än de flesta vingårdar i södra Rhône. Valréas har en påvlig historia: påven Johannes XXII köpte egendom här redan 1317. Stéphane Vedeau, vinmakare i tredje generationen, köpte gården 2010 och ställde om allt till ekologisk odling inom tre år. Av 60 hektar är 48 planterade, mest grenache men också syrah, roussanne, marsanne och viognier, i sluttningar mot öst och sydost som slipper den värsta eftermiddagshettan.
+
+Vedeau håller extraktionen låg och jäser bara med druvornas egen jäst. Det här vinet är grenache och syrah från kalksten, och det buteljeras utan klarning och filtrering.
+
+I glaset: björnbär, plommon och hallon med lavendel, lakrits, peppar och lagerblad. Fyllig och varm med sina 14,5 procent. Servera 16–18 grader till grytor och stekar av mörkt kött.`,
+  },
+  "9220201": {
+    description: "Nerello mascalese från Etnas norrsluttning, ekologiskt och spontanjäst. Körsbär, rosor och rökig mineral från vulkanjorden.",
+    longDescription: `Marc de Grazia är en italiensk-amerikansk vinimportör som redan på 1980-talet skakade om Barolo innan han vände blicken mot Etna. Tenuta delle Terre Nere släppte sitt första vin 2002, och de Grazia var med och gjorde Etna känt som "Medelhavets Bourgogne". Han var bland de första att vinifiera varje contrada, varje läge på vulkanen, för sig.
+
+Gården ligger på Etnas norra sluttning mellan Solicchiata och Randazzo, med runt 30 hektar på 600–1 000 meters höjd utspridda över nio contrade. Odlingarna är ekologiska sedan starten och certifierade sedan 2010. Etna Rosso är nerello mascalese från vulkanisk jord, skördad i början av oktober. Musten spontanjäser och vinet lagras drygt ett år i stora franska ekfat på 5 000 liter.
+
+I glaset: körsbär, jordgubbar och skogshallon med rosor, blodapelsin, peppar och rökig mineral. Servera 16–18 grader till lamm eller nöt.`,
+  },
   "9202901": {
     description: "Riesling från gamla stockar i Rheingau, biodynamiskt och spontanjäst. Gröna äpplen, citron och päron med hög syra.",
     longDescription: `Familjen Kühn har gjort vin i Oestrich i Rheingau sedan 1786. Angela och Peter Jakob Kühn var pionjärer för biodynamisk odling i Rheingau, och gården är Demeter-certifierad sedan 2004. I dag drivs gården av sonen Peter Bernhard och Viktoria Kühn, den tolfte generationen. Vingårdarna ligger spridda över flera lägen, bland annat Hallgarten Hendelberg och Oestrich Lenchen, och allt vin jäser utan tillsatt jäst.
