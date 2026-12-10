@@ -8,6 +8,7 @@ import { isAuthenticated } from "@/lib/auth";
 import OwnImportBadge from "@/components/OwnImportBadge";
 import BlogLikeButton from "@/components/BlogLikeButton";
 import BlogComments from "@/components/BlogComments";
+import InstagramPost from "@/components/InstagramPost";
 import JsonLd from "@/components/JsonLd";
 import { SITE, breadcrumbJsonLd, publisherRef } from "@/lib/seo";
 
@@ -173,6 +174,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                   {img[3] ? <figcaption className="text-[11px] text-[var(--muted)] mt-2 text-center">{img[3]}</figcaption> : null}
                 </figure>
               );
+            }
+            // En Instagramlänk med kontonamn (instagram.com/<konto>/p/<kod>/) på egen rad bäddas in
+            if (/^https:\/\/www\.instagram\.com\/[\w.]+\/(?:p|reel)\/[\w-]+\/?$/.test(block)) {
+              return <div key={i} className="my-10"><InstagramPost url={block} /></div>;
             }
             return <p key={i}>{parseInline(block)}</p>;
           })}
