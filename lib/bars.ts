@@ -25,7 +25,7 @@ export type Bar = {
   wine_focus: string;
   food: boolean;
   description: string;
-  /** Ställen som inte har öppnat än, t.ex. "Öppnar snart" eller "Öppnar i december". Tas bort när de öppnat. */
+  /** Status som visas som etikett, t.ex. "Öppnar snart", "Nyöppnat" eller "Stängt till 22 januari". Tas bort när den inte längre gäller. */
   opening?: string;
   /** Foto från ställets egen webbplats, i public/barer/. Fotografen/stället står som källa under bilden. */
   image?: string;
@@ -230,14 +230,14 @@ export const bars: Bar[] = [
   },
   {
     slug: "matbaren-mathias-dahlgren-stockholm", name: "Matbaren Mathias Dahlgren", city: "Stockholm", address: "Södra Blasieholmshamnen 6", neighborhood: "Blasieholmen",
-    lat: 59.32932, lng: 18.07622, website: "https://mathiasdahlgren.se/matbaren/", instagram: "bymathiasdahlgren",
+    lat: 59.32932, lng: 18.07622, website: "https://mathiasdahlgren.se/matbaren/", instagram: "matbarenmathiasdahlgren",
     type: "Restaurang", wine_focus: "Naturvin till smårätter", food: true,
     description: "Mathias Dahlgrens matbar på Grand Hôtel, med Bib Gourmand i Michelinguiden. Små rätter från ett kök med mycket grönsaker, och naturvin på glas vid baren.",
     image: "/barer/matbaren-mathias-dahlgren-stockholm.jpg", imageApproved: false,
   },
   {
     slug: "bar-oas-stockholm", name: "Bar Oas", city: "Stockholm", address: "Drottninggatan 73C", neighborhood: "City",
-    lat: 59.33265, lng: 18.06263,
+    lat: 59.33265, lng: 18.06263, instagram: "bar_oas",
     type: "Vinbar", wine_focus: "Naturvin och cava", food: true,
     description: "Liten, hemtrevlig vinbar mitt på Drottninggatan. Naturviner, cava och smårätter i tapasstil, en lugn oas mitt i city.",
     image: "/barer/bar-oas-stockholm.jpg", imageApproved: false,
@@ -252,7 +252,7 @@ export const bars: Bar[] = [
   {
     slug: "kakes-kompis-stockholm", name: "Kåkes Kompis", city: "Stockholm", address: "Sjöbjörnsvägen 36", neighborhood: "Gröndal",
     lat: 59.31631, lng: 18.00974, website: "https://www.kakeskompis.se", instagram: "kakeskompis",
-    type: "Restaurang", wine_focus: "Naturvin", food: true, opening: "Öppnar snart",
+    type: "Restaurang", wine_focus: "Naturvin", food: true, opening: "Nyöppnat",
     description: "Ny bistro och café i Gröndal som vill bli ett stammisställe söder om söder, både för en vanlig fredag och för att fira något större. Mat, kaffe och naturvin.",
     image: "/barer/kakes-kompis-stockholm.jpg", imageApproved: false,
   },
