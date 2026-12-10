@@ -63,6 +63,12 @@ export const SB_IMPORT: { nr: string; producer: string; importer: string }[] = [
     ["7764401", "fidesser"], ["7077401", "fidesser"], ["7308801", "cruchon"], ["7431001", "cruchon"], ["7603001", "cruchon"],
     ["7650801", "colombe"], ["7364601", "colombe"]] as const)
     .map(([nr, producer]) => ({ nr, producer, importer: "Vinum Alpes" })),
+  // Tillfälligt sortiment 11 och 18 december 2026. Regel godkänd av admin 2026-12-10: ekologiskt
+  // eller biodynamiskt och spontanjäst räcker, så länge inget tyder på mycket svavel eller dosage.
+  ...([["9648801", "roustan", "DNA Wines"], ["9490701", "envinate", "Wine Trade"], ["9335201", "courbet", "Vintedge"],
+    ["9575801", "andres", "Löddrig Häst"], ["9202901", "kühn", "Brix Wine Consultants"],
+    ["9542901", "careme", "Panache Sweden"], ["9323501", "lubiana", "Provinum Vinhandel"]] as const)
+    .map(([nr, producer, importer]) => ({ nr, producer, importer })),
 ];
 
 /** Leverantörens bolagsnamn hos Systembolaget när sajten kallar importören något annat. */
