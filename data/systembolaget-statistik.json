@@ -2,7 +2,7 @@
  "source": {
   "name": "Systembolaget, försäljning per artikel",
   "url": "https://www.omsystembolaget.se/foretagsfakta/systembolaget-i-siffror/forsaljningsstatistik/",
-  "generated": "2026-12-08"
+  "generated": "2026-12-09"
  },
  "years": [
   2021,
@@ -46999,18 +46999,673 @@
       10952
      ]
     }
-   ]
+   ],
+   "temporary": {
+    "articles": [
+     185,
+     168,
+     157,
+     163,
+     179
+    ],
+    "liters": [
+     66351,
+     62192,
+     71042,
+     82981,
+     82924
+    ],
+    "share": [
+     0.0565,
+     0.0519,
+     0.0455,
+     0.0434,
+     0.0459
+    ],
+    "medianPrice": [
+     629,
+     599,
+     599,
+     659,
+     679
+    ],
+    "bands": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     [
+      13,
+      9,
+      8,
+      4,
+      4
+     ],
+     [
+      22,
+      23,
+      20,
+      21,
+      20
+     ],
+     [
+      40,
+      41,
+      35,
+      38,
+      38
+     ],
+     [
+      110,
+      95,
+      94,
+      99,
+      116
+     ]
+    ],
+    "top": [
+     {
+      "name": "Château Lavillotte Saint-Estèphe",
+      "producer": "Château Lavillotte",
+      "type": "Rött vin",
+      "origin": "Saint-Estèphe",
+      "price": 229,
+      "volume": 750,
+      "liters": 11198
+     },
+     {
+      "name": "Château La Branne",
+      "producer": "Château la Branne",
+      "type": "Rött vin",
+      "origin": "Médoc",
+      "price": 189,
+      "volume": 750,
+      "liters": 10113
+     },
+     {
+      "name": "Château de Braude Haut Médoc Cru Bourgeois",
+      "producer": "Château de Braude",
+      "type": "Rött vin",
+      "origin": "Haut-Médoc",
+      "price": 199,
+      "volume": 750,
+      "liters": 7240
+     },
+     {
+      "name": "Château Rahoul Vignobles Dourthe",
+      "producer": "Vignobles Dourthe",
+      "type": "Vitt vin",
+      "origin": "Graves",
+      "price": 219,
+      "volume": 750,
+      "liters": 4922
+     },
+     {
+      "name": "Château Peyrabon",
+      "producer": "Château Peyrabon",
+      "type": "Rött vin",
+      "origin": "Haut-Médoc",
+      "price": 219,
+      "volume": 750,
+      "liters": 4516
+     },
+     {
+      "name": "G de Château Guiraud",
+      "producer": "Château Guiraud",
+      "type": "Vitt vin",
+      "origin": "Bordeaux",
+      "price": 219,
+      "volume": 750,
+      "liters": 3995
+     },
+     {
+      "name": "Château Peybonhomme-les-Tours Vignobles Bossuet-Hubert",
+      "producer": "Vignobles Bossuet-Hubert",
+      "type": "Rött vin",
+      "origin": "Bordeaux",
+      "price": 175,
+      "volume": 750,
+      "liters": 2686
+     },
+     {
+      "name": "Château Fleur Pourret",
+      "producer": "Chateau Fleur Pourret",
+      "type": "Rött vin",
+      "origin": "Saint-Emilion Grand Cru",
+      "price": 449,
+      "volume": 750,
+      "liters": 2412
+     },
+     {
+      "name": "Confidences de Prieuré-Lichine",
+      "producer": "Château Prieuré-Lichine",
+      "type": "Rött vin",
+      "origin": "Margaux",
+      "price": 299,
+      "volume": 750,
+      "liters": 2323
+     },
+     {
+      "name": "Château Cadet-Bon",
+      "producer": "Chateau Cadet Bon",
+      "type": "Rött vin",
+      "origin": "Saint-Emilion Grand Cru",
+      "price": 399,
+      "volume": 750,
+      "liters": 2264
+     }
+    ]
+   }
+  },
+  {
+   "region": "Bourgogne",
+   "liters": [
+    4500688,
+    3954241,
+    3568256,
+    3768649,
+    4435071
+   ],
+   "types": [
+    {
+     "name": "Rött vin",
+     "liters": [
+      1038205,
+      868591,
+      705878,
+      626260,
+      636647
+     ]
+    },
+    {
+     "name": "Vitt vin",
+     "liters": [
+      2224411,
+      1788351,
+      1489805,
+      1595215,
+      1776534
+     ]
+    },
+    {
+     "name": "Rosévin",
+     "liters": [
+      1094,
+      117,
+      118,
+      145,
+      182
+     ]
+    },
+    {
+     "name": "Mousserande vin",
+     "liters": [
+      1236978,
+      1297182,
+      1372455,
+      1547029,
+      2021708
+     ]
+    }
+   ],
+   "bands": [
+    [
+     23618,
+     2049,
+     1074,
+     2131,
+     0
+    ],
+    [
+     40505,
+     44942,
+     22042,
+     22635,
+     2805
+    ],
+    [
+     2030020,
+     1874412,
+     1708450,
+     1918812,
+     2425034
+    ],
+    [
+     1818132,
+     1573146,
+     1476327,
+     1522401,
+     1690194
+    ],
+    [
+     468447,
+     349309,
+     268754,
+     221630,
+     234308
+    ],
+    [
+     93759,
+     87650,
+     67173,
+     63565,
+     61422
+    ],
+    [
+     26207,
+     22733,
+     24436,
+     17475,
+     21308
+    ]
+   ],
+   "newArticles": {
+    "count": 453,
+    "liters": 448137
+   },
+   "products": 1159,
+   "top": [
+    {
+     "name": "Crémant de Bourgogne Grande Reserve Brut",
+     "producer": "Fields Wine Company AB",
+     "type": "Mousserande vin",
+     "package": "Helbutelj",
+     "volume": 750,
+     "origin": "Crémant de Bourgogne",
+     "bottle": 129,
+     "liters": [
+      0,
+      0,
+      0,
+      14728,
+      255203
+     ]
+    },
+    {
+     "name": "Bourgogne Pinot Noir Labouré-Roi",
+     "producer": "Labouré-Roi",
+     "type": "Rött vin",
+     "package": "Helbutelj",
+     "volume": 750,
+     "origin": "Bourgogne",
+     "bottle": 145,
+     "liters": [
+      0,
+      0,
+      0,
+      0,
+      174814
+     ]
+    },
+    {
+     "name": "Bourgogne Chardonnay Labouré-Roi",
+     "producer": "Labouré-Roi",
+     "type": "Vitt vin",
+     "package": "Helbutelj",
+     "volume": 750,
+     "origin": "Bourgogne",
+     "bottle": 139,
+     "liters": [
+      0,
+      0,
+      0,
+      0,
+      106556
+     ]
+    },
+    {
+     "name": "François Martenot Crémant de Bourgogne Brut",
+     "producer": "Francois Martenot",
+     "type": "Mousserande vin",
+     "package": "Helbutelj",
+     "volume": 750,
+     "origin": "Crémant de Bourgogne",
+     "bottle": 139,
+     "liters": [
+      538,
+      0,
+      0,
+      300088,
+      386897
+     ]
+    },
+    {
+     "name": "Petit Chablis Domaine Sainte Claire J M Brocard",
+     "producer": "J M Brocard",
+     "type": "Vitt vin",
+     "package": "Helbutelj",
+     "volume": 750,
+     "origin": "Petit Chablis",
+     "bottle": 169,
+     "liters": [
+      171720,
+      124450,
+      93962,
+      137108,
+      200539
+     ]
+    },
+    {
+     "name": "Louis Bouillot Crémant de Bourgogne Brut",
+     "producer": "Louis Bouillot",
+     "type": "Mousserande vin",
+     "package": "Helbutelj",
+     "volume": 750,
+     "origin": "Crémant de Bourgogne",
+     "bottle": 149,
+     "liters": [
+      493541,
+      515704,
+      482419,
+      586928,
+      639377
+     ]
+    },
+    {
+     "name": "Clotilde Davenne Brut Extra Crémant de Bourgogne",
+     "producer": "Clotilde Davenne",
+     "type": "Mousserande vin",
+     "package": "Helbutelj",
+     "volume": 750,
+     "origin": "Crémant de Bourgogne",
+     "bottle": 175,
+     "liters": [
+      233482,
+      264101,
+      339980,
+      283406,
+      324934
+     ]
+    },
+    {
+     "name": "Laroche Chablis",
+     "producer": "Domaine Laroche",
+     "type": "Vitt vin",
+     "package": "Helbutelj",
+     "volume": 750,
+     "origin": "Chablis",
+     "bottle": 189,
+     "liters": [
+      0,
+      1,
+      1,
+      0,
+      37090
+     ]
+    },
+    {
+     "name": "Patriarche Bourgogne Chardonnay Cuvée des Visitandines",
+     "producer": "Patriarche Père & Fils",
+     "type": "Vitt vin",
+     "package": "Helbutelj",
+     "volume": 750,
+     "origin": "Bourgogne",
+     "bottle": 139,
+     "liters": [
+      138261,
+      131029,
+      103733,
+      114848,
+      144922
+     ]
+    },
+    {
+     "name": "Bourgogne Aligoté Clotilde Davenne",
+     "producer": "Clotilde Davenne",
+     "type": "Vitt vin",
+     "package": "Helbutelj",
+     "volume": 750,
+     "origin": "Bourgogne Aligoté",
+     "bottle": 139,
+     "liters": [
+      0,
+      0,
+      35706,
+      45349,
+      72841
+     ]
+    },
+    {
+     "name": "Bourgogne Pinot Noir Labouré-Roi",
+     "producer": "Labouré-Roi",
+     "type": "Rött vin",
+     "package": "Halvbutelj",
+     "volume": 375,
+     "origin": "Bourgogne",
+     "bottle": 178,
+     "liters": [
+      0,
+      0,
+      0,
+      0,
+      24829
+     ]
+    },
+    {
+     "name": "Beaujolais Villages Nouveau Lucien Parviller",
+     "producer": "SAS Elg",
+     "type": "Rött vin",
+     "package": "Helbutelj",
+     "volume": 750,
+     "origin": "Beaujolais-Villages",
+     "bottle": 109,
+     "liters": [
+      0,
+      0,
+      0,
+      0,
+      23938
+     ]
+    }
+   ],
+   "temporary": {
+    "articles": [
+     437,
+     447,
+     416,
+     453,
+     474
+    ],
+    "liters": [
+     165542,
+     141232,
+     123990,
+     144304,
+     172691
+    ],
+    "share": [
+     0.1335,
+     0.138,
+     0.1205,
+     0.1206,
+     0.1215
+    ],
+    "medianPrice": [
+     769,
+     799,
+     869,
+     829,
+     899
+    ],
+    "bands": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      2,
+      0,
+      0,
+      0
+     ],
+     [
+      6,
+      5,
+      2,
+      3,
+      5
+     ],
+     [
+      36,
+      27,
+      21,
+      20,
+      16
+     ],
+     [
+      58,
+      46,
+      37,
+      56,
+      52
+     ],
+     [
+      59,
+      79,
+      87,
+      89,
+      83
+     ],
+     [
+      276,
+      288,
+      269,
+      285,
+      318
+     ]
+    ],
+    "top": [
+     {
+      "name": "Beaujolais Villages Nouveau Lucien Parviller",
+      "producer": "SAS Elg",
+      "type": "Rött vin",
+      "origin": "Beaujolais-Villages",
+      "price": 109,
+      "volume": 750,
+      "liters": 23938
+     },
+     {
+      "name": "Chablisienne Chablis",
+      "producer": "La Chablisienne",
+      "type": "Vitt vin",
+      "origin": "Chablis",
+      "price": 149,
+      "volume": 750,
+      "liters": 16522
+     },
+     {
+      "name": "Beaujolais Nouveau Domaine Jean Foillard",
+      "producer": "Jean Foillard",
+      "type": "Rött vin",
+      "origin": "Beaujolais",
+      "price": 179,
+      "volume": 750,
+      "liters": 13400
+     },
+     {
+      "name": "Mâcon-Milly-Lamartine Clos du Four Domaine Cordier",
+      "producer": "Domaine Cordier",
+      "type": "Vitt vin",
+      "origin": "Mâcon Milly-Lamartine",
+      "price": 299,
+      "volume": 750,
+      "liters": 6069
+     },
+     {
+      "name": "Morgon Côte du Py Jean Foillard",
+      "producer": "Jean Foillard",
+      "type": "Rött vin",
+      "origin": "Morgon",
+      "price": 359,
+      "volume": 750,
+      "liters": 6066
+     },
+     {
+      "name": "Beaujolais Villages Nouveau Sans Soufre Maison Jean Loron",
+      "producer": "Maison Jean Loron",
+      "type": "Rött vin",
+      "origin": "Beaujolais-Villages",
+      "price": 139,
+      "volume": 750,
+      "liters": 4924
+     },
+     {
+      "name": "Simonnet-Febvre Brut Cuvée S",
+      "producer": "Simonnet-Febvre",
+      "type": "Mousserande vin",
+      "origin": "Crémant de Bourgogne",
+      "price": 199,
+      "volume": 750,
+      "liters": 4027
+     },
+     {
+      "name": "Clotilde Davenne Crémant de Bourgogne Rosé",
+      "producer": "Clotilde Davenne",
+      "type": "Mousserande vin",
+      "origin": "Crémant de Bourgogne",
+      "price": 199,
+      "volume": 750,
+      "liters": 4022
+     },
+     {
+      "name": "Chiroubles Cuvée Tradition",
+      "producer": "Domaine Cheysson",
+      "type": "Rött vin",
+      "origin": "Chiroubles",
+      "price": 189,
+      "volume": 750,
+      "liters": 3832
+     },
+     {
+      "name": "Domaine de la Pirolette Saint-Amour",
+      "producer": "Domaine du Château de la Pirolette",
+      "type": "Rött vin",
+      "origin": "Saint-Amour",
+      "price": 189,
+      "volume": 750,
+      "liters": 3569
+     }
+    ]
+   }
   }
  ],
+ "temporaryArticles": [
+  3273,
+  3238,
+  3453,
+  3757,
+  3900
+ ],
  "natural": {
-  "checked": "2026-12-08",
+  "checked": "2026-12-09",
   "wines": 90,
   "liters": [
-   12458,
-   40180,
-   65758,
-   77723,
-   95774
+   12521,
+   40196,
+   65761,
+   77742,
+   95790
   ],
   "top": [
    {
