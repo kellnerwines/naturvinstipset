@@ -177,6 +177,8 @@ export default function AdminPanel() {
           </button>
           <a href="/admin/klick" className="text-sm text-white/80 hover:text-white">Klickstatistik →</a>
           <a href="/admin/synk" className="text-sm text-white/80 hover:text-white">Synk av webbutiker →</a>
+          <a href="/admin/slapp" className="text-sm text-white/80 hover:text-white">Tillfälliga släpp →</a>
+          <a href="/admin/nyhetsbrev" className="text-sm text-white/80 hover:text-white">Veckobrevet →</a>
           <button onClick={async () => { await fetch("/api/logout", { method: "POST" }); setAuthed(false); }} className="text-sm text-white/60 hover:text-white">Logga ut</button>
         </div>
       </div>

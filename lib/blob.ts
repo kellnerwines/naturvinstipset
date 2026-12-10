@@ -211,6 +211,8 @@ export function toSlug(s: string): string {
 export type SiteSettings = {
   /** Ersättning från webbutiker: slår på rel="sponsored nofollow" och ersättningsmeningen. */
   retailerCompensation: boolean;
+  /** Veckobrevet skickas automatiskt på torsdagar när det finns nya godkända släpp. */
+  newsletterAuto?: boolean;
 };
 
 const SETTINGS_KEY = "naturvin/settings.json";
@@ -223,6 +225,22 @@ export async function getSettings(): Promise<SiteSettings> {
 export const saveSettings = (s: SiteSettings) => writeJson(SETTINGS_KEY, [s]);
 
 // ─── Synklogg och backup (BRIEF-KOMPASSEN.md, 6.3) ────────────────────────────
+
+// Genomgången av tillfälligt sortiment (lib/sync/releases.ts): ett vin per rad med admins beslut.
+const RELEASES_KEY = "naturvin/sb-releases.json";
+export const getReleases  = () => readJson<import("./sync/releases").ReleaseEntry>(RELEASES_KEY);
+export const saveReleases = (d: import("./sync/releases").ReleaseEntry[]) => writeJson(RELEASES_KEY, d);
+
+// Veckobrevet (lib/newsletter.ts): väntande anmälningar och skickade utskick. Bekräftade
+// prenumeranter finns bara hos Resend.
+export type PendingSignup = { token: string; email: string; createdAt: string };
+export type NewsletterSend = { sentAt: string; subject: string; broadcastId?: string; wineIds: string[]; trigger: "admin" | "cron" };
+const PENDING_KEY = "naturvin/newsletter-pending.json";
+const NEWSLETTER_LOG_KEY = "naturvin/newsletter-log.json";
+export const getPendingSignups  = () => readJson<PendingSignup>(PENDING_KEY);
+export const savePendingSignups = (d: PendingSignup[]) => writeJson(PENDING_KEY, d);
+export const getNewsletterLog   = () => readJson<NewsletterSend>(NEWSLETTER_LOG_KEY);
+export const saveNewsletterLog  = (d: NewsletterSend[]) => writeJson(NEWSLETTER_LOG_KEY, d);
 
 const SYNC_LOG_KEY = "naturvin/sync-log.json";
 export const getSyncLog  = <T,>() => readJson<T>(SYNC_LOG_KEY);
