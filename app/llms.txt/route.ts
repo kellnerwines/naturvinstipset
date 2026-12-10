@@ -58,7 +58,8 @@ ${ANSWER_PAGES.map((p) => `- [${p.question}](${SITE}/svar/${p.slug}): ${p.lead}`
 - Per butik: ${SHOPS.map((s) => `[${s.name}](${SITE}/butiker/${s.slug})`).join(", ")}
 - [Topp 100](${SITE}/topp-100): de bäst betygsatta naturvinerna på Systembolaget, kompletterade med naturviner med hemleverans
 - [Rött naturvin](${SITE}/rott), [vitt naturvin](${SITE}/vitt), [orangevin](${SITE}/orange), [bubbel och pét-nat](${SITE}/bubbel), [pét-nat](${SITE}/pet-nat)
-- [Naturvin under 200 kr](${SITE}/basta-naturvin-under-200-kr), [för nybörjare](${SITE}/basta-naturvin-for-nyborjare), [till mat](${SITE}/basta-naturvin-till-mat)
+- [Tillfälliga släpp](${SITE}/tillfalliga-slapp): kommande naturvin i Systembolagets tillfälliga sortiment, per säljstart
+- [Naturvin under 200 kr](${SITE}/basta-naturvin-under-200-kr),[för nybörjare](${SITE}/basta-naturvin-for-nyborjare), [till mat](${SITE}/basta-naturvin-till-mat)
 - Smakprofiler: [mineralisk](${SITE}/smakprofil/mineralisk), [fruktig](${SITE}/smakprofil/fruktig), [jordig](${SITE}/smakprofil/jordig), [lätt](${SITE}/smakprofil/latt), [funk](${SITE}/smakprofil/funk)
 - [Vad är naturvin?](${SITE}/vad-ar-naturvin): skillnaden mot ekologiskt och biodynamiskt, orangevin, pét-nat och svavel
 
