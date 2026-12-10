@@ -4,6 +4,9 @@
 
 import { useState } from "react";
 
+/** Sätts när någon har anmält sig, så att popupen (NewsletterPopup) inte visas igen. */
+export const SUBSCRIBED_KEY = "nyhetsbrev-anmald";
+
 export default function NewsletterSignup() {
   const [email, setEmail] = useState("");
   const [honey, setHoney] = useState("");
@@ -18,7 +21,10 @@ export default function NewsletterSignup() {
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ email, website: honey }),
     }).catch(() => null);
-    if (res?.ok) return setStatus("done");
+    if (res?.ok) {
+      try { localStorage.setItem(SUBSCRIBED_KEY, "1"); } catch {}
+      return setStatus("done");
+    }
     setError((await res?.json().catch(() => ({})))?.error || "Något gick fel, försök igen.");
     setStatus("error");
   };

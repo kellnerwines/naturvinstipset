@@ -3,6 +3,7 @@ import "../globals.css";
 import SiteShell from "@/components/SiteShell";
 import { getSettings } from "@/lib/blob";
 import CookieBanner from "@/components/CookieBanner";
+import NewsletterPopup from "@/components/NewsletterPopup";
 import { Analytics } from "@vercel/analytics/next";
 import JsonLd from "@/components/JsonLd";
 import { siteJsonLd } from "@/lib/seo";
@@ -47,6 +48,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <JsonLd data={siteJsonLd} />
         <SiteShell retailerCompensation={settings.retailerCompensation}>{children}</SiteShell>
         <CookieBanner />
+        <NewsletterPopup />
         {/* Vercel Web Analytics sätter inga cookies och körs därför utan samtycke; visar bl.a. referrer per sida (AI-trafik). */}
         <Analytics />
       </body>

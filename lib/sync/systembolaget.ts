@@ -9,6 +9,7 @@ import type { FeedItem, ShopFeed } from "./apply";
 import { politeFetch } from "./feeds";
 import { findGrapes, heuristicProfile } from "./parse";
 import { STOCK_HIDDEN } from "./apply";
+import { RELEASE_TEXTS } from "./releaseTexts";
 
 export const SYSTEMBOLAGET = "Systembolaget";
 export const SB_PER_RUN = 80;
@@ -256,7 +257,9 @@ export async function systembolagetFeed(existing: Wine[], deadline: number, now:
       grape: grapes.join(", "), wineType: p.wineType, year: p.year, price: String(p.price), ...(p.alcohol ? { alcohol: p.alcohol } : {}),
       ...(p.launchDate ? { sbLaunchDate: p.launchDate } : {}), ...(p.temporary ? { sbTemporary: true } : {}),
       systembolagetUrl: item.url, shop: SYSTEMBOLAGET,
-      description: `Ett ${typeWord[p.wineType]} från ${p.region ?? p.country}${p.volume && p.volume !== 750 ? ` i ${p.volume / 1000} liters flaska` : ""}.`,
+      // Redaktionell text om det finns en (releaseTexts.ts), annars en kort rad ur produktdatan.
+      description: RELEASE_TEXTS[p.number]?.description ?? `Ett ${typeWord[p.wineType]} från ${p.region ?? p.country}${p.volume && p.volume !== 750 ? ` i ${p.volume / 1000} liters flaska` : ""}.`,
+      ...(RELEASE_TEXTS[p.number] ? { longDescription: RELEASE_TEXTS[p.number].longDescription } : {}),
       ...heuristicProfile("", p.wineType),
       primaryImageUrl: p.image, galleryImages: [], flavorTags: [],
       adminRating: 0, createdAt: now, published: true, wineOfMonth: false,

@@ -6,6 +6,7 @@ import { getWines, getRatings, combinedRating, getSettings, type Wine } from "@/
 import { toCompassWine, type CompassWine } from "@/lib/compass/engine";
 import Vinkompassen from "@/components/compass/Vinkompassen";
 import HomeFaq from "@/components/HomeFaq";
+import NewsletterSignup from "@/components/NewsletterSignup";
 
 export const dynamic = "force-dynamic";
 
@@ -121,6 +122,14 @@ export default async function HomePage() {
           </div>
         </section>
       ) : null}
+
+      {/* ── Veckobrevet om tillfälliga släpp ─────────────────────────────── */}
+      <section className="max-w-2xl mx-auto px-4 py-12">
+        <NewsletterSignup />
+        <p className="text-sm text-[var(--muted)] mt-4">
+          <Link href="/tillfalliga-slapp" className="font-bold text-[var(--ink)] border-b-2 border-[var(--ink)] hover:text-[var(--accent)] hover:border-[var(--accent)]">Se veckans naturvin i tillfälliga sortimentet</Link>
+        </p>
+      </section>
 
       <HomeFaq />
     </div>
