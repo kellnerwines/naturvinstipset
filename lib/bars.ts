@@ -252,7 +252,7 @@ export const bars: Bar[] = [
   {
     slug: "kakes-kompis-stockholm", name: "Kåkes Kompis", city: "Stockholm", address: "Sjöbjörnsvägen 36", neighborhood: "Gröndal",
     lat: 59.31631, lng: 18.00974, website: "https://www.kakeskompis.se", instagram: "kakeskompis",
-    type: "Restaurang", wine_focus: "Naturvin", food: true, opening: "Öppnar snart",
+    type: "Restaurang", wine_focus: "Naturvin", food: true,
     description: "Ny bistro och café i Gröndal som vill bli ett stammisställe söder om söder, både för en vanlig fredag och för att fira något större. Mat, kaffe och naturvin.",
     image: "/barer/kakes-kompis-stockholm.jpg", imageApproved: false,
   },
