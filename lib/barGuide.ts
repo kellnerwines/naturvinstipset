@@ -23,6 +23,10 @@ export type BarGuide = {
   bookingNote?: string;
   email?: string;
   phone?: string;
+  /** Öppettider som de skrivs på sidan, t.ex. "Onsdag–söndag 15–21". Bara när stället själv nyligen har angett dem. */
+  hours?: string;
+  /** Samma öppettider i schema.org-format, t.ex. ["We-Su 15:00-21:00"]. */
+  hoursSchema?: string[];
   reviews?: BarReview[];
   /** Publika Instagraminlägg eller reels om stället, som fulla länkar. Visas med Instagrams egen inbäddning när besökaren klickar. */
   instagramPosts?: string[];
@@ -269,7 +273,13 @@ export const barGuides: Record<string, BarGuide> = {
   "hornstulls-bodega-stockholm": { instagramPosts: ["https://www.instagram.com/signesvintips/p/DdjSkbzAmTI/", "https://www.instagram.com/stockholmfood/reel/DeoFxcgN5NY/"] },
   "vaxthuset-stockholm": { instagramPosts: ["https://www.instagram.com/happycow/p/DJcFFeOquKF/"] },
   "bar-oas-stockholm": { instagramPosts: ["https://www.instagram.com/signesvintips/p/Ddmg8N4kbDG/"] },
-  "kakes-kompis-stockholm": { instagramPosts: ["https://www.instagram.com/kakeskompis/p/DekECNOIfZl/"] },
+  "kakes-kompis-stockholm": {
+    // Öppnade 5 december 2026. Öppettider enligt deras Instagram 6 december; webbplatsen säger ännu "öppnar snart".
+    hours: "Onsdag–söndag 15–21. Stängt måndag och tisdag.",
+    hoursSchema: ["We-Su 15:00-21:00"],
+    email: "hej@kakeskompis.se",
+    instagramPosts: ["https://www.instagram.com/kakeskompis/p/DgidcK2CMWu/", "https://www.instagram.com/kakeskompis/p/DekECNOIfZl/"],
+  },
 };
 
 export const getBarGuide = (slug: string): BarGuide => barGuides[slug] ?? {};

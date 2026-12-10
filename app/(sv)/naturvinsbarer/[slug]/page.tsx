@@ -45,6 +45,7 @@ export default async function BarPage({ params }: { params: Promise<{ slug: stri
     ...(bar.instagram ? { sameAs: [instagramUrl(bar.instagram)] } : {}),
     ...(guide.phone ? { telephone: guide.phone } : {}),
     ...(guide.email ? { email: guide.email } : {}),
+    ...(guide.hoursSchema ? { openingHours: guide.hoursSchema } : {}),
     ...(guide.booking && !guide.bookingLabel ? { acceptsReservations: guide.booking } : {}),
   };
   const link = "inline-flex items-center text-sm font-bold border-2 border-[var(--ink)] text-[var(--ink)] rounded-full px-4 py-2 hover:bg-[var(--ink)] hover:text-[var(--paper)] transition-colors";
@@ -128,6 +129,7 @@ export default async function BarPage({ params }: { params: Promise<{ slug: stri
         <table className="w-full text-[15px]">
           <tbody>
             {[
+              ...(guide.hours ? [["Öppettider", guide.hours]] : []),
               ["Adress", `${bar.address}, ${bar.city}`],
               ["Stadsdel", bar.neighborhood],
               ["Typ", bar.type],
