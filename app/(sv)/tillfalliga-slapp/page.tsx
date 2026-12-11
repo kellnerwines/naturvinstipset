@@ -56,7 +56,7 @@ export default async function TillfalligaSlappPage() {
           <p className="text-base text-[var(--muted)] leading-relaxed max-w-lg">
             Systembolaget släpper nya viner i det tillfälliga sortimentet nästan varje fredag, ofta i små mängder
             som tar slut fort. Vi går igenom varje släpp och plockar ut naturvinerna: ekologiskt eller biodynamiskt
-            odlade och jästa med druvornas egen jäst.
+            odlade och jästa naturligt.
           </p>
         </div>
       </div>
