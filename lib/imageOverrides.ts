@@ -111,6 +111,11 @@ export const CUTOUT_SLUGS = new Set<string>([
   "sc-domaine-les-volets-rouges-les-labourons-2023",
   "sc-la-vrille-et-le-papillon-caprice-du-chameau",
   "sc-la-vrille-et-le-papillon-silene",
+  // Systembolaget saknar bild; utklippta ur Wine Waves produktbilder 2026-12-11.
+  "sb-7288901",
+  "sb-7806401",
+  "sb-7964301",
+  "sb-8274802",
   // Produktfoto med grå bakgrund; utklippt 2026-12-10.
   "lluerna-2021",
 ]);
