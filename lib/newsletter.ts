@@ -98,8 +98,8 @@ export function newsletterContent(upcoming: Release[]): { subject: string; html:
 <p style="margin:0 10px;font-size:20px;font-weight:900;color:#1d2a6b;text-transform:uppercase">Naturvinstipset</p>
 <a href="${SITE}/tillfalliga-slapp"><img src="${SITE}/nyhetsbrev-hero.jpg" alt="En rad vinflaskor i ett skyltfönster" width="580" style="display:block;width:100%;max-width:580px;height:auto;margin:20px auto 0;border:3px solid #1d2a6b"></a>
 <h1 style="font-size:34px;line-height:1.05;text-transform:uppercase;color:#1d2a6b;margin:24px 10px 8px">Naturvin i tillfälliga sortimentet</h1>
-<p style="margin:0 10px 10px;font-size:16px;line-height:1.5;color:#444">Varje fredag släpper Systembolaget en hög nya viner i det tillfälliga sortimentet. De flesta är helt vanliga, men några är riktigt fina naturviner, och de brukar inte stå kvar länge på hyllan.</p>
-<p style="margin:0 10px;font-size:16px;line-height:1.5;color:#444">Vi har gått igenom släppen och plockat ut de viner som är ekologiskt eller biodynamiskt odlade och jästa med druvornas egen jäst. Säljstart är kl 10, i butik och på systembolaget.se. Mer om varje vin och producenten hittar du hos oss.</p>
+<p style="margin:0 10px 10px;font-size:16px;line-height:1.5;color:#444">Varje fredag släpper Systembolaget nya viner i det tillfälliga sortimentet. De flesta är helt vanliga, men några är riktigt fina naturviner, och de brukar inte stå kvar länge på hyllan.</p>
+<p style="margin:0 10px;font-size:16px;line-height:1.5;color:#444">Vi har gått igenom släppen och plockat ut de viner som är ekologiskt eller biodynamiskt odlade och jästa naturligt. Säljstart är kl 10, i butik och på systembolaget.se. Mer om varje vin och producenten hittar du hos oss.</p>
 ${sections}
 <p style="margin:32px 10px 0;font-size:14px"><a href="${SITE}/tillfalliga-slapp" style="color:#1d2a6b;font-weight:bold">Se alla släpp på Naturvinstipset →</a></p>
 <p style="margin:32px 10px 0;font-size:12px;color:#6b6b6b">Du får det här för att du anmält dig på naturvinstipset.se. <a href="${UNSUBSCRIBE}" style="color:#6b6b6b">Avsluta prenumerationen</a>.</p>
