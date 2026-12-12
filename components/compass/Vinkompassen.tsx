@@ -10,6 +10,7 @@ import {
 } from "@/lib/compass/engine";
 import { applyParsed, missingTail, reflect, regexInterpreter, understood } from "@/lib/compass/parse";
 import { paramsToState, stateToParams } from "@/lib/compass/url";
+import { regionName } from "@/lib/compass/regions";
 import { RETAILER_DISCLAIMER, track } from "@/lib/compass/links";
 import CompassCard from "./CompassCard";
 import css from "./compass.module.css";
@@ -25,10 +26,10 @@ type Item =
 
 type NewItem = Item extends infer T ? (T extends Item ? Omit<T, "id"> : never) : never;
 
-type PanelKey = "adv" | "shop" | "prof" | "tags" | "dfood" | "country" | "grape" | "like";
+type PanelKey = "adv" | "shop" | "prof" | "tags" | "dfood" | "country" | "region" | "grape" | "like";
 const PANELS: [PanelKey, string][] = [
   ["adv", "Hur vilt får det smaka?"], ["shop", "Hur vill du få vinet?"], ["prof", "Smakprofil"], ["tags", "Smak"], ["dfood", "Mat"],
-  ["country", "Land"], ["grape", "Druva"], ["like", "Liknar ett vin jag gillar"],
+  ["country", "Land"], ["region", "Region"], ["grape", "Druva"], ["like", "Liknar ett vin jag gillar"],
 ];
 const S0 = ["Något kryddigt till solnedgången på balkongen", "Ett vitt till skaldjur under 300 kr", "Något funkigt och orange", "Ett rött till lammgryta", "Bubbel till mingel", "Från Portugal"];
 const S1 = ["Mer mineraliskt", "Från Portugal", "Lite mer funk", "Till kryddig mat", "Börja om"];
@@ -417,7 +418,7 @@ export default function Vinkompassen({ wines, compensation = false }: { wines: C
   /* eslint-enable react-hooks/set-state-in-effect */
 
   useEffect(() => {
-    if (!answered.length && !S.tags.length && !S.country && !S.grape && !S.like && !S.shop) return;
+    if (!answered.length && !S.tags.length && !S.country && !S.region && !S.grape && !S.like && !S.shop) return;
     const qs = stateToParams(S, answered).toString();
     window.history.replaceState(null, "", qs ? `${window.location.pathname}?${qs}` : window.location.pathname);
   }, [S, answered]);
@@ -430,6 +431,8 @@ export default function Vinkompassen({ wines, compensation = false }: { wines: C
   const stateQs = useMemo(() => stateToParams(S, answered).toString(), [S, answered]);
   const targets = { s: S.ax.s || undefined, f: S.ax.f || undefined, st: S.ax.st || undefined, fu: S.ax.fu || (S.adv ? ADV_TARGET[S.adv] : undefined) };
   const countries = useMemo(() => [...new Set(W.map((w) => w.c).filter(Boolean))].sort((a, b) => a.localeCompare(b, "sv")), [W]);
+  const regions = useMemo(() => [...new Set(W.filter((w) => w.r && w.r !== w.c && (!S.country || w.c === S.country)).map((w) => regionName(w.r)))]
+    .filter(Boolean).sort((a, b) => a.localeCompare(b, "sv")), [W, S.country]);
   const sortedWines = useMemo(() => [...W].sort((a, b) => a.n.localeCompare(b.n, "sv")), [W]);
 
   const togglePanel = (k: PanelKey) => {
@@ -597,6 +600,18 @@ export default function Vinkompassen({ wines, compensation = false }: { wines: C
               className="w-full border border-[var(--rule)] rounded-md px-3 py-2 bg-[var(--bg)] text-sm">
               <option value="">Alla länder</option>
               {countries.map((c) => <option key={c}>{c}</option>)}
+            </select>
+          </div>
+        );
+      case "region":
+        return (
+          <div key={k} className={box}>{h("Region")}
+            <label htmlFor="compass-region" className="sr-only">Region</label>
+            <select id="compass-region" value={S.region} onChange={(e) => change({ ...S, region: e.target.value })}
+              className="w-full border border-[var(--rule)] rounded-md px-3 py-2 bg-[var(--bg)] text-sm">
+              <option value="">Alla regioner</option>
+              {S.region && !regions.includes(S.region) && <option>{S.region}</option>}
+              {regions.map((r) => <option key={r}>{r}</option>)}
             </select>
           </div>
         );

@@ -9,6 +9,7 @@ import {
   type Adventure, type AxisKey, type Budget, type Color, type CompassState, type CompassWine,
   type QuestionKey, type ShopPref,
 } from "./engine";
+import { findRegion, fold, inRegion } from "./regions";
 
 export type Parsed = {
   color?: Color[];
@@ -26,6 +27,9 @@ export type Parsed = {
   country?: string;
   /** Land som nämns men som inga viner kommer från just nu. */
   noCountry?: string;
+  region?: string;
+  /** Region som nämns men som inga viner kommer från just nu. */
+  noRegion?: string;
   grape?: string;
   like?: string;
 };
@@ -129,13 +133,27 @@ export function parse(raw: string, W: CompassWine[]): Parsed {
   if (/systembolag|bolaget/.test(t)) o.shop = "sb";
   else if (/hemleverans|leverera|hem till|webbutik|nätet|online/.test(t)) o.shop = "web";
 
-  /* land, druva, liknar */
+  /* land, region, druva, liknar */
+  const ft = fold(t);
   for (const [c, r] of Object.entries(CRX)) {
-    if (!r.test(t)) continue;
+    if (!r.test(t) && !new RegExp(fold(r.source)).test(ft)) continue;
     if (W.some((w) => w.c === c)) o.country = c; else o.noCountry = c;
   }
   if (o.country) delete o.noCountry;
-  const g = grapesOf(W).find((g) => t.includes(" " + g.toLowerCase()));
+  const reg = findRegion(t, W);
+  if (reg) {
+    const has = (name: string) => W.some((w) => inRegion(w.r, name));
+    if (has(reg.name)) o.region = reg.name;
+    else {
+      // Ingen träff: leta i den större regionen eller i landet, och säg det i svaret.
+      o.noRegion = reg.name;
+      if (reg.parent && has(reg.parent)) o.region = reg.parent;
+      else if (!o.country && W.some((w) => w.c === reg.country)) o.country = reg.country;
+    }
+    // "Bourgogne" ska inte också ge "Frankrike saknas" eller liknande.
+    if (o.noCountry === reg.country) delete o.noCountry;
+  }
+  const g = grapesOf(W).find((g) => ft.includes(" " + fold(g)));
   if (g) o.grape = g;
   const lk = t.match(/(?:likt|liknar|som)\s+(.+)$/);
   if (lk) {
@@ -149,7 +167,7 @@ export function parse(raw: string, W: CompassWine[]): Parsed {
 }
 
 export const understood = (o: Parsed): boolean =>
-  !!(o.shop || o.color || o.budget || o.adv || o.food || o.tags.length || Object.keys(o.ax).length || o.country || o.noCountry || o.grape || o.like);
+  !!(o.shop || o.color || o.budget || o.adv || o.food || o.tags.length || Object.keys(o.ax).length || o.country || o.noCountry || o.region || o.noRegion || o.grape || o.like);
 
 export const regexInterpreter: Interpreter = { parse };
 
@@ -240,7 +258,9 @@ export function reflect(o: Parsed, raw: string, W: CompassWine[]): string {
   const extras: string[] = [];
   if (o.tags.includes("Kryddig")) extras.push("med lite kryddighet i doften");
   if (o.grape) extras.push(`på ${o.grape.toLowerCase()}`);
-  if (o.country) extras.push(`från ${o.country}`);
+  // Saknas regionen sägs det i en egen mening längre ner.
+  if (o.region && !o.noRegion) extras.push(`från ${o.region}`);
+  else if (o.country && !o.noRegion) extras.push(`från ${o.country}`);
   if (o.like) { const L = W.find((w) => w.id === o.like); if (L) extras.push(`i stil med ${L.n}`); }
   const food = (o.food ?? []).filter((f) => f !== "none");
   if (food.length && !opener) extras.push(`till ${food.map((f) => FOOD_TO[f] ?? f).join(" och ")}`);
@@ -261,6 +281,12 @@ export function reflect(o: Parsed, raw: string, W: CompassWine[]): string {
     const n = near ? W.filter((w) => w.c === near).length : 0;
     sentences.push(`Från ${o.noCountry} har vi tyvärr inga viner just nu, så jag letar bland alla länder.`
       + (n ? ` Närmast har vi ${near}, med ${n} ${n === 1 ? "vin" : "viner"}.` : ""));
+  }
+  if (o.noRegion) {
+    const n = o.region ? W.filter((w) => inRegion(w.r, o.region!)).length : o.country ? W.filter((w) => w.c === o.country).length : 0;
+    const where = o.region ? `från ${o.region}` : o.country ? `från ${o.country}` : "";
+    sentences.push(`Från ${o.noRegion} har vi tyvärr inga viner just nu`
+      + (where && n ? (n === 1 ? `, så jag tar vårt enda vin ${where}.` : `, så jag letar bland våra ${n} viner ${where}.`) : ", så jag letar bland alla regioner."));
   }
   if (o.skin && o.color?.includes("Vitt")) sentences.push("Eftersom du nämner skalkontakt tar jag med orangeviner också, det är vita druvor som fått ligga på skalen.");
   if (o.adv && opener) sentences.push({ "1": "Det ska smaka som ett vanligt vin.", "2": "Gärna något som överraskar lite.", "3": "Och det får vara riktigt funky." }[o.adv]);
@@ -294,6 +320,11 @@ export function applyParsed(S: CompassState, o: Parsed, W: CompassWine[]): { sta
   if (o.ax.st === 2) pick.push("Mjukt");
   if (o.shop) { s.shop = o.shop; pick.push(o.shop === "sb" ? "Hämta på Systembolaget" : "Hemleverans från webbutik"); }
   if (o.country) { s.country = o.country; pick.push(o.country); }
+  if (o.region) {
+    s.region = o.region; pick.push(o.region);
+    // En region i ett annat land än det valda ger noll träffar, så landet får ge vika.
+    if (!o.country && s.country && !W.some((w) => w.c === s.country && inRegion(w.r, o.region!))) s.country = "";
+  } else if (o.country && s.region && !W.some((w) => w.c === o.country && inRegion(w.r, s.region))) s.region = "";
   if (o.grape) { s.grape = o.grape; pick.push(o.grape); }
   if (o.like) { s.like = o.like; const L = W.find((w) => w.id === o.like); if (L) pick.push("Likt " + L.n); }
   return { state: s, answered, picked: [...new Set(pick)] };

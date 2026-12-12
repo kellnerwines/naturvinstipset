@@ -25,6 +25,7 @@ export function stateToParams(S: CompassState, answered: Iterable<QuestionKey>):
   if (S.tags.length) p.set("smak", S.tags.map(slug).join(","));
   if (S.dfood.length) p.set("matval", S.dfood.join(","));
   if (S.country) p.set("land", S.country);
+  if (S.region) p.set("region", S.region);
   if (S.grape) p.set("druva", S.grape);
   if (S.like) p.set("likt", S.like);
   if (S.shop) p.set("butik", S.shop === "sb" ? "systembolaget" : "webbutik");
@@ -58,6 +59,7 @@ export function paramsToState(p: URLSearchParams): { state: CompassState; answer
   S.tags = list("smak").map((t) => TAGS.find((x) => slug(x) === slug(t))).filter((x): x is string => !!x);
   S.dfood = list("matval").filter((f) => f in FOOD) as FoodCategory[];
   S.country = p.get("land") ?? "";
+  S.region = p.get("region") ?? "";
   S.grape = p.get("druva") ?? "";
   S.like = p.get("likt") ?? "";
   const shop = p.get("butik");

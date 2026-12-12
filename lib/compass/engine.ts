@@ -2,6 +2,7 @@
 // (BRIEF-KOMPASSEN.md, avsnitt 4.3). Ren logik utan DOM, delas av klienten och testerna.
 
 import type { FoodCategory, Wine } from "../blob";
+import { inRegion } from "./regions";
 
 export type Color = "Rött" | "Vitt" | "Orange" | "Rosé" | "Bubbel";
 export type Budget = "199" | "299" | "400" | "9999";
@@ -16,6 +17,7 @@ export type CompassWine = {
   n: string;          // namn
   p: string;          // producent
   c: string;          // land
+  r: string;          // region
   g: string;          // druva
   t: string;          // vintyp (Rött, Vitt, Orange, Rosé, Pét Nat, Mousserande)
   y: string;          // årgång
@@ -42,6 +44,7 @@ export type CompassState = {
   tags: string[];
   dfood: FoodCategory[];
   country: string;
+  region: string;
   grape: string;
   like: string;
   shop: ShopPref;
@@ -49,7 +52,7 @@ export type CompassState = {
 
 export const emptyState = (): CompassState => ({
   color: [], budget: null, adv: null, food: [], ax: { s: 0, f: 0, st: 0, fu: 0 },
-  tags: [], dfood: [], country: "", grape: "", like: "", shop: "",
+  tags: [], dfood: [], country: "", region: "", grape: "", like: "", shop: "",
 });
 
 export const FOOD: Record<FoodCategory, string> = {
@@ -93,10 +96,10 @@ export const AXES: [AxisKey, string, string, string][] = [
 export const TAGS = ["Fruktig", "Mineralisk", "Komplex", "Krispig", "Lättsam", "Jordig", "Frisk",
   "Blommig", "Tanninrik", "Aromatisk", "Kryddig", "Citrus", "Örtig"];
 
-export type RelaxKey = "shop" | "grape" | "country" | "food" | "budget" | "color";
+export type RelaxKey = "shop" | "grape" | "region" | "country" | "food" | "budget" | "color";
 /** Ordningen filter släpps i vid för få träffar (4.3). */
 export const RELAX: [RelaxKey, string][] = [
-  ["grape", "druva"], ["shop", "butik"], ["food", "mat"], ["budget", "budget"], ["country", "land"], ["color", "färg"],
+  ["grape", "druva"], ["shop", "butik"], ["food", "mat"], ["budget", "budget"], ["region", "region"], ["country", "land"], ["color", "färg"],
 ];
 
 export const ADV_TARGET: Record<Adventure, number> = { "1": 1.5, "2": 2.5, "3": 3.5 };
@@ -129,6 +132,7 @@ export function toCompassWine(w: Wine): CompassWine | null {
     n: w.name,
     p: w.producer,
     c: w.country,
+    r: w.region ?? "",
     g: w.grape ?? "",
     t: w.wineType,
     y: w.year ?? "",
@@ -198,6 +202,7 @@ const isActive = (S: CompassState, k: RelaxKey): boolean => {
     case "budget": return !!S.budget && S.budget !== "9999";
     case "food": return foodsSel(S).length > 0;
     case "country": return !!S.country;
+    case "region": return !!S.region;
     case "grape": return !!S.grape;
   }
 };
@@ -209,6 +214,7 @@ function filters(S: CompassState, relax: Set<RelaxKey>): ((w: CompassWine) => bo
   if (on("budget")) F.push((w) => w.pr <= Number(S.budget));
   if (on("food")) { const fs = foodsSel(S); F.push((w) => fs.some((x) => w.food.includes(x))); }
   if (on("country")) F.push((w) => w.c === S.country);
+  if (on("region")) F.push((w) => inRegion(w.r, S.region));
   if (on("shop")) F.push((w) => S.shop === "sb"
     ? w.shop === "Systembolaget" || w.alt?.shop === "Systembolaget"
     : w.shop !== "Systembolaget" || (!!w.alt && w.alt.shop !== "Systembolaget"));
@@ -227,7 +233,7 @@ const nextBudget = (b: Budget | null): Budget | null =>
 
 /**
  * Hårda filter, och om färre än 3 viner matchar släpps ett filter i taget i
- * RELAX-ordning – bara om det ger fler träffar. Land och färg är uttryckliga val och
+ * RELAX-ordning – bara om det ger fler träffar. Land, region och färg är uttryckliga val och
  * släpps bara vid 0 träffar (beslut 2026-11-12: Portugal ska ge portugisiska viner).
  * Budgeten höjs ett steg i taget (199 → 299 → 400) innan den släpps helt, och
  * viner som uppfyller alla val visas alltid före de som kom med när ett filter släpptes.
@@ -240,7 +246,7 @@ export function pick(S: CompassState, W: CompassWine[]): { list: Scored[]; relax
     const useful = RELAX.find(([k]) => {
       if (relax.has(k) || !isActive(cur, k)) return false;
       const t = new Set(relax); t.add(k);
-      return matching(cur, W, t).length > list.length && ((k !== "color" && k !== "country") || list.length === 0);
+      return matching(cur, W, t).length > list.length && ((k !== "color" && k !== "country" && k !== "region") || list.length === 0);
     });
     if (!useful) break;
     if (useful[0] === "budget") {

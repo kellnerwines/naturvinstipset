@@ -9,6 +9,7 @@ import {
 } from "./engine";
 import { applyParsed, missingTail, parse, reflect, understood } from "./parse";
 import { paramsToState, stateToParams } from "./url";
+import { findRegion, inRegion, regionName } from "./regions";
 
 const load = <T,>(f: string): T => JSON.parse(readFileSync(path.join(__dirname, "..", "..", "data", f), "utf-8"));
 const { wines } = buildCatalog({
@@ -24,7 +25,7 @@ const { wines } = buildCatalog({
 const W = wines.map(toCompassWine).filter((w): w is CompassWine => !!w);
 
 const cw = (p: Partial<CompassWine>): CompassWine => ({
-  id: "x", slug: "x", n: "X", p: "P", c: "Portugal", g: "Baga", t: "Rött", y: "2023", pr: 200,
+  id: "x", slug: "x", n: "X", p: "P", c: "Portugal", r: "Bairrada", g: "Baga", t: "Rött", y: "2023", pr: 200,
   s: 3, f: 3, st: 3, fu: 2, tags: [], food: [], foodText: "", rt: 4, own: false, auto: false,
   shop: "Systembolaget", url: "https://example.com", ...p,
 });
@@ -223,6 +224,71 @@ describe("fritext", () => {
     expect(parse("ett georgiskt orangevin", V).noCountry).toBeUndefined();
   });
 
+  it("känner igen regioner med eller utan versaler och accenter", () => {
+    const V = [
+      cw({ id: "a", c: "Frankrike", r: "Bourgogne" }), cw({ id: "b", c: "Frankrike", r: "Chablis, Bourgogne", t: "Vitt" }),
+      cw({ id: "c", c: "Frankrike", r: "Côte du Rhône" }), cw({ id: "d", c: "Frankrike", r: "Loire, Anjou", t: "Vitt" }),
+      cw({ id: "e", c: "Frankrike", r: "Jura", t: "Vitt" }), cw({ id: "f", c: "Tyskland", r: "Mosel", t: "Vitt" }),
+      cw({ id: "g", c: "Italien", r: "Sicilien" }), cw({ id: "h", c: "Sydafrika", r: "Swartland" }),
+    ];
+    expect(parse("bourgogne", V).region).toBe("Bourgogne");
+    expect(parse("Något från BOURGOGNE", V).region).toBe("Bourgogne");
+    expect(parse("ett rött från burgund", V).region).toBe("Bourgogne");
+    expect(parse("rhone", V).region).toBe("Rhône");
+    expect(parse("ett vitt från Loiredalen", V)).toMatchObject({ region: "Loire", color: ["Vitt"] });
+    expect(parse("jura", V).region).toBe("Jura");
+    expect(parse("riesling från mosel", V).region).toBe("Mosel");
+    // regioner som bara finns bland vinerna
+    expect(parse("något från swartland", V).region).toBe("Swartland");
+    expect(understood(parse("jura", V))).toBe(true);
+    // inte på halva ord
+    expect(parse("ett spätburgunder", V).region).toBeUndefined();
+    expect(parse("ett gott vin till juran", V).region).toBeUndefined();
+  });
+
+  it("ger förslag från regionen", () => {
+    const V = [cw({ id: "a", c: "Frankrike", r: "Bourgogne" }), cw({ id: "b", c: "Frankrike", r: "Chablis, Bourgogne", t: "Vitt" }),
+      cw({ id: "c", c: "Frankrike", r: "Jura" }), cw({ id: "d", c: "Italien", r: "Sicilien" })];
+    const o = parse("bourgogne", V);
+    const { state: S, picked } = applyParsed(emptyState(), o, V);
+    expect(picked).toContain("Bourgogne");
+    expect(pick(S, V).list.map((x) => x.w.id).sort()).toEqual(["a", "b"]);
+    expect(reflect(o, "bourgogne", V)).toBe("Något från Bourgogne.");
+    // ett tidigare valt land i en annan del av världen ger vika för regionen
+    expect(applyParsed(state({ country: "Italien" }), o, V).state).toMatchObject({ region: "Bourgogne", country: "" });
+  });
+
+  it("med riktiga vinerna: bourgogne ger bara Bourgogne-viner", () => {
+    const S = applyParsed(emptyState(), parse("bourgogne", W), W).state;
+    const list = pick(S, W).list;
+    expect(list.length).toBeGreaterThan(0);
+    for (const x of list) expect(regionName(x.w.r)).toBe("Bourgogne");
+  });
+
+  it("säger till när en region saknas och letar i landet", () => {
+    const V = [cw({ id: "a", c: "Frankrike", r: "Bourgogne" }), cw({ id: "b", c: "Frankrike", r: "Loire" }), cw({ id: "c", c: "Italien", r: "Sicilien" })];
+    const o = parse("bordeaux", V);
+    expect(o).toMatchObject({ noRegion: "Bordeaux", country: "Frankrike" });
+    expect(o.region).toBeUndefined();
+    expect(reflect(o, "bordeaux", V)).toBe("Från Bordeaux har vi tyvärr inga viner just nu, så jag letar bland våra 2 viner från Frankrike.");
+    expect(pick(applyParsed(emptyState(), o, V).state, V).list.map((x) => x.w.id).sort()).toEqual(["a", "b"]);
+    // Etna ligger på Sicilien
+    const e = parse("något från etna", V);
+    expect(e).toMatchObject({ noRegion: "Etna", region: "Sicilien" });
+    expect(reflect(e, "något från etna", V)).toBe("Från Etna har vi tyvärr inga viner just nu, så jag tar vårt enda vin från Sicilien.");
+    // inget alls från landet
+    const m = parse("mosel", V);
+    expect(m).toMatchObject({ noRegion: "Mosel" });
+    expect(m.country).toBeUndefined();
+    expect(reflect(m, "mosel", V)).toBe("Från Mosel har vi tyvärr inga viner just nu, så jag letar bland alla regioner.");
+  });
+
+  it("förstår länder och druvor utan accenter", () => {
+    const V = [cw({ c: "Österrike", g: "Grüner Veltliner" }), cw({ c: "Frankrike", g: "Gamay" })];
+    expect(parse("nagot fran osterrike", V).country).toBe("Österrike");
+    expect(parse("en gruner veltliner", V).grape).toBe("Grüner Veltliner");
+  });
+
   it("känner igen när inget förstås", () => {
     expect(understood(parse("hej hej", W))).toBe(false);
   });
@@ -246,7 +312,33 @@ describe("delbar URL", () => {
     expect(any.state).toEqual(emptyState());
   });
 
+  it("tar med regionen", () => {
+    const S = state({ region: "Bourgogne", country: "Frankrike" });
+    const p = stateToParams(S, []);
+    expect(p.get("region")).toBe("Bourgogne");
+    expect(paramsToState(p).state).toEqual(S);
+  });
+
   it("ignorerar skräp", () => {
     expect(paramsToState(new URLSearchParams("budget=7&aventyr=x&farg=lila&syra=9")).answered).toEqual([]);
+  });
+});
+
+describe("regioner", () => {
+  it("matchar lagrade regioner", () => {
+    expect(inRegion("Chablis, Bourgogne", "Bourgogne")).toBe(true);
+    expect(inRegion("Södra Rhone-dalen", "Rhône")).toBe(true);
+    expect(inRegion("Burgenland", "Bourgogne")).toBe(false);
+    expect(inRegion("Penedès, Katalonien", "Penedès")).toBe(true);
+    expect(inRegion("Walker Bay", "Walker Bay")).toBe(true);
+    expect(inRegion("", "Jura")).toBe(false);
+  });
+  it("ger regionens namn", () => {
+    expect(regionName("Loire, Anjou")).toBe("Loire");
+    expect(regionName("Vinho Verde, Minho")).toBe("Vinho Verde");
+    expect(regionName("Walker Bay")).toBe("Walker Bay");
+  });
+  it("hoppar över regioner som heter som landet", () => {
+    expect(findRegion("slovakien", [{ r: "Slovakien", c: "Slovakien" }])).toBeUndefined();
   });
 });
