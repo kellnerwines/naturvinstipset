@@ -88,6 +88,11 @@ export const barGuides: Record<string, BarGuide> = {
     ],
   },
   "bar-montan-stockholm": {
+    // Öppettider och kontakt från barmontan.com, lästa 12 december 2026.
+    hours: "Tisdag–torsdag 16–23, fredag–lördag 16–24.",
+    hoursSchema: ["Tu-Th 16:00-23:00", "Fr-Sa 16:00-24:00"],
+    email: "info@barmontan.com",
+    phone: "08-84 80 00",
     instagramPosts: ["https://www.instagram.com/whiteguidessverige/p/DK7dTMJIsSE/", "https://www.instagram.com/kebabspotting/reel/Cu1_MWxIb9S/"],
     reviews: [
       { source: WG, url: wg("restaurants/12692-"), rating: "Very Fine Level", published: "juni 2025", summary: "Ruffig betongcharm i Slakthusområdet och smaker man inte visste att man gillade, granne med mer kända Solen." },
@@ -115,6 +120,9 @@ export const barGuides: Record<string, BarGuide> = {
   "chewies-bar-stockholm": { bookingNote: "Bara drop-in.", email: "chewiesbar.stockholm@gmail.com", phone: "08-411 28 29", instagramPosts: ["https://www.instagram.com/hunderbarasverige/reel/CsjTKwahPEx/"] },
   "cafe-nizza-stockholm": {
     instagramPosts: ["https://www.instagram.com/bobech/p/BgQsGA9ge3Y/", "https://www.instagram.com/vilmamuhr/reel/DfJ1iaYNIU7/"],
+    // Öppettider från cafenizza.se, lästa 12 december 2026.
+    hours: "Måndag–fredag 17–24, lördag–söndag 12–24. Vinbaren Cave Nizza onsdag–lördag 17–24.",
+    hoursSchema: ["Mo-Fr 17:00-24:00", "Sa-Su 12:00-24:00"],
     booking: "https://app.vendion.com/book/cafe-nizza-ab",
     email: "info@cafenizza.se",
     phone: "08-640 99 50",
@@ -247,7 +255,8 @@ export const barGuides: Record<string, BarGuide> = {
       { source: WG, url: wg("bars/10639-"), rating: "Masters Level", published: "april 2020", summary: "Sprudlande naturvinsbar med ett fint ostutbud, som fylls snabbt efter jobbet och har en sommelier som alltid hittar en plats." },
     ],
   },
-  "ava-vinbar-malmo": { bookingNote: "Mest drop-in. Bokning tidigast två veckor och senast en dag i förväg.", booking: "https://avavinbar.se/boka/", email: "hej@avavinbar.se", instagramPosts: ["https://www.instagram.com/avavinbar/reel/DfmET36Rrkd/"] },
+  // Öppettider från avavinbar.se, lästa 12 december 2026.
+  "ava-vinbar-malmo": { hours: "Måndag–torsdag 17–22, fredag–lördag 16–24.", hoursSchema: ["Mo-Th 17:00-22:00", "Fr-Sa 16:00-24:00"], bookingNote: "Mest drop-in. Bokning tidigast två veckor och senast en dag i förväg.", booking: "https://avavinbar.se/boka/", email: "hej@avavinbar.se", instagramPosts: ["https://www.instagram.com/avavinbar/reel/DfmET36Rrkd/"] },
   "far-i-hatten-malmo": {
     instagramPosts: ["https://www.instagram.com/dryckesbutiken_sverige/p/De9Fa2bDa6t/"],
     booking: "https://www.farihatten.se/boka-bord",
@@ -268,7 +277,8 @@ export const barGuides: Record<string, BarGuide> = {
   },
   "vinkiosken-orebro": { bookingNote: "Tar inte bokningar.", email: "vinkiosken@gmail.com", phone: "019-554 25 21", instagramPosts: ["https://www.instagram.com/restaurangveto/p/DfZr77dMgg_/"] },
   "lokal-uppsala": { bookingNote: "Bokning via mejl.", email: "lokalvinbar@gmail.com", instagramPosts: ["https://www.instagram.com/backyardwines.se/p/DfevkrbNf4B/"] },
-  "la-ruelle-uppsala": { booking: "https://app.bokabord.se/reservation/?hash=1f313ac09891d2a413fd44eb23c8aa51&version=new", email: "info@laruelle.se", phone: "018-55 00 10", instagramPosts: ["https://www.instagram.com/isabellewalllin/p/CfEh1AsDkvp/"] },
+  // Öppettider från laruelle.se/kontakt, lästa 12 december 2026. Inga stängningstider på vardagar, så inget hoursSchema.
+  "la-ruelle-uppsala": { hours: "Tisdag–torsdag från 17, fredag från 16 (köket öppnar 17), lördag lunch 12.30–15.30 och från 17, söndag 17–21.", booking: "https://app.bokabord.se/reservation/?hash=1f313ac09891d2a413fd44eb23c8aa51&version=new", email: "info@laruelle.se", phone: "018-55 00 10", instagramPosts: ["https://www.instagram.com/isabellewalllin/p/CfEh1AsDkvp/"] },
   "bar-minimal-goteborg": { instagramPosts: ["https://www.instagram.com/fasenvadgott/p/DOfkTXIjPQA/"] },
   "hornstulls-bodega-stockholm": { instagramPosts: ["https://www.instagram.com/signesvintips/p/DdjSkbzAmTI/", "https://www.instagram.com/stockholmfood/reel/DeoFxcgN5NY/"] },
   "vaxthuset-stockholm": { instagramPosts: ["https://www.instagram.com/happycow/p/DJcFFeOquKF/"] },
