@@ -16,12 +16,20 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const bar = getBarBySlug(slug);
   if (!bar) return { title: "Naturvinsbar" };
-  const title = `${bar.name} – naturvinsbar i ${bar.city}`;
+  // Den som söker på ställets namn vill oftast veta när det är öppet och hur man bokar, så titeln
+  // säger det när vi har uppgiften. Annars den gamla titeln.
+  const guide = getBarGuide(bar.slug);
+  const place = bar.neighborhood && bar.neighborhood !== "Centrum" ? bar.neighborhood : bar.city;
+  const facts = [guide.hours && "öppettider", guide.booking && "bokning"].filter(Boolean);
+  const title = facts.length
+    ? `${bar.name}, ${place}: ${facts.length === 2 ? facts.join(" och ") : `${facts[0]} och naturvin`}`
+    : `${bar.name} – naturvinsbar i ${bar.city}`;
+  const description = guide.hours ? `Öppettider: ${guide.hours} ${bar.description}` : bar.description;
   return {
     title,
-    description: bar.description,
+    description,
     alternates: { canonical: `/naturvinsbarer/${slug}` },
-    openGraph: { title, description: bar.description, url: `https://www.naturvinstipset.se/naturvinsbarer/${slug}`, ...(bar.image ? { images: [{ url: bar.image, alt: bar.name }] } : {}) },
+    openGraph: { title, description, url: `https://www.naturvinstipset.se/naturvinsbarer/${slug}`, ...(bar.image ? { images: [{ url: bar.image, alt: bar.name }] } : {}) },
   };
 }
 
