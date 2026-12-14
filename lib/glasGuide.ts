@@ -1,0 +1,97 @@
+// Glas och vinsaker: produkter som säljs hos butiker med affiliateprogram
+// (Nordic Nest på Adtraction, Royal Design på impact.com). Namn, storlek och
+// pris är butikens egna, lästa på produktsidan. Bilderna är butikens och
+// visas med butiken som källa. Omdömen (note) skriver vi själva; tomt fält
+// visas inte.
+
+export type GlassShop = "Nordic Nest" | "Royal Design";
+
+export type GlassProduct = {
+  name: string;
+  brand: string;
+  /** Storlek eller antal som butiken anger, t.ex. "2-pack, 76,8 cl". */
+  size?: string;
+  priceSek: number;
+  shop: GlassShop;
+  url: string;
+  image: string;
+  /** Vårt eget omdöme. Lämnas tomt tills vi har skrivit det. */
+  note?: string;
+};
+
+export type GlassSection = { id: string; title: string; intro: string; products: GlassProduct[] };
+
+/** Datum då priserna lästes hos butikerna. */
+export const PRICES_CHECKED = "2026-12-14";
+
+const NN = "https://www.nordicnest.se";
+const nnImg = (path: string) => `${NN}/assets/blobs/${path}?preset=medium`;
+
+export const GLASS_SECTIONS: GlassSection[] = [
+  {
+    id: "vinglas",
+    title: "Vinglas",
+    intro: "Glas till rött, vitt och orange, från fyrpack för vardagen till tunnare glas med stor kupa.",
+    products: [
+      { brand: "Riedel", name: "Veloce Pinot Noir-Nebbiolo", size: "2-pack, 76,8 cl", priceSek: 595, shop: "Nordic Nest", url: `${NN}/varumarken/riedel/riedel-veloce-pinot-noirnebbiolo-vinglas-2pack/?variantId=571582-01`, image: nnImg("riedel-riedel-veloce-pinot-noir-nebbiolo-vinglas-2-pack-768-cl/571582-01_1_ProductImageMain-cc9202a4a7.jpeg") },
+      { brand: "Riedel", name: "Veritas Old World Pinot Noir", size: "2-pack, 73,8 cl", priceSek: 579, shop: "Nordic Nest", url: `${NN}/varumarken/riedel/riedel-veritas-old-world-pinot-noir-vinglas-2pack/?variantId=571592-01`, image: nnImg("riedel-riedel-veritas-old-world-pinot-noir-vinglas-2-pack-738-cl/571592-01_1_ProductImageMain-37d86e83eb.jpeg") },
+      { brand: "Riedel", name: "Veritas Riesling-Zinfandel", size: "2-pack, 39,5 cl", priceSek: 579, shop: "Nordic Nest", url: `${NN}/varumarken/riedel/riedel-veritas-rieslingzinfandel-vinglas-2pack/?variantId=571595-01`, image: nnImg("riedel-riedel-veritas-riesling-zinfandel-vinglas-2-pack-395-cl/571595-01_1_ProductImageMain-cb3878a4e9.jpeg") },
+      { brand: "Riedel", name: "Vinum Pinot Noir-Burgundy", size: "2-pack, 70 cl", priceSek: 545, shop: "Nordic Nest", url: `${NN}/varumarken/riedel/vinum-ponot-noir-burgundy-vinglas-2-pack/?variantId=31815-01`, image: nnImg("riedel-vinum-pinot-noir-burgundy-vinglas-2-pack-70-cl/p_31815-01-01-2d863e7bc3.jpg") },
+      { brand: "Spiegelau", name: "Definition Burgundy", size: "4-pack, 96 cl", priceSek: 1799, shop: "Nordic Nest", url: `${NN}/varumarken/spiegelau/definition-burgundy-rodvinsglas-96-cl-4pack/?variantId=642621-01`, image: nnImg("spiegelau-definition-burgundy-rodvinsglas-96-cl-4-pack-klar/642621-01_1_ProductImageMain-752cfed046.png") },
+      { brand: "Spiegelau", name: "Authentis Borgogne", size: "4-pack, 75 cl", priceSek: 360, shop: "Nordic Nest", url: `${NN}/varumarken/spiegelau/authentis-borgongneglas-75cl-4-pack/?variantId=33748-01`, image: nnImg("spiegelau-authentis-borgongneglas-75cl-4-pack-klar/33748-01-012-db86f6d219.jpg") },
+      { brand: "Spiegelau", name: "Authentis vitvinsglas", size: "4-pack, 42 cl", priceSek: 349, shop: "Nordic Nest", url: `${NN}/varumarken/spiegelau/authentis-vitvinsglas-42cl-4-pack/?variantId=33751-01`, image: nnImg("spiegelau-authentis-vitvinsglas-42cl-4-pack-klar/33751-01-01-43b578d7ed.jpg") },
+      { brand: "Riedel", name: "O Wine Tumbler Pinot/Nebbiolo, utan fot", size: "6 st, 69 cl", priceSek: 449, shop: "Nordic Nest", url: `${NN}/varumarken/riedel/o-wine-tumbler-20arsjubileum-pinotnebbiolo-6-st/?variantId=614563-01`, image: nnImg("riedel-o-wine-tumbler-20-arsjubileum-pinotnebbiolo-6-st-69-cl/614563-01_1_ProductImageMain-c392b52f36.png") },
+    ],
+  },
+  {
+    id: "bubbel",
+    title: "Glas till bubbel",
+    intro: "Till pet-nat, crémant och annat som bubblar.",
+    products: [
+      { brand: "Riedel", name: "Veritas champagneglas", size: "2-pack, 44,5 cl", priceSek: 579, shop: "Nordic Nest", url: `${NN}/varumarken/riedel/riedel-veritas-champagneglas-2pack/?variantId=571596-01`, image: nnImg("riedel-riedel-veritas-champagneglas-2-pack-445-cl/571596-01_1_ProductImageMain-217c9cf741.jpeg") },
+      { brand: "Riedel", name: "Veloce champagneglas", size: "2-pack, 32,7 cl", priceSek: 595, shop: "Nordic Nest", url: `${NN}/varumarken/riedel/riedel-veloce-champagneglas-2pack/?variantId=571585-01`, image: nnImg("riedel-riedel-veloce-champagneglas-2-pack-327-cl/571585-01_1_ProductImageMain-283cf8dc01.jpeg") },
+      { brand: "Spiegelau", name: "Definition champagneglas", size: "4-pack, 25 cl", priceSek: 899, shop: "Nordic Nest", url: `${NN}/varumarken/spiegelau/definition-champagneglas-25-cl-4pack/?variantId=642624-01`, image: nnImg("spiegelau-definition-champagneglas-25-cl-4-pack-klar/642624-01_1_ProductImageMain-d56f52b5f3.png") },
+      { brand: "Spiegelau", name: "Authentis champagneglas", size: "4-pack, 27 cl", priceSek: 349, shop: "Nordic Nest", url: `${NN}/varumarken/spiegelau/authentis-champangeglas-27cl-4-pack/?variantId=33754-01`, image: nnImg("spiegelau-authentis-champagneglas-27-cl-4-pack-klar/33754-01-01-579a3f3e7d.jpg") },
+      { brand: "Chef & Sommelier", name: "Open Up champagneglas", size: "6-pack, 20 cl", priceSek: 799, shop: "Royal Design", url: "https://royaldesign.se/open-up-champagneglas-20-cl?p=334245", image: "https://media.royaldesign.se/1/chefsommelier-open-up-champagneglas-20-cl-6-pack-9" },
+    ],
+  },
+  {
+    id: "karaffer",
+    title: "Karaffer",
+    intro: "Att hälla upp vinet i, från en halvliter till drygt en liter.",
+    products: [
+      { brand: "Riedel", name: "Karaff Cabernet", size: "1,05 l", priceSek: 375, shop: "Nordic Nest", url: `${NN}/varumarken/riedel/karaff-cabernet/?variantId=609355-01`, image: nnImg("riedel-karaff-cabernet-105-l/609355-01_01_ProductImageMain-a727cf43b9.jpeg") },
+      { brand: "Riedel", name: "Veloce karaff", size: "1,3 l", priceSek: 464, shop: "Nordic Nest", url: `${NN}/varumarken/riedel/riedel-veloce-karaff/?variantId=630484-01`, image: nnImg("riedel-riedel-veloce-karaff-13-l/630484-01_1_ProductImageMain-87c538303a.png") },
+      { brand: "Orrefors", name: "Enjoy vinkaraff", size: "1 l", priceSek: 469, shop: "Nordic Nest", url: `${NN}/varumarken/orrefors/enjoy-vinkaraff/?variantId=20858-01`, image: nnImg("orrefors-enjoy-vinkaraff-100-cl/20858-01-01-899eb63890.jpg") },
+      { brand: "Eva Solo", name: "Dekanteringskaraff", size: "0,75 l", priceSek: 999, shop: "Nordic Nest", url: `${NN}/varumarken/eva-solo/eva-solo-dekanteringskaraff/?variantId=21392-01`, image: nnImg("eva-solo-eva-solo-dekanteringskaraff-075-l/21392-01-01-d0fe16c420.jpg") },
+      { brand: "Spiegelau", name: "Definition vinkaraff med propp", size: "1 l", priceSek: 1899, shop: "Nordic Nest", url: `${NN}/varumarken/spiegelau/definition-vinkaraff-med-propp-1-liter/?variantId=514351-01`, image: nnImg("spiegelau-definition-vinkaraff-med-propp-1-liter-klar/514351-01_1_ProductImageMain-18cb7c9090.jpeg") },
+      { brand: "Dorre", name: "Vinny vinkaraff", size: "0,5 l", priceSek: 159, shop: "Nordic Nest", url: `${NN}/varumarken/dorre/vinny-vinkaraff/?variantId=711144-01`, image: nnImg("dorre-vinny-vinkaraff-glas-05-l-175x142-cm/711144-01_01_ProductImageMain-82465eb14d.png") },
+    ],
+  },
+  {
+    id: "korkskruvar",
+    title: "Korkskruvar",
+    intro: "Från enkla kyparkorkskruvar till modeller med dubbel hävarm.",
+    products: [
+      { brand: "Le Creuset", name: "Classic Waiter's Friend", priceSek: 250, shop: "Nordic Nest", url: `${NN}/varumarken/le-creuset/classic-waiters-friend-korkskruv/?variantId=631619-01`, image: nnImg("le-creuset-classic-waiters-friend-korkskruv-svart/631619-01_1_ProductImageMain-a837241309.png") },
+      { brand: "Le Creuset", name: "Premium Waiter's Friend, valnöt", priceSek: 377, shop: "Nordic Nest", url: `${NN}/varumarken/le-creuset/premium-waiters-friend-korkskruv/?variantId=631620-01`, image: nnImg("le-creuset-premium-waiters-friend-korkskruv-black-walnut/631620-01_1_ProductImageMain-73c51aac3b.png") },
+      { brand: "Zwilling", name: "Sommelier double-lever", size: "20 cm", priceSek: 719, shop: "Nordic Nest", url: `${NN}/varumarken/zwilling/zwilling-sommelier-doublelever-korkskruv-20-cm/?variantId=643093-01`, image: nnImg("zwilling-zwilling-sommelier-double-lever-korkskruv-20-cm-rostfritt-stal/643093-01_1_ProductImageMain-8c9af3a33e.png") },
+      { brand: "Vacuvin", name: "Twister vridkorkskruv", priceSek: 238, shop: "Nordic Nest", url: `${NN}/varumarken/vacuvin/vacuvin-twister-vridkorkskruv/?variantId=666840-01`, image: nnImg("vacuvin-vacuvin-twister-vridkorkskruv-svart/666840-01_01_ProductImageMain-eef56ce8e4.png") },
+      { brand: "Dorre", name: "Kypare korkskruvöppnare", priceSek: 96, shop: "Nordic Nest", url: `${NN}/varumarken/dorre/kypare-korkskruvoppnare/?variantId=506024-01`, image: nnImg("dorre-kypare-korkskruvoppnare-rostfritt-stal/506024-01_1_ProductImageMain-28552d1a5e.jpg") },
+    ],
+  },
+  {
+    id: "spara-oppnat-vin",
+    title: "Spara öppnat vin",
+    intro: "Proppar och vakuumpumpar för flaskan som inte tog slut, och Coravin, som häller genom korken.",
+    products: [
+      { brand: "Vacuvin", name: "Vinstoppare och vakuumpump", priceSek: 259, shop: "Nordic Nest", url: `${NN}/varumarken/vacuvin/vinstoppare-vakuumpump/?variantId=611218-01`, image: nnImg("vacuvin-vinstoppare-vakuumpump-svart/611218-01_1_ProductImageMain-d7e04db1e3.png") },
+      { brand: "Vacuvin", name: "Champagneförslutare och serverare", priceSek: 199, shop: "Nordic Nest", url: `${NN}/varumarken/vacuvin/vacuvin-champagneforslutare-och-serverare/?variantId=666838-01`, image: nnImg("vacuvin-vacuvin-champagneforslutare-och-serverare-svart/666838-01_01_ProductImageMain-2e901ce1ea.png") },
+      { brand: "Zwilling", name: "Sommelier champagneförslutare", priceSek: 259, shop: "Nordic Nest", url: `${NN}/varumarken/zwilling/zwilling-sommelier-champagneforslutare/?variantId=34266-01`, image: nnImg("zwilling-zwilling-sommelier-champagneforslutare-fornicklad/34266-01_1_ProductImageMain-c8a98a158e.jpeg") },
+      { brand: "Pulltex", name: "Silikonproppar", size: "2-pack", priceSek: 139, shop: "Nordic Nest", url: `${NN}/varumarken/pulltex/silicone-wine-stoppers/?variantId=609316-01`, image: nnImg("pulltex-pulltex-silicone-wine-stoppers-2-pack/609316-01_1_ProductImageMain-0214a1c45f.png") },
+      { brand: "Coravin", name: "Timeless Six+ vinsystem", priceSek: 3856, shop: "Nordic Nest", url: `${NN}/varumarken/coravin/coravin-timeless-six-vinsystem_930836/?variantId=600410-01`, image: nnImg("coravin-coravin-timeless-six-vinsystem-silver/600410-01_1_KTProductImageMain-0c22466f3f.png") },
+    ],
+  },
+];
+
+export const glassProducts = () => GLASS_SECTIONS.flatMap((s) => s.products);
