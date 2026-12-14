@@ -1,5 +1,6 @@
 // Glas och vinsaker: produkter som säljs hos butiker med affiliateprogram
-// (Nordic Nest på Adtraction, Royal Design på impact.com). Namn, storlek och
+// (Nordic Nest på Adtraction, Royal Design på impact.com), utvalda av oss som
+// det vi rekommenderar. Namn, storlek och
 // pris är butikens egna, lästa på produktsidan. Bilderna är butikens och
 // visas med butiken som källa. Omdömen (note) skriver vi själva; tomt fält
 // visas inte.
@@ -31,12 +32,12 @@ export const GLASS_SECTIONS: GlassSection[] = [
   {
     id: "vinglas",
     title: "Vinglas",
-    intro: "Glas till rött, vitt och orange, från fyrpack för vardagen till tunnare glas med stor kupa.",
+    intro: "Riedel är ett säkert kort: en jätteaktör som fortfarande håller riktigt bra kvalitet. Välj Veritas-serien, den är ett stort steg upp från Vinum. Vill du hålla nere kostnaden finns Spiegelau Authentis i fyrpack.",
     products: [
       { brand: "Riedel", name: "Veloce Pinot Noir-Nebbiolo", size: "2-pack, 76,8 cl", priceSek: 595, shop: "Nordic Nest", url: `${NN}/varumarken/riedel/riedel-veloce-pinot-noirnebbiolo-vinglas-2pack/?variantId=571582-01`, image: nnImg("riedel-riedel-veloce-pinot-noir-nebbiolo-vinglas-2-pack-768-cl/571582-01_1_ProductImageMain-cc9202a4a7.jpeg") },
       { brand: "Riedel", name: "Veritas Old World Pinot Noir", size: "2-pack, 73,8 cl", priceSek: 579, shop: "Nordic Nest", url: `${NN}/varumarken/riedel/riedel-veritas-old-world-pinot-noir-vinglas-2pack/?variantId=571592-01`, image: nnImg("riedel-riedel-veritas-old-world-pinot-noir-vinglas-2-pack-738-cl/571592-01_1_ProductImageMain-37d86e83eb.jpeg") },
       { brand: "Riedel", name: "Veritas Riesling-Zinfandel", size: "2-pack, 39,5 cl", priceSek: 579, shop: "Nordic Nest", url: `${NN}/varumarken/riedel/riedel-veritas-rieslingzinfandel-vinglas-2pack/?variantId=571595-01`, image: nnImg("riedel-riedel-veritas-riesling-zinfandel-vinglas-2-pack-395-cl/571595-01_1_ProductImageMain-cb3878a4e9.jpeg") },
-      { brand: "Riedel", name: "Vinum Pinot Noir-Burgundy", size: "2-pack, 70 cl", priceSek: 545, shop: "Nordic Nest", url: `${NN}/varumarken/riedel/vinum-ponot-noir-burgundy-vinglas-2-pack/?variantId=31815-01`, image: nnImg("riedel-vinum-pinot-noir-burgundy-vinglas-2-pack-70-cl/p_31815-01-01-2d863e7bc3.jpg") },
+      { brand: "Riedel", name: "Veritas Cabernet-Merlot", size: "2-pack, 62,5 cl", priceSek: 579, shop: "Nordic Nest", url: `${NN}/varumarken/riedel/riedel-veritas-cabernetmerlot-vinglas-2pack/?variantId=571590-01`, image: nnImg("riedel-riedel-veritas-cabernet-merlot-vinglas-2-pack-625-cl/571590-01_1_ProductImageMain-674935f5d0.jpeg") },
       { brand: "Spiegelau", name: "Definition Burgundy", size: "4-pack, 96 cl", priceSek: 1799, shop: "Nordic Nest", url: `${NN}/varumarken/spiegelau/definition-burgundy-rodvinsglas-96-cl-4pack/?variantId=642621-01`, image: nnImg("spiegelau-definition-burgundy-rodvinsglas-96-cl-4-pack-klar/642621-01_1_ProductImageMain-752cfed046.png") },
       { brand: "Spiegelau", name: "Authentis Borgogne", size: "4-pack, 75 cl", priceSek: 360, shop: "Nordic Nest", url: `${NN}/varumarken/spiegelau/authentis-borgongneglas-75cl-4-pack/?variantId=33748-01`, image: nnImg("spiegelau-authentis-borgongneglas-75cl-4-pack-klar/33748-01-012-db86f6d219.jpg") },
       { brand: "Spiegelau", name: "Authentis vitvinsglas", size: "4-pack, 42 cl", priceSek: 349, shop: "Nordic Nest", url: `${NN}/varumarken/spiegelau/authentis-vitvinsglas-42cl-4-pack/?variantId=33751-01`, image: nnImg("spiegelau-authentis-vitvinsglas-42cl-4-pack-klar/33751-01-01-43b578d7ed.jpg") },
