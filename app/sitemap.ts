@@ -35,6 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/smakprofil/latt`,       lastModified: new Date(), changeFrequency: "weekly", priority: 0.7 },
     { url: `${BASE}/smakprofil/funk`,       lastModified: new Date(), changeFrequency: "weekly", priority: 0.7 },
     { url: `${BASE}/vinprovning`,     lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/glas-och-vinsaker`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/om-oss`,         lastModified: new Date(), changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/kontakt`,        lastModified: new Date(), changeFrequency: "yearly", priority: 0.3 },
   ];
