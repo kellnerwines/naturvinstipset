@@ -5,9 +5,9 @@ import { breadcrumbJsonLd } from "@/lib/seo";
 import { outboundUrl } from "@/lib/clicks/util";
 import { GLASS_SECTIONS, PRICES_CHECKED, type GlassProduct } from "@/lib/glasGuide";
 
-const TITLE = "Vinglas, karaffer och vinsaker";
+const TITLE = "Vinglas, karaffer och vinsaker vi rekommenderar";
 const DESCRIPTION =
-  "Vinglas till rött, vitt och bubbel, karaffer, korkskruvar och sätt att spara öppnat vin. Med pris och länk till butiken.";
+  "Naturvinstipsets val av vinglas till rött, vitt och bubbel, karaffer, korkskruvar och sätt att spara öppnat vin. Med pris och länk till butiken.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -49,7 +49,7 @@ export default function GlasOchVinsakerPage() {
       <p className="inline-block bg-[var(--accent)] text-[var(--fg)] border-2 border-[var(--ink)] text-sm font-bold px-2 py-0.5 mb-4">Guide</p>
       <h1 className="text-5xl md:text-7xl mb-6">Glas och vinsaker</h1>
       <p className="text-lg text-black/70 leading-relaxed max-w-2xl">
-        Vinglas, karaffer, korkskruvar och sånt som håller en öppnad flaska fräsch några dagar till. Allt finns att köpa i svenska webbutiker.
+        Det här är glasen och tillbehören vi rekommenderar: vinglas, glas till bubbel, karaffer, korkskruvar och sånt som håller en öppnad flaska fräsch några dagar till. Vi har plockat ut dem bland det som finns i svenska webbutiker, och allt går att beställa hem.
       </p>
 
       <nav aria-label="Avsnitt" className="flex flex-wrap gap-2 mt-8">
