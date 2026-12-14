@@ -44,6 +44,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const settings = await getSettings().catch(() => ({ retailerCompensation: false }));
   return (
     <html lang="sv" className={`${display.variable} ${body.variable} h-full`}>
+      <head>
+        {/* impact.com läser value, inte content, när sajten verifieras (Royal Designs program). */}
+        <meta name="impact-site-verification" {...{ value: "af73c115-84d8-42f3-869c-0ae4e157b3ea" }} />
+      </head>
       <body className="min-h-full flex flex-col antialiased">
         <JsonLd data={siteJsonLd} />
         <SiteShell retailerCompensation={settings.retailerCompensation}>{children}</SiteShell>
