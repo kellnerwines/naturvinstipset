@@ -5,7 +5,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { isAuthenticated } from "@/lib/auth";
 import { getPendingSignups, getSettings } from "@/lib/blob";
-import { newsletterConfig } from "@/lib/newsletter";
+import { listSubscribers, newsletterConfig, type Subscriber } from "@/lib/newsletter";
 import { weeklyNewsletter } from "@/lib/newsletterSend";
 
 export const dynamic = "force-dynamic";
@@ -18,6 +18,13 @@ export default async function NyhetsbrevAdminPage({ searchParams }: { searchPara
   const { msg } = await searchParams;
   const [{ log, fresh, content }, settings, pending] = await Promise.all([weeklyNewsletter(), getSettings(), getPendingSignups()]);
   const configured = !!newsletterConfig();
+  // Prenumeranterna finns bara hos Resend och hämtas därifrån vid varje sidvisning.
+  let subscribers: Subscriber[] = [];
+  let subscriberError = "";
+  if (configured) {
+    try { subscribers = await listSubscribers(); } catch (e) { subscriberError = (e as Error).message; }
+  }
+  const active = subscribers.filter((s) => !s.unsubscribed);
   const card = "border border-[var(--rule)] rounded-lg p-5";
   const btn = "text-sm px-3 py-1.5 rounded border border-[var(--rule)]";
   const primary = "text-sm px-3 py-1.5 rounded bg-[var(--green-dark)] text-white disabled:opacity-40";
@@ -69,6 +76,30 @@ export default async function NyhetsbrevAdminPage({ searchParams }: { searchPara
             <input type="hidden" name="on" value={settings.newsletterAuto ? "false" : "true"} />
             <button className={btn}>{settings.newsletterAuto ? "Stäng av" : "Slå på"}</button>
           </form>
+        </div>
+
+        <div className={card}>
+          <h2 className="font-bold mb-1">Prenumeranter: {active.length}</h2>
+          <p className="text-sm text-[var(--muted)] mb-3">
+            Bekräftade adresser i Resend-segmentet, nyast först.{" "}
+            {subscribers.length - active.length ? `${subscribers.length - active.length} har avslutat. ` : ""}
+            {pending.length ? `${pending.length} väntar på att bekräfta.` : ""}
+          </p>
+          {subscriberError ? <p className="text-sm bg-[var(--amber-light)] rounded p-3">Kunde inte hämta listan: {subscriberError}</p> : null}
+          {subscribers.length ? (
+            <table className="w-full text-sm">
+              <thead><tr><th className="text-left text-[11px] font-semibold tracking-[0.12em] uppercase text-[var(--muted)] pb-2">Mejl</th><th className="text-left text-[11px] font-semibold tracking-[0.12em] uppercase text-[var(--muted)] pb-2">Anmäld</th><th className="text-left text-[11px] font-semibold tracking-[0.12em] uppercase text-[var(--muted)] pb-2">Status</th></tr></thead>
+              <tbody>
+                {subscribers.map((s) => (
+                  <tr key={s.email} className="border-t border-[var(--rule)]">
+                    <td className="py-1.5">{s.email}</td>
+                    <td className="py-1.5">{/^\d{4}-/.test(s.createdAt) && s.createdAt.includes("T") ? when(s.createdAt) : s.createdAt}</td>
+                    <td className="py-1.5">{s.unsubscribed ? "Avslutad" : "Prenumererar"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ) : !subscriberError && configured ? <p className="text-sm text-[var(--muted)]">Inga prenumeranter än.</p> : null}
         </div>
 
         {log.length ? (

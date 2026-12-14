@@ -16,18 +16,43 @@ export function newsletterConfig() {
   return key && segment && from ? { key, segment, from } : null;
 }
 
-async function resend(path: string, body: unknown, method = "POST"): Promise<{ id?: string }> {
+async function resend<T = { id?: string }>(path: string, body: unknown, method = "POST"): Promise<T> {
   const cfg = newsletterConfig();
   if (!cfg) throw new Error("Resend är inte inställt (RESEND_API_KEY, RESEND_SEGMENT_ID, NEWSLETTER_FROM)");
   const res = await fetch(`https://api.resend.com${path}`, {
     method,
     headers: { Authorization: `Bearer ${cfg.key}`, "Content-Type": "application/json", "User-Agent": USER_AGENT },
-    body: JSON.stringify(body),
+    ...(method === "GET" ? { cache: "no-store" as const } : { body: JSON.stringify(body) }),
     signal: AbortSignal.timeout(20000),
   });
-  const json = (await res.json().catch(() => ({}))) as { id?: string; message?: string };
+  const json = (await res.json().catch(() => ({}))) as T & { message?: string };
   if (!res.ok) throw new Error(`Resend svarade ${res.status}: ${json.message ?? "okänt fel"}`);
   return json;
+}
+
+/** "2026-12-10 21:20:05.123+00" → ISO; okänt format lämnas som det är. */
+export function resendTime(s: string): string {
+  const d = new Date(s.replace(" ", "T").replace(/\+00$/, "Z"));
+  return Number.isNaN(d.getTime()) ? s : d.toISOString();
+}
+
+export type Subscriber ={ email: string; createdAt: string; unsubscribed: boolean };
+
+/** Alla kontakter i veckobrevets segment hos Resend, nyast först (högst 1 000). */
+export async function listSubscribers(): Promise<Subscriber[]> {
+  const { segment } = newsletterConfig()!;
+  type Page = { has_more: boolean; data: { id: string; email: string; created_at: string; unsubscribed: boolean }[] };
+  const out: Page["data"] = [];
+  for (let i = 0; i < 10; i++) {
+    const after = out.length ? `&after=${out[out.length - 1].id}` : "";
+    const page = await resend<Page>(`/segments/${segment}/contacts?limit=100${after}`, null, "GET");
+    out.push(...page.data);
+    if (!page.has_more) break;
+  }
+  // Resend skriver tiden som "2026-12-10 21:20:05.123+00"; den görs om till ISO.
+  return out
+    .map((c) => ({ email: c.email, createdAt: resendTime(c.created_at), unsubscribed: c.unsubscribed }))
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
 export const isEmail = (s: string) => s.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);

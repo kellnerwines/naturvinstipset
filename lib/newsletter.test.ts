@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Wine } from "./blob";
-import { isEmail, newSinceLast, newsletterContent, UNSUBSCRIBE } from "./newsletter";
+import { isEmail, newSinceLast, newsletterContent, resendTime, UNSUBSCRIBE } from "./newsletter";
 
 const wine = (id: string, extra: Partial<Wine> = {}): Wine => ({
   id, slug: id, name: `Vin ${id}`, producer: "Producent & Co", country: "Frankrike", wineType: "Rött", description: "", price: "199",
@@ -29,6 +29,13 @@ describe("newSinceLast", () => {
     const upcoming = [{ date: "2026-12-18", wines: [wine("a"), wine("b")] }];
     expect(newSinceLast(upcoming, ["a"]).map((w) => w.id)).toEqual(["b"]);
     expect(newSinceLast(upcoming).length).toBe(2);
+  });
+});
+
+describe("resendTime", () => {
+  it("gör om Resends tidsformat till ISO och lämnar okänt format orört", () => {
+    expect(resendTime("2026-12-10 21:20:05.123+00")).toBe("2026-12-10T21:20:05.123Z");
+    expect(resendTime("igår")).toBe("igår");
   });
 });
 
