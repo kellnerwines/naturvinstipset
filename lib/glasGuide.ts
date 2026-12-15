@@ -1,22 +1,21 @@
-// Glas och vinsaker: produkter som säljs hos butiker med affiliateprogram
-// (Nordic Nest och KitchenTime på Adtraction, Royal Design på impact.com), utvalda av oss som
-// det vi rekommenderar. Namn, storlek och
+// Glas och vinsaker: produkter som säljs hos butiker där vi har ett affiliateprogram
+// (Nordic Nest och KitchenTime på Adtraction), utvalda av oss som det vi
+// rekommenderar. Butiker utan program tas inte med. Namn, storlek och
 // pris är butikens egna, lästa på produktsidan. Bilderna är butikens och
 // visas med butiken som källa. Omdömen (note) skriver vi själva; tomt fält
 // visas inte.
 
-export type GlassShop = "Nordic Nest" | "KitchenTime" | "Royal Design";
+export type GlassShop = "Nordic Nest" | "KitchenTime";
 
 /** Spårningslänkar från Adtraction (kanal Naturvinstipset); produktsidan läggs på som url=. */
-const ADTRACTION: Partial<Record<GlassShop, string>> = {
+const ADTRACTION: Record<GlassShop, string> = {
   "Nordic Nest": "https://to.nordicnest.se/t/t?a=1719022793&as=2143030638&t=2&tk=1",
   KitchenTime: "https://in.kitchentime.se/t/t?a=1871508225&as=2143030638&t=2&tk=1",
 };
 
-/** Länken ut till butiken: via Adtraction när butiken har ett program där, annars direkt. */
+/** Länken ut till butiken, via Adtraction. Guiden tar bara med butiker där vi har ett program. */
 export function affiliateUrl(shop: GlassShop, url: string): string {
-  const base = ADTRACTION[shop];
-  return base ? `${base}&url=${encodeURIComponent(url)}` : url;
+  return `${ADTRACTION[shop]}&url=${encodeURIComponent(url)}`;
 }
 
 export type GlassProduct = {
@@ -70,7 +69,6 @@ export const GLASS_SECTIONS: GlassSection[] = [
       { brand: "Riedel", name: "Veloce champagneglas", size: "2-pack, 32,7 cl", priceSek: 595, shop: "Nordic Nest", url: `${NN}/varumarken/riedel/riedel-veloce-champagneglas-2pack/?variantId=571585-01`, image: nnImg("riedel-riedel-veloce-champagneglas-2-pack-327-cl/571585-01_1_ProductImageMain-283cf8dc01.jpeg") },
       { brand: "Spiegelau", name: "Definition champagneglas", size: "4-pack, 25 cl", priceSek: 899, shop: "Nordic Nest", url: `${NN}/varumarken/spiegelau/definition-champagneglas-25-cl-4pack/?variantId=642624-01`, image: nnImg("spiegelau-definition-champagneglas-25-cl-4-pack-klar/642624-01_1_ProductImageMain-d56f52b5f3.png") },
       { brand: "Spiegelau", name: "Authentis champagneglas", size: "4-pack, 27 cl", priceSek: 349, shop: "KitchenTime", url: `${KT}/varumarken/spiegelau/authentis-champangeglas-27cl-4-pack/?variantId=33754-01`, image: ktImg("spiegelau-authentis-champagneglas-27-cl-4-pack-klar/33754-01-01-579a3f3e7d.jpg") },
-      { brand: "Chef & Sommelier", name: "Open Up champagneglas", size: "6-pack, 20 cl", priceSek: 799, shop: "Royal Design", url: "https://royaldesign.se/open-up-champagneglas-20-cl?p=334245", image: "https://media.royaldesign.se/1/chefsommelier-open-up-champagneglas-20-cl-6-pack-9" },
     ],
   },
   {

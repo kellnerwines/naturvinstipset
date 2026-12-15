@@ -52,7 +52,7 @@ export default function GlasOchVinsakerPage() {
         Det här är glasen och tillbehören vi rekommenderar: vinglas, glas till bubbel, karaffer, korkskruvar, vinkylare och sånt som håller en öppnad flaska fräsch några dagar till. Vi har plockat ut dem bland det som finns i svenska webbutiker, och allt går att beställa hem.
       </p>
       <p className="text-sm text-black/70 max-w-2xl mt-3">
-        <strong>Reklamlänkar:</strong> köper du något via länkarna till Nordic Nest eller KitchenTime får vi en liten provision. Du betalar samma pris, och vi väljer produkterna själva.
+        <strong>Reklamlänkar:</strong> köper du något via länkarna till Nordic Nest och KitchenTime får vi en liten provision. Du betalar samma pris, och vi väljer produkterna själva.
       </p>
 
       <nav aria-label="Avsnitt" className="flex flex-wrap gap-2 mt-8">
@@ -74,7 +74,7 @@ export default function GlasOchVinsakerPage() {
       ))}
 
       <p className="text-sm text-[var(--muted)] mt-16 max-w-2xl">
-        Priserna är butikernas och lästes {checked}. De ändras ofta, så kolla priset hos butiken. Bilderna kommer från butikerna. Länkarna till Nordic Nest och KitchenTime är reklamlänkar via Adtraction och ger oss provision på köp. Övriga länkar ger ingen ersättning.
+        Priserna är butikernas och lästes {checked}. De ändras ofta, så kolla priset hos butiken. Bilderna kommer från butikerna. Alla länkar på sidan är reklamlänkar via Adtraction och ger oss provision på köp.
       </p>
     </div>
   );
