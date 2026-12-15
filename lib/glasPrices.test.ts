@@ -1,0 +1,58 @@
+import { describe, expect, it } from "vitest";
+import { discountPct, parseOffer, pickBest, productKey, withPrices } from "./glasPrices";
+import type { GlassSection } from "./glasGuide";
+
+const page = (offers: unknown, sku = "609355-01", campaign = false) =>
+  `<html><script type="application/ld+json">${JSON.stringify([{ "@type": "Product", sku, offers }])}</script>` +
+  `<div data-test-id="pdp-price-area"><span data-test-id="${campaign ? "price-red-color" : "price-current"}">x</span></div></html>`;
+const struck = [{ availability: "https://schema.org/InStock", priceSpecification: [
+  { "@type": "UnitPriceSpecification", price: "426.00" },
+  { "@type": "UnitPriceSpecification", price: "579.00", priceType: "https://schema.org/StrikethroughPrice" },
+] }];
+
+describe("parseOffer", () => {
+  it("vid kampanj (rött pris) är det överstrukna priset butikens tidigare pris", () => {
+    expect(parseOffer(page(struck, "609355-01", true), "609355-01")).toEqual({ priceSek: 426, listPriceSek: 579, inStock: true });
+  });
+  it("utan kampanj är det överstrukna priset bara rekommenderat pris och ingen rea", () => {
+    expect(parseOffer(page(struck), "609355-01")).toEqual({ priceSek: 426, inStock: true });
+  });
+  it("utan överstruket pris blir det ingen rea", () => {
+    const html = page([{ availability: "https://schema.org/BackOrder", priceSpecification: [{ price: "579.00" }] }]);
+    expect(parseOffer(html, "609355-01")).toEqual({ priceSek: 579, inStock: true });
+  });
+  it("hoppar över andra varianter och slutsålt markeras", () => {
+    expect(parseOffer(page([{ price: "100" }], "1-01"), "609355-01")).toBeNull();
+    expect(parseOffer(page([{ price: "100", availability: "https://schema.org/OutOfStock" }]), "609355-01")?.inStock).toBe(false);
+  });
+});
+
+describe("pickBest", () => {
+  it("lägsta pris vinner, lika pris går till KitchenTime", () => {
+    expect(pickBest({ "Nordic Nest": { priceSek: 170, inStock: true }, KitchenTime: { priceSek: 259, inStock: true } })?.shop).toBe("Nordic Nest");
+    expect(pickBest({ "Nordic Nest": { priceSek: 250, inStock: true }, KitchenTime: { priceSek: 250, inStock: true } })?.shop).toBe("KitchenTime");
+  });
+  it("en butik med varan i lager går före en billigare som är slut", () => {
+    expect(pickBest({ "Nordic Nest": { priceSek: 300, inStock: true }, KitchenTime: { priceSek: 200, inStock: false } })?.shop).toBe("Nordic Nest");
+    expect(pickBest({ "Nordic Nest": null, KitchenTime: null })).toBeNull();
+  });
+});
+
+describe("withPrices", () => {
+  const sections: GlassSection[] = [{ id: "k", title: "K", intro: "", products: [{
+    brand: "Riedel", name: "Karaff", priceSek: 375, shop: "Nordic Nest",
+    url: "https://www.nordicnest.se/varumarken/riedel/karaff-cabernet/?variantId=609355-01",
+    image: "https://www.nordicnest.se/assets/blobs/x.jpeg?preset=medium",
+  }] }];
+  it("byter butik, adress, bild och pris enligt kollen", () => {
+    const key = productKey(sections[0].products[0].url);
+    const p = withPrices(sections, { checkedAt: "2026-12-15T04:40:00Z", prices: { [key]: { shop: "KitchenTime", priceSek: 426, listPriceSek: 579, inStock: true } } })[0].products[0];
+    expect(p).toMatchObject({ shop: "KitchenTime", priceSek: 426, listPriceSek: 579,
+      url: "https://www.kitchentime.se/varumarken/riedel/karaff-cabernet/?variantId=609355-01",
+      image: "https://www.kitchentime.se/assets/blobs/x.jpeg?preset=medium" });
+    expect(discountPct(p)).toBe(26);
+  });
+  it("utan koll används filens uppgifter", () => {
+    expect(withPrices(sections, null)).toBe(sections);
+  });
+});
