@@ -73,7 +73,7 @@ Varje sida listar vinerna i lager just nu, rankade efter betyg, med pris och sä
 [Naturvinsbarer i Sverige](${SITE}/naturvinsbarer): ${bars.length} ställen i ${CITIES.filter((c) => bars.some((b) => b.city === c)).join(", ")}, med adress, karta, webbplats och Instagram.
 
 ## Glas och vinsaker
-[Glas och vinsaker](${SITE}/glas-och-vinsaker): vinglas, glas till bubbel, karaffer, korkskruvar och sätt att spara öppnat vin, med pris och länk till svenska webbutiker.
+[Glas och vinsaker](${SITE}/glas-och-vinsaker): vinglas, glas till bubbel, karaffer, korkskruvar, vinkylare och sätt att spara öppnat vin, med pris och länk till svenska webbutiker.
 
 ## Data per vin
 Varje vin har en egen sida under ${SITE}/viner/ med producent (länkad till producentsidan), land, region, druva, vintyp, årgång, alkoholhalt (enligt Systembolaget, när vinet finns där), pris i SEK, datum då pris och lager senast kontrollerades, Systembolagets artikelnummer (när vinet finns där), säljställen med lagerstatus, smakprofil 1–5 för syra, fyllighet, strävhet och funk, smaktaggar, matkategorier och betyg. Sidan har strukturerad data (schema.org Product med Offer per säljställe och Review). Okända uppgifter lämnas tomma.
