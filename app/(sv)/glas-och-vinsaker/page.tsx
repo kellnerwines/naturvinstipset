@@ -3,7 +3,7 @@ import Image from "next/image";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import { outboundUrl } from "@/lib/clicks/util";
-import { GLASS_SECTIONS, PRICES_CHECKED, type GlassProduct } from "@/lib/glasGuide";
+import { affiliateUrl, GLASS_SECTIONS, PRICES_CHECKED, type GlassProduct } from "@/lib/glasGuide";
 
 const TITLE = "Vinglas, karaffer och vinsaker vi rekommenderar";
 const DESCRIPTION =
@@ -20,10 +20,10 @@ const kr = (n: number) => `${n.toLocaleString("sv-SE")} kr`;
 const checked = new Date(PRICES_CHECKED).toLocaleDateString("sv-SE", { day: "numeric", month: "long", year: "numeric" });
 
 function ProductCard({ p }: { p: GlassProduct }) {
-  const href = outboundUrl(p.url, p.shop, "glas-och-vinsaker");
+  const href = affiliateUrl(p.shop, outboundUrl(p.url, p.shop, "glas-och-vinsaker"));
   return (
     <article className="border-[3px] border-[var(--ink)] bg-[var(--paper)] flex flex-col">
-      <a href={href} target="_blank" rel="noopener nofollow" className="block relative aspect-square bg-white border-b-[3px] border-[var(--ink)]" aria-label={`${p.brand} ${p.name} hos ${p.shop}`}>
+      <a href={href} target="_blank" rel="noopener nofollow sponsored" className="block relative aspect-square bg-white border-b-[3px] border-[var(--ink)]" aria-label={`${p.brand} ${p.name} hos ${p.shop}`}>
         <Image src={p.image} alt={`${p.brand} ${p.name}`} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 260px" className="object-contain p-4" title={`Bild: ${p.shop}`} />
       </a>
       <div className="p-4 flex flex-col flex-1">
@@ -33,7 +33,7 @@ function ProductCard({ p }: { p: GlassProduct }) {
         {p.note ? <p className="text-[15px] leading-relaxed mt-3">{p.note}</p> : null}
         <div className="mt-auto pt-4 flex items-end justify-between gap-3">
           <p className="font-bold">{kr(p.priceSek)}</p>
-          <a href={href} target="_blank" rel="noopener nofollow" className="text-sm font-semibold underline underline-offset-4 decoration-[var(--rule)] hover:decoration-[var(--fg)]">
+          <a href={href} target="_blank" rel="noopener nofollow sponsored" className="text-sm font-semibold underline underline-offset-4 decoration-[var(--rule)] hover:decoration-[var(--fg)]">
             {p.shop} →
           </a>
         </div>
@@ -50,6 +50,9 @@ export default function GlasOchVinsakerPage() {
       <h1 className="text-5xl md:text-7xl mb-6">Glas och vinsaker</h1>
       <p className="text-lg text-black/70 leading-relaxed max-w-2xl">
         Det här är glasen och tillbehören vi rekommenderar: vinglas, glas till bubbel, karaffer, korkskruvar och sånt som håller en öppnad flaska fräsch några dagar till. Vi har plockat ut dem bland det som finns i svenska webbutiker, och allt går att beställa hem.
+      </p>
+      <p className="text-sm text-black/70 max-w-2xl mt-3">
+        <strong>Reklamlänkar:</strong> köper du något via länkarna till Nordic Nest får vi en liten provision. Du betalar samma pris, och vi väljer produkterna själva.
       </p>
 
       <nav aria-label="Avsnitt" className="flex flex-wrap gap-2 mt-8">
@@ -71,7 +74,7 @@ export default function GlasOchVinsakerPage() {
       ))}
 
       <p className="text-sm text-[var(--muted)] mt-16 max-w-2xl">
-        Priserna är butikernas och lästes {checked}. De ändras ofta, så kolla priset hos butiken. Bilderna kommer från butikerna. Vi får ingen ersättning för länkarna på den här sidan.
+        Priserna är butikernas och lästes {checked}. De ändras ofta, så kolla priset hos butiken. Bilderna kommer från butikerna. Länkarna till Nordic Nest är reklamlänkar via Adtraction och ger oss provision på köp. Övriga länkar ger ingen ersättning.
       </p>
     </div>
   );
