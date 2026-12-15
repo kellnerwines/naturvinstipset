@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getWines, getRatings, combinedRating, getSettings, hasEditorialRating, getBlogs, isPostLive } from "@/lib/blob";
+import { getWines, getRatings, combinedRating, getSettings, hasEditorialRating, getBlogs, isPostLive, getGlassPrices } from "@/lib/blob";
+import ServeWith from "@/components/ServeWith";
 import { StarDisplay } from "@/components/Stars";
 import RatingForm from "@/components/RatingForm";
 import LikeButton from "@/components/LikeButton";
@@ -113,7 +114,7 @@ const typeField: Record<string, string> = {
 
 export default async function WinePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [wines, ratings, settings, blogs] = await Promise.all([getWines(), getRatings(), getSettings(), getBlogs()]);
+  const [wines, ratings, settings, blogs, glassPrices] = await Promise.all([getWines(), getRatings(), getSettings(), getBlogs(), getGlassPrices().catch(() => null)]);
   const wine = wines.find((w) => w.slug === slug && hasWinePage(w));
   if (!wine) notFound();
   const reviews = blogs.filter((b) => reviewOf(b) === wine.slug && isPostLive(b));
@@ -366,6 +367,8 @@ export default async function WinePage({ params }: { params: Promise<{ slug: str
           <p className="text-[17px] leading-relaxed whitespace-pre-line">{wine.longDescription}</p>
         )}
       </div>
+
+      <ServeWith wine={wine} prices={glassPrices} />
 
       {/* Rating section */}
       <div className="border-t-[3px] border-[var(--ink)] pt-12">
