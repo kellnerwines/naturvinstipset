@@ -1,11 +1,23 @@
 // Glas och vinsaker: produkter som säljs hos butiker med affiliateprogram
-// (Nordic Nest på Adtraction, Royal Design på impact.com), utvalda av oss som
+// (Nordic Nest och KitchenTime på Adtraction, Royal Design på impact.com), utvalda av oss som
 // det vi rekommenderar. Namn, storlek och
 // pris är butikens egna, lästa på produktsidan. Bilderna är butikens och
 // visas med butiken som källa. Omdömen (note) skriver vi själva; tomt fält
 // visas inte.
 
-export type GlassShop = "Nordic Nest" | "Royal Design";
+export type GlassShop = "Nordic Nest" | "KitchenTime" | "Royal Design";
+
+/** Spårningslänkar från Adtraction (kanal Naturvinstipset); produktsidan läggs på som url=. */
+const ADTRACTION: Partial<Record<GlassShop, string>> = {
+  "Nordic Nest": "https://to.nordicnest.se/t/t?a=1719022793&as=2143030638&t=2&tk=1",
+  KitchenTime: "https://in.kitchentime.se/t/t?a=1871508225&as=2143030638&t=2&tk=1",
+};
+
+/** Länken ut till butiken: via Adtraction när butiken har ett program där, annars direkt. */
+export function affiliateUrl(shop: GlassShop, url: string): string {
+  const base = ADTRACTION[shop];
+  return base ? `${base}&url=${encodeURIComponent(url)}` : url;
+}
 
 export type GlassProduct = {
   name: string;
