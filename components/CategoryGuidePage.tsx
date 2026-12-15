@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { publisherRef } from "@/lib/seo";
-import { getWines, getRatings, combinedRating } from "@/lib/blob";
+import { getWines, getRatings, combinedRating, getGlassPrices } from "@/lib/blob";
+import ServeWith from "@/components/ServeWith";
 import { guideOrder, isRated } from "@/lib/guideOrder";
 import GuideWineList from "@/components/GuideWineList";
 import GuideSeo, { type GuideNouns } from "@/components/GuideSeo";
@@ -35,7 +36,7 @@ export default async function CategoryGuidePage({
   crumb,
   faq = [],
 }: Props) {
-  const [wines, ratings] = await Promise.all([getWines(), getRatings()]);
+  const [wines, ratings, glassPrices] = await Promise.all([getWines(), getRatings(), getGlassPrices().catch(() => null)]);
 
   const filtered = guideOrder(wines.filter((w) => w.published && wineTypes.includes(w.wineType)), ratings);
 
@@ -88,6 +89,10 @@ export default async function CategoryGuidePage({
           {filtered.length} {filtered.length === 1 ? nounSingular : nounPlural} på listan
         </p>
         <GuideWineList wines={filtered} ratings={ratings} />
+
+        <div className="mt-14">
+          <ServeWith wine={{ wineType: wineTypes[0] }} prices={glassPrices} />
+        </div>
 
         <GuideSeo name={title} path={path} crumbs={[{ name: crumb, path }]} wines={filtered} nouns={faqNouns} ratings={ratings} extraFaq={faq} />
 
