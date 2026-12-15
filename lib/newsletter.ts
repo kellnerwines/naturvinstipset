@@ -92,8 +92,8 @@ function wineCell(w: Wine): string {
   const url = `${SITE}/viner/${w.slug}`;
   const img = w.primaryImageUrl ? `<img src="${esc(abs(w.primaryImageUrl))}" alt="" width="90" style="display:block;max-height:180px;width:auto;margin:0 auto 12px">` : "";
   const sb = w.systembolagetUrl ? `<p style="margin:0;font-size:14px"><a href="${esc(w.systembolagetUrl)}" style="color:#6b6b6b">Till Systembolaget</a></p>` : "";
-  return `<td valign="top" width="50%" style="padding:10px">
-  <div style="border:3px solid #1d2a6b;background:#ffffff;padding:16px;text-align:center">
+  // Ramen sitter på själva cellen, så att rutorna i samma rad blir lika höga i alla mejlprogram.
+  return `<td valign="top" width="50%" style="border:3px solid #1d2a6b;background:#ffffff;padding:16px;text-align:center">
     <a href="${url}">${img}</a>
     <p style="margin:0;font-size:12px;color:#6b6b6b;text-transform:uppercase;letter-spacing:.08em">${esc(w.wineType)}</p>
     <p style="margin:4px 0 0;font-size:18px;font-weight:900;text-transform:uppercase;color:#1d2a6b"><a href="${url}" style="color:#1d2a6b;text-decoration:none">${esc(w.name)}</a></p>
@@ -102,7 +102,7 @@ function wineCell(w: Wine): string {
     ${w.description ? `<p style="margin:0 0 12px;font-size:14px;line-height:1.45;color:#333;text-align:left">${esc(w.description)}</p>` : ""}
     <p style="margin:0 0 8px;font-size:14px"><a href="${url}" style="color:#1d2a6b;font-weight:bold">Läs mer om vinet och producenten →</a></p>
     ${sb}
-  </div></td>`;
+  </td>`;
 }
 
 /** Veckobrevet: kommande släpp per säljdag, i samma stil som /tillfalliga-slapp. */
@@ -115,7 +115,7 @@ export function newsletterContent(upcoming: Release[]): { subject: string; html:
     const day = releaseDay(r.date);
     return `<h2 style="font-size:26px;text-transform:uppercase;color:#1d2a6b;margin:32px 10px 4px">${day[0].toUpperCase() + day.slice(1)}</h2>
 <p style="margin:0 10px 8px;color:#6b6b6b;font-size:14px">${r.wines.length} naturvin${r.wines.length !== 1 ? "er" : ""} · säljstart kl 10</p>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows.join("")}</table>`;
+<table role="presentation" width="100%" cellpadding="0" cellspacing="12" style="border-collapse:separate;border-spacing:12px;table-layout:fixed">${rows.join("")}</table>`;
   }).join("");
   const html = `<!doctype html><html lang="sv"><body style="margin:0;background:#f3efe6;font-family:Helvetica,Arial,sans-serif;color:#1a1a1a">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">
