@@ -23,7 +23,7 @@ function ProductCard({ p }: { p: GlassProduct }) {
   const href = affiliateUrl(p.shop, outboundUrl(p.url, p.shop, "glas-och-vinsaker"));
   return (
     <article className="border-[3px] border-[var(--ink)] bg-[var(--paper)] flex flex-col">
-      <a href={href} target="_blank" rel="noopener nofollow sponsored" className="block relative aspect-square bg-white border-b-[3px] border-[var(--ink)]" aria-label={`${p.brand} ${p.name} hos ${p.shop}`}>
+      <a href={href} target="_blank" rel="noopener nofollow sponsored" className="block relative aspect-square bg-[#ffffff] border-b-[3px] border-[var(--ink)]" aria-label={`${p.brand} ${p.name} hos ${p.shop}`}>
         <Image src={p.image} alt={`${p.brand} ${p.name}`} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 260px" className="object-contain p-4" title={`Bild: ${p.shop}`} />
       </a>
       <div className="p-4 flex flex-col flex-1">
