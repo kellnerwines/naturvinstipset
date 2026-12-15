@@ -242,6 +242,11 @@ export const savePendingSignups = (d: PendingSignup[]) => writeJson(PENDING_KEY,
 export const getNewsletterLog   = () => readJson<NewsletterSend>(NEWSLETTER_LOG_KEY);
 export const saveNewsletterLog  = (d: NewsletterSend[]) => writeJson(NEWSLETTER_LOG_KEY, d);
 
+// Daglig priskoll för Glas och vinsaker (lib/glasPrices.ts): en rad med senaste kollen.
+const GLASS_PRICES_KEY = "naturvin/glass-prices.json";
+export const getGlassPrices  = async () => (await readJson<import("./glasPrices").GlassPriceCheck>(GLASS_PRICES_KEY))[0] ?? null;
+export const saveGlassPrices = (d: import("./glasPrices").GlassPriceCheck) => writeJson(GLASS_PRICES_KEY, [d]);
+
 const SYNC_LOG_KEY = "naturvin/sync-log.json";
 export const getSyncLog  = <T,>() => readJson<T>(SYNC_LOG_KEY);
 export const saveSyncLog = <T,>(d: T[]) => writeJson(SYNC_LOG_KEY, d);

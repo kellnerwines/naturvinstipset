@@ -24,6 +24,8 @@ export type GlassProduct = {
   /** Storlek eller antal som butiken anger, t.ex. "2-pack, 76,8 cl". */
   size?: string;
   priceSek: number;
+  /** Butikens överstrukna pris när varan är på rea; sätts av priskollen (lib/glasPrices.ts). */
+  listPriceSek?: number;
   shop: GlassShop;
   url: string;
   image: string;
@@ -33,7 +35,7 @@ export type GlassProduct = {
 
 export type GlassSection = { id: string; title: string; intro: string; products: GlassProduct[] };
 
-/** Datum då priserna lästes hos butikerna. */
+/** Datum då priserna i den här filen lästes; den dagliga priskollen ersätter dem. */
 export const PRICES_CHECKED = "2026-12-15";
 
 const NN = "https://www.nordicnest.se";
