@@ -93,11 +93,11 @@ export default async function GlasOchVinsakerPage() {
       <p className="inline-block bg-[var(--accent)] text-[var(--fg)] border-2 border-[var(--ink)] text-sm font-bold px-2 py-0.5 mb-4">Guide</p>
       <h1 className="text-5xl md:text-7xl mb-6">Vinglas och vinsaker till naturvin</h1>
       <p className="text-lg text-black/70 leading-relaxed max-w-2xl">
-        Det här är glasen och tillbehören vi rekommenderar: vinglas, glas till bubbel, karaffer, korkskruvar, vinkylare och sånt som håller en öppnad flaska fräsch några dagar till. Vi har plockat ut dem bland det som finns i svenska webbutiker, och allt går att beställa hem.
+        Det här är glasen och tillbehören vi rekommenderar: vinglas, glas till bubbel, karaffer, korkskruvar, vinkylare, vinkylskåp och sånt som håller en öppnad flaska fräsch några dagar till. Vi har plockat ut dem bland det som finns i svenska webbutiker, och allt går att beställa hem.
       </p>
       {/* Märkningen följer Adtractions villkor för Nordic Nest och KitchenTime: högst upp, med annonsörernas namn. */}
       <p className="text-sm text-black/70 max-w-2xl mt-3">
-        <strong>Sidan innehåller reklam genom annonslänkar för Nordic Nest och KitchenTime.</strong> Köper du något via länkarna får vi en liten provision. Du betalar samma pris, och vi väljer produkterna själva.
+        <strong>Sidan innehåller reklam genom annonslänkar för Nordic Nest, KitchenTime och Vinkylen.</strong> Köper du något via länkarna får vi en liten provision. Du betalar samma pris, och vi väljer produkterna själva.
       </p>
 
       <nav aria-label="Avsnitt" className="flex flex-wrap gap-2 mt-8">

@@ -1,16 +1,17 @@
 // Glas och vinsaker: produkter som säljs hos butiker där vi har ett affiliateprogram
-// (Nordic Nest och KitchenTime på Adtraction), utvalda av oss som det vi
+// (Nordic Nest, KitchenTime och Vinkylen på Adtraction), utvalda av oss som det vi
 // rekommenderar. Butiker utan program tas inte med. Namn, storlek och
 // pris är butikens egna, lästa på produktsidan. Bilderna är butikens och
 // visas med butiken som källa. Omdömen (note) skriver vi själva; tomt fält
 // visas inte.
 
-export type GlassShop = "Nordic Nest" | "KitchenTime";
+export type GlassShop = "Nordic Nest" | "KitchenTime" | "Vinkylen";
 
 /** Spårningslänkar från Adtraction (kanal Naturvinstipset); produktsidan läggs på som url=. */
 const ADTRACTION: Record<GlassShop, string> = {
   "Nordic Nest": "https://to.nordicnest.se/t/t?a=1719022793&as=2143030638&t=2&tk=1",
   KitchenTime: "https://in.kitchentime.se/t/t?a=1871508225&as=2143030638&t=2&tk=1",
+  Vinkylen: "https://at.vinkylen.se/t/t?a=1954032952&as=2143030638&t=2&tk=1",
 };
 
 /** Länken ut till butiken, via Adtraction. Guiden tar bara med butiker där vi har ett program. */
@@ -44,6 +45,7 @@ const nnImg = (path: string) => `${NN}/assets/blobs/${path}?preset=medium`;
 // Vi länkar till den butik som har lägst pris; vid lika pris KitchenTime, som har lägre frakt.
 const KT = "https://www.kitchentime.se";
 const ktImg = (path: string) => `${KT}/assets/blobs/${path}?preset=medium`;
+const VK = "https://www.vinkylen.se";
 
 export const GLASS_SECTIONS: GlassSection[] = [
   {
@@ -109,6 +111,17 @@ export const GLASS_SECTIONS: GlassSection[] = [
       { brand: "Vacuvin", name: "Active vinkylare", size: "21 cm", priceSek: 165, shop: "KitchenTime", url: `${KT}/varumarken/vacuvin/vacuvin-active-vinkylare-21-cm/?variantId=628374-01`, image: ktImg("vacuvin-vacuvin-active-vinkylare-21-cm-silver/628374-01_1_ProductImageMain-d0fd7f29d9.png") },
       { brand: "HAY", name: "Essential Steel vinkylare", size: "19,5 x Ø12 cm", priceSek: 439, shop: "KitchenTime", url: `${KT}/varumarken/hay/essential-steel-vinkylare/?variantId=664260-01`, image: ktImg("hay-essential-steel-vinkylare-rostfritt-stal-195x12-cm/664260-01_01_ProductImageMain-7e56ded99c.png") },
       { brand: "Georg Jensen", name: "Bernadotte vinkylare", size: "Ø11,6 x 21,8 cm", priceSek: 1099, shop: "KitchenTime", url: `${KT}/varumarken/georg-jensen/bernadotte-vinkylare-o116x218-cm/?variantId=648798-01`, image: ktImg("georg-jensen-bernadotte-vinkylare-116x218-cm-rostfritt-stal/648798-01_1_ProductImageMain-6ec23b6d9a.png") },
+    ],
+  },
+  {
+    id: "vinkylskap",
+    title: "Vinkylskåp",
+    intro: "För dig som har fler flaskor hemma än kylskåpet rymmer. Med två zoner kan vitt och bubbel ligga kallare än rött.",
+    products: [
+      { brand: "Cavin", name: "Tundra Collection 18", size: "18 flaskor", priceSek: 2575, shop: "Vinkylen", url: `${VK}/p/fristaende-vinkyl-tundra-collection-18-black?v=13679`, image: "https://media.crystallize.com/lsbolagen-prod/26/4/27/0343fb84/13679-1.png" },
+      { brand: "Cavin", name: "Northern Collection 15", size: "15 flaskor, 12–18 °C", priceSek: 3215, shop: "Vinkylen", url: `${VK}/p/fristaende-termoelektrisk-vinkyl-northern-collection-15-black?v=8998`, image: "https://media.crystallize.com/lsbolagen-prod/26/7/19/f54e5262/nc-2-side-closed-ne-kopiera-2.png" },
+      { brand: "Cavin", name: "Northern Collection 28", size: "28 flaskor, två zoner", priceSek: 5435, shop: "Vinkylen", url: `${VK}/p/fristaende-vinkyl-northern-collection-28-black?v=13443`, image: "https://media.crystallize.com/lsbolagen-prod/26/4/22/e8664218/13443-1.png" },
+      { brand: "Cavin", name: "Polar Collection 49", size: "upp till 45 flaskor", priceSek: 6995, shop: "Vinkylen", url: `${VK}/p/fristaende-vinkyl-polar-collection-49?v=13433`, image: "https://media.crystallize.com/lsbolagen-prod/26/4/27/4756492e/13433-1.png" },
     ],
   },
   {

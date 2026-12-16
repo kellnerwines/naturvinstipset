@@ -1,6 +1,7 @@
 // Daglig priskoll för Glas och vinsaker (lib/glasGuide.ts). Nordic Nest och KitchenTime hör
-// till samma koncern och har samma adresser, så varje produkt slås upp hos båda. Lägsta pris
-// vinner; vid lika pris KitchenTime, som har lägre frakt.
+// till samma koncern och har samma adresser, så deras produkter slås upp hos båda. Lägsta pris
+// vinner; vid lika pris KitchenTime, som har lägre frakt. Övriga butiker (Vinkylen) har egna
+// adresser, och deras produkter kollas bara hos butiken själv.
 //
 // Rea: butikerna stryker nästan alltid över leverantörens rekommenderade pris ("Rek. pris ...
 // är inte vårt tidigare pris"), och det är ingen rea. Bara när butiken själv visar priset i rött
@@ -12,7 +13,11 @@ import type { GlassProduct, GlassSection, GlassShop } from "./glasGuide";
 export const SHOP_ORIGIN: Record<GlassShop, string> = {
   "Nordic Nest": "https://www.nordicnest.se",
   KitchenTime: "https://www.kitchentime.se",
+  Vinkylen: "https://www.vinkylen.se",
 };
+/** Butiker med samma adresser och bilder, där samma produkt kan jämföras. */
+const SISTER_SHOPS: GlassShop[] = ["Nordic Nest", "KitchenTime"];
+const shopsFor = (shop: GlassShop) => (SISTER_SHOPS.includes(shop) ? SISTER_SHOPS : [shop]);
 
 export type ShopOffer = { priceSek: number; listPriceSek?: number; inStock: boolean };
 export type GlassPrice = ShopOffer & { shop: GlassShop };
@@ -39,7 +44,7 @@ export function parseOffer(html: string, variantId: string): ShopOffer | null {
     let data: unknown;
     try { data = JSON.parse(m[1]); } catch { continue; }
     for (const p of (Array.isArray(data) ? data : [data]) as Record<string, unknown>[]) {
-      if (p?.["@type"] !== "Product" || (p.sku && p.sku !== variantId)) continue;
+      if (p?.["@type"] !== "Product" || (variantId && p.sku && String(p.sku) !== variantId)) continue;
       const offers = ([] as Record<string, unknown>[]).concat((p.offers as Record<string, unknown>[]) ?? []);
       const o = offers[0];
       if (!o) continue;
@@ -78,6 +83,7 @@ export function withPrices(sections: GlassSection[], check: GlassPriceCheck | nu
     products: s.products.map((p): GlassProduct => {
       const hit = check.prices[productKey(p.url)];
       if (!hit) return p;
+      if (hit.shop === p.shop) return { ...p, priceSek: hit.priceSek, listPriceSek: hit.listPriceSek };
       const origin = SHOP_ORIGIN[hit.shop];
       const swap = (u: string) => origin + u.slice(new URL(u).origin.length);
       return { ...p, shop: hit.shop, priceSek: hit.priceSek, listPriceSek: hit.listPriceSek, url: swap(p.url), image: swap(p.image) };
@@ -89,16 +95,18 @@ export function withPrices(sections: GlassSection[], check: GlassPriceCheck | nu
 export const discountPct = (p: GlassProduct) =>
   p.listPriceSek && p.listPriceSek > p.priceSek ? Math.floor((1 - p.priceSek / p.listPriceSek) * 100) : 0;
 
-/** Slår upp alla produkter hos båda butikerna, fyra åt gången. */
+/** Slår upp alla produkter, fyra åt gången. */
 export async function checkGlassPrices(products: GlassProduct[], fetchHtml: (url: string) => Promise<string | null>, now = new Date()): Promise<{ check: GlassPriceCheck; missing: string[] }> {
   const prices: Record<string, GlassPrice> = {};
   const missing: string[] = [];
-  const queue = [...new Set(products.map((p) => productKey(p.url)))];
+  const queue = [...new Map(products.map((p) => [productKey(p.url), p.shop] as const))];
   const worker = async () => {
-    for (let key = queue.shift(); key; key = queue.shift()) {
-      const variant = new URLSearchParams(key.split("?")[1] ?? "").get("variantId") ?? "";
+    for (let item = queue.shift(); item; item = queue.shift()) {
+      const [key, own] = item;
+      const params = new URLSearchParams(key.split("?")[1] ?? "");
+      const variant = params.get("variantId") ?? params.get("v") ?? "";
       const offers: Partial<Record<GlassShop, ShopOffer | null>> = {};
-      for (const shop of Object.keys(SHOP_ORIGIN) as GlassShop[]) {
+      for (const shop of shopsFor(own)) {
         const html = await fetchHtml(SHOP_ORIGIN[shop] + key);
         offers[shop] = html ? parseOffer(html, variant) : null;
       }

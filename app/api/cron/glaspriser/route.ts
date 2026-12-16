@@ -13,7 +13,7 @@ export const maxDuration = 120;
 
 async function fetchHtml(url: string): Promise<string | null> {
   try {
-    const res = await fetch(url, { headers: { "User-Agent": USER_AGENT }, cache: "no-store", signal: AbortSignal.timeout(20000) });
+    const res = await fetch(url, { headers: { "User-Agent": USER_AGENT }, cache: "no-store", signal: AbortSignal.timeout(40000) });
     return res.ok ? await res.text() : null;
   } catch {
     return null;
