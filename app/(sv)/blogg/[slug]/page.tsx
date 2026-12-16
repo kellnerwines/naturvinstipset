@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getBlogs, getBlogInteractions, getWines, isPostLive } from "@/lib/blob";
+import { getBlogs, getBlogInteractions, getGlassPrices, getWines, isPostLive } from "@/lib/blob";
 import { answer, compassLink } from "@/lib/answers";
 import { isAuthenticated } from "@/lib/auth";
 import OwnImportBadge from "@/components/OwnImportBadge";
@@ -13,6 +13,10 @@ import HeroVideo from "@/components/HeroVideo";
 import { reviewOf } from "@/lib/reviews";
 import JsonLd from "@/components/JsonLd";
 import { SITE, breadcrumbJsonLd, publisherRef } from "@/lib/seo";
+import GlassProductRow from "@/components/GlassProductRow";
+import { GLASS_SECTIONS } from "@/lib/glasGuide";
+import { withPrices } from "@/lib/glasPrices";
+import { joinShops, PRODUCT_BLOCK, productBlockNames, servingProducts } from "@/lib/glasServing";
 
 export const dynamic = "force-dynamic";
 
@@ -46,7 +50,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   if (!post) notFound();
   // Vinlistan hämtas live med kompassens motor, så att inlägget alltid visar viner som finns i lager.
   const reviewSlug = reviewOf(post);
-  const wines = post.wineQuery || reviewSlug ? await getWines() : [];
+  // Produktkort från Glas och vinsaker visas med dagens pris och butik enligt priskollen.
+  const productNames = productBlockNames(post.content);
+  const [wines, glassPrices] = await Promise.all([
+    post.wineQuery || reviewSlug ? getWines() : [],
+    productNames.length ? getGlassPrices() : null,
+  ]);
+  const products = productNames.length ? servingProducts(withPrices(GLASS_SECTIONS, glassPrices), productNames) : [];
+  const adShops = joinShops([...new Set(products.map((p) => p.shop))]);
   const live = post.wineQuery ? answer(wines, post.wineQuery, 6) : null;
   const reviewed = reviewSlug ? wines.find((w) => w.slug === reviewSlug && w.published) : undefined;
 
@@ -161,6 +172,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             ) : null}
           </p>
         ) : null}
+        {adShops ? (
+          <p className="text-xs font-semibold text-[var(--muted)] mb-6">Inlägget innehåller reklam genom annonslänkar för {adShops}.</p>
+        ) : null}
         {post.excerpt && (
           <p className="text-lg md:text-xl text-[var(--fg)] leading-relaxed font-medium mb-10 border-l-2 border-[var(--fg)] pl-5">
             {post.excerpt}
@@ -186,6 +200,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                   {img[3] ? <figcaption className="text-[11px] text-[var(--muted)] mt-2 text-center">{img[3]}</figcaption> : null}
                 </figure>
               );
+            }
+            // [[produkt: Namn]] på egen rad blir ett produktkort med Adtraction-länk; okända namn visas inte
+            const productName = block.trim().match(PRODUCT_BLOCK)?.[1];
+            if (productName) {
+              const p = products.find((x) => x.name === productName);
+              return p ? <div key={i} className="border-[3px] border-[var(--ink)] bg-[var(--paper)] p-4 text-[var(--fg)] leading-normal"><GlassProductRow p={p} campaign="blogg" /></div> : null;
             }
             // En Instagramlänk med kontonamn (instagram.com/<konto>/p/<kod>/) på egen rad bäddas in
             if (/^https:\/\/www\.instagram\.com\/[\w.]+\/(?:p|reel)\/[\w-]+\/?$/.test(block)) {

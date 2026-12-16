@@ -4,6 +4,8 @@ import path from "path";
 import { isPostLive, type BlogPost, type Wine } from "./blob";
 import { buildCatalog, type FoodEntry } from "./wineData";
 import { answer } from "./answers";
+import { glassProducts } from "./glasGuide";
+import { productBlockNames } from "./glasServing";
 
 const load = <T,>(f: string): T => JSON.parse(readFileSync(path.join(__dirname, "..", "data", f), "utf-8"));
 const posts = load<BlogPost[]>("blogs.json");
@@ -35,5 +37,12 @@ describe("schemalagda blogginlägg", () => {
       for (const m of p.content.matchAll(/naturvinstipset\.se\/viner\/([a-z0-9-]+)/g)) expect(slugs.has(m[1]), `${p.slug}: ${m[1]}`).toBe(true);
     }
     expect(new Set(seasonal.map((p) => p.slug)).size).toBe(seasonal.length);
+  });
+
+  it("produktkorten i inläggen finns i Glas och vinsaker", () => {
+    const names = new Set(glassProducts().map((p) => p.name));
+    const used = posts.flatMap((p) => productBlockNames(p.content).map((n) => [p.slug, n] as const));
+    expect(used.length).toBeGreaterThan(0);
+    for (const [slug, n] of used) expect(names.has(n), `${slug}: ${n}`).toBe(true);
   });
 });
