@@ -42,17 +42,21 @@ export async function findSearchKey(deadline: number): Promise<string> {
   throw new Error("hittade ingen söknyckel i Systembolagets webbkod");
 }
 
-type SearchProduct = {
-  productNumber: string; productNameBold: string; productNameThin?: string | null; producerName?: string | null;
+export type SearchProduct = {
+  productNumber: string; isOrganic?: boolean; isNaturalWine?: boolean; isDiscontinued?: boolean; assortmentText?: string; productNameBold: string; productNameThin?: string | null; producerName?: string | null;
   categoryLevel1?: string; categoryLevel2?: string; productLaunchDate?: string; price?: number; volume?: number;
   packagingLevel1?: string; supplierName?: string; images?: { imageUrl?: string }[];
 };
 
 /** Alla viner i tillfälligt sortiment med säljstart från och med `from` (YYYY-MM-DD). */
-export async function searchTemporaryWines(key: string, from: string, deadline: number): Promise<SearchProduct[]> {
+export const searchTemporaryWines = (key: string, from: string, deadline: number) =>
+  searchWines(key, { "productLaunch.min": from, assortmentText: "Tillfälligt sortiment" }, deadline, 20);
+
+/** Vinerna som matchar filtren, 30 per sida och en sida i sekunden. */
+export async function searchWines(key: string, filters: Record<string, string>, deadline: number, maxPages: number): Promise<SearchProduct[]> {
   const out: SearchProduct[] = [];
-  for (let page = 1; page <= 20; page++) {
-    const q = new URLSearchParams({ page: String(page), size: "30", "productLaunch.min": from, assortmentText: "Tillfälligt sortiment", categoryLevel1: "Vin" });
+  for (let page = 1; page <= maxPages; page++) {
+    const q = new URLSearchParams({ page: String(page), size: "30", categoryLevel1: "Vin", ...filters });
     const res = await fetch(`${SEARCH}?${q}`, {
       headers: { "Ocp-Apim-Subscription-Key": key, "User-Agent": USER_AGENT, Origin: SB, Accept: "application/json" },
       signal: AbortSignal.timeout(Math.max(1000, Math.min(20000, deadline - Date.now()))),

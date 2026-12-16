@@ -5,6 +5,7 @@
     { "path": "/api/cron/sync?shop=systembolaget", "schedule": "30 4 * * *" },
     { "path": "/api/cron/slapp", "schedule": "0 5 * * 1" },
     { "path": "/api/cron/nyhetsbrev", "schedule": "0 7 * * 4" },
-    { "path": "/api/cron/glaspriser", "schedule": "40 4 * * *" }
+    { "path": "/api/cron/glaspriser", "schedule": "40 4 * * *" },
+    { "path": "/api/cron/sortiment", "schedule": "10 0-3 * * *" }
   ]
 }

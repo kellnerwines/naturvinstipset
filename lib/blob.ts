@@ -231,6 +231,11 @@ const RELEASES_KEY = "naturvin/sb-releases.json";
 export const getReleases  = () => readJson<import("./sync/releases").ReleaseEntry>(RELEASES_KEY);
 export const saveReleases = (d: import("./sync/releases").ReleaseEntry[]) => writeJson(RELEASES_KEY, d);
 
+// Genomgången av hela vinsortimentet (lib/sync/assortment.ts): en rad med listan, kön och posterna.
+const ASSORTMENT_KEY = "naturvin/sb-sortiment.json";
+export const getAssortment  = async () => (await readJson<import("./sync/assortment").AssortmentState>(ASSORTMENT_KEY))[0] ?? null;
+export const saveAssortment = (d: import("./sync/assortment").AssortmentState) => writeJson(ASSORTMENT_KEY, [d]);
+
 // Veckobrevet (lib/newsletter.ts): väntande anmälningar och skickade utskick. Bekräftade
 // prenumeranter finns bara hos Resend.
 export type PendingSignup = { token: string; email: string; createdAt: string };
