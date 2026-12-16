@@ -91,7 +91,7 @@ export function sbNumber(url: string | undefined): string | undefined {
 }
 
 /** Kortnumret (fem eller sex första siffror) och varianten avser samma vin, t.ex. 94488 och 9448801. */
-const sameNumber = (a: string, b: string) => a === b || (a.length > b.length ? a.startsWith(b) : b.startsWith(a)) && Math.abs(a.length - b.length) <= 2;
+export const sameNumber = (a: string, b: string) => a === b || (a.length > b.length ? a.startsWith(b) : b.startsWith(a)) && Math.abs(a.length - b.length) <= 2;
 
 export type SbProduct = {
   number: string;
