@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { discountPct, parseOffer, pickBest, productKey, withPrices } from "./glasPrices";
+import { checkGlassPrices, discountPct, parseOffer, pickBest, productKey, withPrices } from "./glasPrices";
 import type { GlassSection } from "./glasGuide";
 
 const page = (offers: unknown, sku = "609355-01", campaign = false) =>
@@ -54,5 +54,18 @@ describe("withPrices", () => {
   });
   it("utan koll används filens uppgifter", () => {
     expect(withPrices(sections, null)).toBe(sections);
+  });
+});
+
+describe("checkGlassPrices", () => {
+  it("Vinkylens produkter kollas bara hos Vinkylen och behåller bilden", async () => {
+    const vk = { brand: "Cavin", name: "Tundra 18", priceSek: 2575, shop: "Vinkylen" as const,
+      url: "https://www.vinkylen.se/p/tundra-18?v=13679", image: "https://media.crystallize.com/x.png" };
+    const asked: string[] = [];
+    const html = `<script type="application/ld+json">${JSON.stringify({ "@type": "Product", sku: "13679", offers: { price: 2499, availability: "https://schema.org/InStock" } })}</script>`;
+    const { check } = await checkGlassPrices([vk], async (u) => { asked.push(u); return html; });
+    expect(asked).toEqual(["https://www.vinkylen.se/p/tundra-18?v=13679"]);
+    const p = withPrices([{ id: "v", title: "", intro: "", products: [vk] }], check)[0].products[0];
+    expect(p).toMatchObject({ priceSek: 2499, image: vk.image, url: vk.url, shop: "Vinkylen" });
   });
 });
