@@ -27,3 +27,14 @@ export function servingProducts(sections: GlassSection[], names: string[]): Glas
   const all = sections.flatMap((s) => s.products);
   return names.map((n) => all.find((p) => p.name === n)).filter((p): p is GlassProduct => !!p);
 }
+
+/** I blogginlägg: en rad med bara [[produkt: Namn]] blir ett produktkort från guiden. */
+export const PRODUCT_BLOCK = /^\[\[produkt:\s*(.+?)\s*\]\]$/;
+
+/** Produktnamnen i ett blogginlägg, i den ordning de står. */
+export const productBlockNames = (content: string) =>
+  content.split(/\n+/).map((b) => b.trim().match(PRODUCT_BLOCK)?.[1]).filter((n): n is string => !!n);
+
+/** "Nordic Nest, KitchenTime och Vinkylen". */
+export const joinShops = (shops: string[]) =>
+  shops.length > 1 ? `${shops.slice(0, -1).join(", ")} och ${shops.at(-1)}` : shops[0] ?? "";
