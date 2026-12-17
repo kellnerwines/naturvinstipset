@@ -3,7 +3,9 @@
 // Används när synken skapar vinet (lib/sync/systembolaget.ts). description visas i listor och i
 // veckobrevet, longDescription på vinsidan.
 
-export const RELEASE_TEXTS: Record<string, { description: string; longDescription: string }> = {
+import { ASSORTMENT_TEXTS } from "./assortmentTexts";
+
+const TEMPORARY_TEXTS: Record<string, { description: string; longDescription: string }> = {
   "9648801": {
     description: "Saftig syrah och grenache från en biodynamisk gård i Vacqueyras. Björnbär, viol och vitpeppar, gjort utan tillsatser.",
     longDescription: `Domaine d'Ouréa är Adrien Roustans gård i södra Rhône. Han startade 2009 och odlar i dag 20 hektar i Vacqueyras och Gigondas, ekologiskt certifierat sedan 2012 och biodynamiskt sedan 2020.
@@ -77,3 +79,6 @@ Alte Reben betyder gamla stockar. Druvorna pressas varsamt i några timmar och m
 I glaset: gröna äpplen, citron, päron och vita vinbär med örter och mineral, och en påtagligt frisk syra. Servera 8–10 grader till fisk och skaldjur.`,
   },
 };
+
+/** Tillfälliga släpp och genomgången av hela sortimentet, nyckel = Systembolagets artikelnummer. */
+export const RELEASE_TEXTS = { ...TEMPORARY_TEXTS, ...ASSORTMENT_TEXTS };
