@@ -3,14 +3,25 @@
 // "Läs vidare nu" i admin skickar POST. Listan hämtas om en gång i veckan, och däremellan läses
 // bara kön. När kön är tom gör körningen ingenting. Kandidaterna granskas i /admin/sortiment.
 
+import { readFile } from "fs/promises";
+import path from "path";
 import { NextRequest, NextResponse } from "next/server";
 import { isAuthenticated } from "@/lib/auth";
 import { getAssortment, getReleases, getWines, saveAssortment } from "@/lib/blob";
-import { emptyAssortment, scanAssortment } from "@/lib/sync/assortment";
+import { emptyAssortment, scanAssortment, type AssortmentState } from "@/lib/sync/assortment";
 import { sameNumber, sbNumber } from "@/lib/sync/systembolaget";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
+
+/** Första genomgången gjordes lokalt 2026-12-16 och ligger i data/sb-sortiment.json; den används tills Blob har en egen. */
+async function seed(): Promise<AssortmentState> {
+  try {
+    return JSON.parse(await readFile(path.join(process.cwd(), "data", "sb-sortiment.json"), "utf-8"));
+  } catch {
+    return emptyAssortment();
+  }
+}
 
 async function run() {
   const started = Date.now();
@@ -21,9 +32,13 @@ async function run() {
     ...releases.map((e) => e.nr),
   ].filter((n): n is string => !!n);
   const skip = (nr: string) => known.some((n) => sameNumber(n, nr));
-  const r = await scanAssortment(state ?? emptyAssortment(), skip, started + 250_000, now);
+  // Viner som har kommit upp på sajten eller i släppen sedan de lästes behöver inte granskas här.
+  const start = state ?? (await seed());
+  const before = start.entries.length;
+  start.entries = start.entries.filter((e) => e.status === "godkand" || !skip(e.nr));
+  const r = await scanAssortment(start, skip, started + 250_000, now);
   // Tom kö och färsk lista: inget att spara.
-  if (r.listed || r.added.length || r.state.queue.length !== state?.queue.length) await saveAssortment(r.state);
+  if (!state || r.listed || r.added.length || r.state.entries.length !== before || r.state.queue.length !== state.queue.length) await saveAssortment(r.state);
   const candidates = r.added.filter((e) => e.status === "kandidat").length;
   return {
     summary: `${r.listed ? `${r.listed} ekologiska och naturvinsmärkta viner listade. ` : ""}${r.added.length} viner lästa, ${candidates} kandidater, ${r.state.queue.length} kvar i kön${r.errors.length ? `, ${r.errors.length} fel` : ""}.`,

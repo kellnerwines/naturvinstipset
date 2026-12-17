@@ -1,8 +1,10 @@
 // Genomgång av hela Systembolagets vinsortiment efter naturvin (beslut 2026-12-16).
 // Samma källa och arbetsgång som tillfälliga släpp (releases.ts), men med en strängare regel:
-// bara Systembolagets naturvinsmärkning, eller certifierat ekologiskt/biodynamiskt (Systembolagets
-// märkning, inte producentens text) och uttryckligen spontanjäst, utan tecken på tillsatt jäst,
-// dosage, tillsatt socker eller sterilfiltrering. Delvis spontanjäst räcker inte.
+// certifierat ekologiskt/biodynamiskt (Systembolagets märkning, inte producentens text) och
+// uttryckligen spontanjäst, utan tecken på tillsatt jäst, dosage, tillsatt socker eller
+// sterilfiltrering. Delvis spontanjäst räcker inte. Systembolagets naturvinsmärkning gör vinet till
+// kandidat om inget tyder på motsatsen, men flaggas: den släppte igenom bland annat kooperativ och
+// champagnehus i första genomgången, och produkttexten nämner ofta inte jäsningen alls.
 //
 // Listan hämtas ur sök-API:t (ekomärkta och naturvinsmärkta viner) en gång i veckan. Varje vin
 // som inte redan finns på sajten eller i släppen läses sedan en gång från produktsidan, ett i
@@ -37,8 +39,7 @@ const WARNINGS: [RegExp, string][] = [
 export function scoreStrict(p: Record<string, unknown>): { pass: boolean; reasons: string[] } {
   const text = ["production", "producerDescription", "additionalInformation", "rawMaterial"].map((k) => (typeof p[k] === "string" ? p[k] : "")).join(" ");
   const warnings = WARNINGS.filter(([re]) => re.test(text.replace(NEGATED, ""))).map(([, label]) => label);
-  if (p.isNaturalWine) return { pass: true, reasons: ["Systembolaget märker vinet som naturvin", ...warnings.map((w) => `obs: ${w}`)] };
-  const reasons: string[] = [];
+  const reasons: string[] = p.isNaturalWine ? ["Systembolaget märker vinet som naturvin"] : [];
   if (p.isOrganic) reasons.push("ekologiskt enligt Systembolaget");
   else reasons.push("inte ekologiskt märkt av Systembolaget");
   const wild = text.match(WILD_YEAST);
@@ -47,7 +48,9 @@ export function scoreStrict(p: Record<string, unknown>): { pass: boolean; reason
   else if (wild) reasons.push(`"${wild[0].toLowerCase()}" i tillverkningen`);
   else reasons.push("inget om spontanjäsning");
   reasons.push(...warnings);
-  return { pass: !!p.isOrganic && !!wild && !partly && !warnings.length, reasons };
+  const strict = !!p.isOrganic && !!wild && !partly && !warnings.length;
+  if (!strict && p.isNaturalWine && !partly && !warnings.length) return { pass: true, reasons: [...reasons, "bara Systembolagets märkning, granska noga"] };
+  return { pass: strict, reasons };
 }
 
 function toQueued(p: SearchProduct): QueuedWine {
