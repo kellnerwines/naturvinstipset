@@ -139,6 +139,16 @@ export const CUTOUT_SLUGS = new Set<string>([
   "sb-7599201",
   // Produktfoto med grå bakgrund; utklippt 2026-12-10.
   "lluerna-2021",
+  // Ur genomgången av hela sortimentet, utan bild hos Systembolaget (2026-12-17): Maliosa Uni,
+  // Ferracane Magico och Guancianera och Blažič Jakot från producenternas och Solo ios sajter
+  // (Uni och Jakot visar en annan årgång med samma etikett); Equinox Stone och Keep It Loose
+  // är samma bild som vinerna från Flaskvis.
+  "sb-5054101",
+  "sb-5601201",
+  "sb-5616001",
+  "sb-7835701",
+  "sb-7558701",
+  "sb-7137201",
 ]);
 
 export function withCutoutImage(w: Wine): Wine {
