@@ -43,7 +43,7 @@ export default async function SortimentAdminPage() {
             <p className="text-sm text-[var(--muted)] mt-1">
               En gång i veckan listas alla viner som Systembolaget märker som ekologiska eller naturvin. Varje vin som inte redan
               finns på sajten läses en gång, ett i sekunden, några hundra per natt. Regeln är strängare än för tillfälliga släpp:
-              Systembolagets naturvinsmärkning, eller ekologiskt märkt och uttryckligen spontanjäst, utan tillsatt jäst, dosage,
+              ekologiskt märkt av Systembolaget och uttryckligen spontanjäst, utan tillsatt jäst, dosage,
               tillsatt socker eller sterilfiltrering. Godkända viner skapas vid nattens Systembolaget-synk.
             </p>
             <p className="text-sm mt-3">
