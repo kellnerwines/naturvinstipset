@@ -69,6 +69,9 @@ export const barGuides: Record<string, BarGuide> = {
     ],
   },
   "folii-stockholm": {
+    // Öppettider från folii.se, lästa 18 december 2026.
+    hours: "Måndag–torsdag och söndag 16–23, fredag–lördag 16–24.",
+    hoursSchema: ["Mo-Th 16:00-23:00", "Su 16:00-23:00", "Fr-Sa 16:00-24:00"],
     instagramPosts: ["https://www.instagram.com/matthew.hearle/reel/DbWFzhkMpe2/", "https://www.instagram.com/bosiechampagne/p/BhNM1xqB70U/"],
     bookingNote: "Mest drop-in. Bord för afterwork måndag till torsdag går att boka.",
     booking: "https://app.waiteraid.com/reservation/?hash=e259849e4f38295ab180f2cd2d531ebb&version=new",
@@ -108,6 +111,9 @@ export const barGuides: Record<string, BarGuide> = {
     ],
   },
   "gaia-matbar-stockholm": {
+    // Öppettider från gaiamatbar.se, lästa 18 december 2026.
+    hours: "Onsdag–torsdag 17–22, fredag–lördag 17–23.",
+    hoursSchema: ["We-Th 17:00-22:00", "Fr-Sa 17:00-23:00"],
     instagramPosts: ["https://www.instagram.com/stockholmfood/reel/DI5sbIXiq5u/", "https://www.instagram.com/svenskadagbladet/p/CxlUTWroPC8/"],
     booking: "https://app.bokabord.se/reservation/?hash=5828f5bb00cabca6502653e7e8ac5623",
     email: "info@gaiamatbar.se",
@@ -132,6 +138,9 @@ export const barGuides: Record<string, BarGuide> = {
     ],
   },
   "dryck-wine-bar-stockholm": {
+    // Öppettider från dryckvinbar.se, lästa 18 december 2026.
+    hours: "Tisdag–torsdag 16–22, fredag–lördag 16–23. Stängt söndag och måndag.",
+    hoursSchema: ["Tu-Th 16:00-22:00", "Fr-Sa 16:00-23:00"],
     instagramPosts: ["https://www.instagram.com/wineloosers/p/CZo4j4nNA1z/"],
     booking: "https://www.dryckvinbar.se/boka-bord",
     email: "tut@dryckvinbar.se",
@@ -211,6 +220,9 @@ export const barGuides: Record<string, BarGuide> = {
     ],
   },
   "triton-stockholm": {
+    // Öppettider från triton.restaurant, lästa 18 december 2026.
+    hours: "Tisdag–lördag 17–23.",
+    hoursSchema: ["Tu-Sa 17:00-23:00"],
     instagramPosts: ["https://www.instagram.com/stockholmfood/reel/Dd9NGZIt13x/", "https://www.instagram.com/rebeccaspostcards/reel/CzqEmHSM5aW/"],
     bookingNote: "Drop-in går om det finns plats.",
     email: "kontakt@triton.restaurant",
@@ -267,6 +279,9 @@ export const barGuides: Record<string, BarGuide> = {
     ],
   },
   "riket-malmo": {
+    // Öppettider från riket.net, lästa 18 december 2026.
+    hours: "Måndag–tisdag 16–22.30, onsdag–torsdag 16–23, fredag–lördag 15–23.",
+    hoursSchema: ["Mo-Tu 16:00-22:30", "We-Th 16:00-23:00", "Fr-Sa 15:00-23:00"],
     instagramPosts: ["https://www.instagram.com/dryckesbutiken_sverige/p/DfFPfRADZ-r/"],
     booking: "https://book.easytable.com/book/?id=6ce26&lang=auto",
     email: "bokning@riket.net",

@@ -4,11 +4,11 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   alternates: langAlternates("sv", "/vad-ar-naturvin"),
-  title: "Vad är naturvin? Vanliga frågor besvarade",
+  title: "Naturvin – vad är det? Smak, svavel och var du köper det",
   description:
     "Varför är det grumligt? Blir man bakis? Vad är orange vin? Vi svarar på frågorna du googlar kl 22 — komplett guide till naturvin för nybörjare och nyfikna.",
   openGraph: {
-    title: "Vad är naturvin? Vanliga frågor besvarade",
+    title: "Naturvin – vad är det? Smak, svavel och var du köper det",
     description: "Varför är det grumligt? Blir man bakis? Vad är orange vin? Komplett guide till naturvin för nybörjare och nyfikna.",
     url: "https://www.naturvinstipset.se/vad-ar-naturvin",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Guide till naturvin – Naturvinstipset" }],

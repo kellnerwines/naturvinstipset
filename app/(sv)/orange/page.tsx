@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import CategoryGuidePage from "@/components/CategoryGuidePage";
+import CategoryGuidePage, { countWines } from "@/components/CategoryGuidePage";
 import { GUIDE_LINKS, currentYear, ogImages } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export function generateMetadata(): Metadata {
-  const title = `Orange vin på Systembolaget ${currentYear()} – bästa orangevinerna`;
+export async function generateMetadata(): Promise<Metadata> {
+  const n = await countWines(["Orange"]);
+  // Antal och årtal i titeln; sidan rankar redan på sida 1–2 och behöver fler klick.
+  const title = `Orange vin ${currentYear()}: ${n ? `${n} ` : ""}naturviner på Systembolaget och online`;
   const description =
     "Orangevin bland naturvinerna i Sverige just nu, först de på Systembolaget och sedan de med hemleverans. Vad orangevin är, hur det görs och vad det passar till.";
   return {

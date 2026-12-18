@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { publisherRef } from "@/lib/seo";
-import { getWines, getRatings, combinedRating, getGlassPrices } from "@/lib/blob";
+import { getWines, getRatings, combinedRating, getGlassPrices, type Wine } from "@/lib/blob";
 import ServeWith from "@/components/ServeWith";
 import { guideOrder, isRated } from "@/lib/guideOrder";
 import GuideWineList from "@/components/GuideWineList";
@@ -21,7 +21,15 @@ type Props = {
   crumb: string;            // kort namn i brödsmulorna, t.ex. "Rött naturvin"
   /** Förklarande frågor och svar om stilen, visas under listan och i FAQ-datan. */
   faq?: { q: string; a: string }[];
+  /** Stilar inom kategorin som folk söker på, t.ex. blanc de blancs. Visas som egna avsnitt med de viner på listan som heter så. */
+  styles?: { id: string; title: string; text: string; match: RegExp }[];
 };
+
+/** Antal publicerade viner i kategorin, samma urval som listan på sidan. Används i titeln. */
+export async function countWines(wineTypes: string[]) {
+  const wines = await getWines().catch(() => []);
+  return wines.filter((w) => w.published && wineTypes.includes(w.wineType)).length;
+}
 
 export default async function CategoryGuidePage({
   path,
@@ -35,6 +43,7 @@ export default async function CategoryGuidePage({
   faqNouns,
   crumb,
   faq = [],
+  styles = [],
 }: Props) {
   const [wines, ratings, glassPrices] = await Promise.all([getWines(), getRatings(), getGlassPrices().catch(() => null)]);
 
@@ -89,6 +98,30 @@ export default async function CategoryGuidePage({
           {filtered.length} {filtered.length === 1 ? nounSingular : nounPlural} på listan
         </p>
         <GuideWineList wines={filtered} ratings={ratings} />
+
+        {styles.map((st) => {
+          const hits = filtered.filter((w: Wine) => st.match.test(w.name));
+          return (
+            <section key={st.id} id={st.id} className="mt-14 scroll-mt-24">
+              <h2 className="text-3xl mb-3">{st.title}</h2>
+              <p className="text-[var(--muted)] leading-relaxed">{st.text}</p>
+              {hits.length ? (
+                <ul className="mt-4 space-y-1">
+                  {hits.map((w) => (
+                    <li key={w.id}>
+                      <Link href={`/viner/${w.slug}`} className="font-semibold underline underline-offset-4 decoration-[var(--rule)] hover:decoration-[var(--fg)]">
+                        {w.name}{w.year ? ` ${w.year}` : ""}
+                      </Link>
+                      <span className="text-[var(--muted)]">{w.producer ? `, ${w.producer}` : ""}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-3 text-sm text-[var(--muted)]">Just nu finns ingen på listan som heter så.</p>
+              )}
+            </section>
+          );
+        })}
 
         <div className="mt-14">
           <ServeWith wine={{ wineType: wineTypes[0] }} prices={glassPrices} />

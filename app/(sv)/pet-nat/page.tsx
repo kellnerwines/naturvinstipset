@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import CategoryGuidePage from "@/components/CategoryGuidePage";
+import CategoryGuidePage, { countWines } from "@/components/CategoryGuidePage";
 import { GUIDE_LINKS, currentYear, ogImages } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export function generateMetadata(): Metadata {
-  const title = `Pét nat – bästa pét nat på Systembolaget ${currentYear()} och med hemleverans`;
+export async function generateMetadata(): Promise<Metadata> {
+  const n = await countWines(["Pét Nat"]);
+  // Antal och årtal i titeln; sidan rankar redan på sida 1–2 och behöver fler klick.
+  const title = `Pét nat ${currentYear()}: ${n ? `${n} ` : ""}naturviner på Systembolaget och online`;
   const description = "Pét nat bland naturvinerna i Sverige just nu, först de på Systembolaget och sedan de med hemleverans. Vad pét nat är och hur det görs.";
   return {
     alternates: { canonical: "/pet-nat" },
