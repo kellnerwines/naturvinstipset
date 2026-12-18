@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import CategoryGuidePage from "@/components/CategoryGuidePage";
+import CategoryGuidePage, { countWines } from "@/components/CategoryGuidePage";
 import { GUIDE_LINKS, currentYear, ogImages } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export function generateMetadata(): Metadata {
-  const title = `Vitt naturvin – bästa vita naturvinerna på Systembolaget ${currentYear()} och med hemleverans`;
+export async function generateMetadata(): Promise<Metadata> {
+  const n = await countWines(["Vitt"]);
+  // Antal och årtal i titeln; sidan rankar redan på sida 1–2 och behöver fler klick.
+  const title = `Vitt naturvin ${currentYear()}: ${n ? `${n} ` : ""}viner på Systembolaget och online`;
   const description = "Vita naturviner i Sverige just nu, först de på Systembolaget och sedan de med hemleverans. Hur vitt naturvin skiljer sig från vanligt vitt och vad det passar till.";
   return {
     alternates: { canonical: "/vitt" },

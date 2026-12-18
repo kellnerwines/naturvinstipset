@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import CategoryGuidePage from "@/components/CategoryGuidePage";
+import CategoryGuidePage, { countWines } from "@/components/CategoryGuidePage";
 import { GUIDE_LINKS, currentYear, ogImages } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export function generateMetadata(): Metadata {
-  const title = `Naturvin med bubbel – mousserande naturvin och pét nat på Systembolaget ${currentYear()} och med hemleverans`;
-  const description = "Mousserande naturvin och pét nat i Sverige just nu, först de på Systembolaget och sedan de med hemleverans. Skillnaden mellan pét nat och andra mousserande naturviner.";
+export async function generateMetadata(): Promise<Metadata> {
+  const n = await countWines(["Mousserande", "Pét Nat"]);
+  // Antal och årtal i titeln; sidan rankar redan på sida 1–2 och behöver fler klick.
+  const title = `Bubbel och pét nat ${currentYear()}: ${n ? `${n} ` : ""}naturviner på Systembolaget och online`;
+  const description = "Mousserande naturvin och pét nat i Sverige just nu, först de på Systembolaget och sedan de med hemleverans. Skillnaden mellan pét nat, crémant, blanc de blancs och blanc de noirs.";
   return {
     alternates: { canonical: "/bubbel" },
     title,
@@ -31,6 +33,28 @@ const FAQ = [
   },
 ];
 
+// Begrepp som söks mycket. Allmänt kända definitioner; vinerna under varje rubrik är de på listan som har begreppet i namnet.
+const STYLES = [
+  {
+    id: "blanc-de-blancs",
+    title: "Blanc de blancs",
+    text: "Blanc de blancs betyder vitt av vita: ett mousserande vin gjort enbart på gröna druvor. I Champagne är det nästan alltid chardonnay, men begreppet används även för crémant och andra mousserande viner.",
+    match: /blanc de blanc/i,
+  },
+  {
+    id: "blanc-de-noirs",
+    title: "Blanc de noirs",
+    text: "Blanc de noirs betyder vitt av svarta: ett vitt mousserande vin gjort på blå druvor, i Champagne pinot noir och pinot meunier. Druvorna pressas varsamt så att skalens färg inte följer med, och vinet blir ofta lite fylligare än ett blanc de blancs.",
+    match: /blanc de noir/i,
+  },
+  {
+    id: "cremant",
+    title: "Crémant",
+    text: "Crémant är franskt mousserande vin från andra regioner än Champagne, gjort med samma traditionella metod med en andra jäsning i flaskan. De vanligaste är Crémant d'Alsace, de Loire, de Bourgogne och du Jura.",
+    match: /cr[ée]mant/i,
+  },
+];
+
 export default function BubbelPage() {
   return (
     <CategoryGuidePage
@@ -43,6 +67,7 @@ export default function BubbelPage() {
       faqNouns={{ best: "mousserande naturvinet", one: "mousserande naturvin", many: "mousserande naturviner" }}
       crumb="Naturvin med bubbel"
       faq={FAQ}
+      styles={STYLES}
       guideLinks={GUIDE_LINKS.filter((g) => g.href !== "/bubbel")}
     />
   );
