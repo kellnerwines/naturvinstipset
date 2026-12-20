@@ -60,6 +60,7 @@ export const barGuides: Record<string, BarGuide> = {
     booking: "https://app.bokabord.se/reservation/?hash=afccce1cade55d890fb783bf55c5de4b",
     email: "hej@bareuropa.eu",
     phone: "08-22 65 40",
+    instagramPosts: ["https://www.instagram.com/bareuropa.eu/p/Dgd1OEAjd2f/", "https://www.instagram.com/bareuropa.eu/p/Dgc1pBqjZl8/"],
     reviews: [
       { source: "SvD", url: "https://www.svd.se/a/q6JEl1/sodermalms-soligaste-uteserveringar", published: "maj 2026", summary: "Pyttelilla Bar Europa har varit en snackis sedan öppningen. Den ägs av ett tjugotal kompisar som ville ha ett gemensamt vardagsrum, och det har lyckats: alla känner alla, och uteserveringen har solen och utsikt över torget." },
     ],
@@ -69,6 +70,7 @@ export const barGuides: Record<string, BarGuide> = {
     hours: "Tisdag–torsdag 16–22, fredag–lördag 16–23.",
     hoursSchema: ["Tu-Th 16:00-22:00", "Fr-Sa 16:00-23:00"],
     bookingNote: "Bara drop-in.",
+    instagramPosts: ["https://www.instagram.com/openseawine/p/DYzZ8uljN3z/", "https://www.instagram.com/bar_ingrid_/p/DcME9tNopwr/"],
     reviews: [
       { source: "SvD", url: "https://www.svd.se/a/PpEG4z/krogrecension-bar-ingrid-slarvas-har-och-dar-men-inte-med-vinet", rating: "3 av 6", published: "december 2024", summary: "Trångt, trevligt och fullsatt från öppningen. Maten är ojämn och servicen ibland slarvig, men personalen kan sina viner och vill hitta rätt." },
     ],

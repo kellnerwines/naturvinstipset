@@ -49,6 +49,7 @@ export const bars: Bar[] = [
     lat: 59.3184, lng: 18.05592, website: "https://www.bareuropa.eu", instagram: "bareuropa.eu",
     type: "Vinbar", wine_focus: "Naturvin på tapp", food: true,
     description: "Liten bar vid Bysistorget som öppnade 2024 och ägs av ett tjugotal vänner. Naturvin på tapp, öl och små och större rätter från Medelhavet, och menyn kommer som ett kvitto. Stimmigt och lite alla-känner-alla, med uteservering mot torget.",
+    image: "/barer/bar-europa-stockholm.jpg", imageApproved: false,
   },
   {
     slug: "bar-ingrid-stockholm", name: "Bar Ingrid", city: "Stockholm", address: "Olof Palmes gata 12", neighborhood: "City",
