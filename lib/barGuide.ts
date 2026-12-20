@@ -2,6 +2,8 @@
 // egen sida: White Guide (whiteguide.com), Time Out och Michelinguiden. Sammanfattningarna är egna ord.
 // Falstaff och Star Wine List är inte med än: deras sidor går inte att läsa automatiskt, och vi tar
 // bara med betyg vi själva har sett. Bokning och kontakt kommer från ställenas egna webbplatser.
+// Pressartiklar (SvD, GP, UNT, Mitt i, NA) och Thatsups guider är lästa på källans sida i december 2026.
+// Betalda texter sammanfattas bara utifrån det vi själva har kunnat läsa.
 
 export type BarReview = {
   source: string;
@@ -52,11 +54,17 @@ export const barGuides: Record<string, BarGuide> = {
     ],
   },
   "alba-vinbar-stockholm": { email: "info@albavinbar.se", phone: "08-36 96 50", instagramPosts: ["https://www.instagram.com/alba_nytorget/reel/DgNpHrFtSEq/"] },
-  "hosoi-stockholm": { booking: "https://app.bokabord.se/reservation/?hash=f5a66a20bf61b43e83df23c212c8cae0", email: "info@hosoistockholm.com", instagramPosts: ["https://www.instagram.com/stockholmfood/reel/C--wZVRNC9E/"] },
+  "hosoi-stockholm": { booking: "https://app.bokabord.se/reservation/?hash=f5a66a20bf61b43e83df23c212c8cae0", email: "info@hosoistockholm.com", instagramPosts: ["https://www.instagram.com/stockholmfood/reel/C--wZVRNC9E/"],
+    reviews: [
+      { source: "SvD", url: "https://www.svd.se/a/xJRx6n/lyssningsbarer-trenden-som-satter-musiken-i-fokus", published: "november 2026", summary: "Om lyssningsbarer: Victor Sanchez öppnade Hosoi 2017, när det bara fanns ett liknande ställe i Europa, för att skapa en lugn plats där man verkligen lyssnar på musiken." },
+    ],
+  },
   "matateljen-stockholm": {
     instagramPosts: ["https://www.instagram.com/thatsup_stockholm/p/DOD8A_wDNFT/"],
     reviews: [
       { source: WG, url: wg("restaurants/8875-"), rating: "Very Fine Level", published: "utan datum", summary: "Ett nynordiskt och hantverksmässigt kök i en stor industrilokal i Slakthusområdet, precis det lite hemliga ställe man hoppas hitta." },
+      { source: "Mitt i", url: "https://www.mitti.se/stockholm/arsta-enskede-vantor/populara-matateljen-ateruppstar-i-slaktis/", published: "oktober 2024", summary: "Matateljén stängde restaurangen i Enskede och blev en liten saluhall, men öppnar nu igen i Slakthusområdet." },
+      { source: "SvD", url: "https://www.svd.se/a/vgL9wj/matateljen-slakthusomradet-recension-allt-tillagat-med-precision", published: "augusti 2025", summary: "Krogguiden tycker att Matateljén gör Slakthusområdet värt en omväg. Allt är tillagat med precision, och listan har väl valda europeiska viner från hållbara producenter." },
     ],
   },
   "ring-katarina-stockholm": {
@@ -65,7 +73,8 @@ export const barGuides: Record<string, BarGuide> = {
     email: "hej@ringkatarina.se",
     reviews: [
       { source: TIMEOUT, url: timeout, rating: "5 av 5", published: "oktober 2026", summary: "Samma gäng som Racamaca. Varm service, vardagsrumskänsla och en glaslista som byts varje dag." },
-      { source: "SvD", url: "https://www.instagram.com/svenskadagbladet/p/CxTUAHcoc9r/", published: "september 2023", summary: "Inte lika unik och helgjuten som systerkrogen Racamaca, men matkritikern blir på gott humör, mest tack vare vinet och personal som gärna låter en smaka från nyinkomna flaskor." },
+      { source: "SvD", url: "https://www.svd.se/a/q1d5B1/krogguiden-om-ring-katarina-inte-framst-maten-som-imponerar", published: "september 2023", summary: "Inte lika unik och helgjuten som systerkrogen Racamaca, men matkritikern blir på gott humör, mest tack vare vinet och personal som gärna låter en smaka från nyinkomna flaskor." },
+      { source: "Mitt i", url: "https://www.mitti.se/stockholm/sodermalm/racamaca-ganget-oppnar-ny-restaurang/", published: "januari 2023", summary: "Gänget bakom tapasstället Racamaca vid Mariatorget bygger om lokalen på Katarina Bangata 66 till en ny restaurang i SoFo." },
     ],
   },
   "folii-stockholm": {
@@ -99,6 +108,7 @@ export const barGuides: Record<string, BarGuide> = {
     instagramPosts: ["https://www.instagram.com/whiteguidessverige/p/DK7dTMJIsSE/", "https://www.instagram.com/kebabspotting/reel/Cu1_MWxIb9S/"],
     reviews: [
       { source: WG, url: wg("restaurants/12692-"), rating: "Very Fine Level", published: "juni 2025", summary: "Ruffig betongcharm i Slakthusområdet och smaker man inte visste att man gillade, granne med mer kända Solen." },
+      { source: "SvD", url: "https://www.svd.se/a/KMOVzX/5-basta-krogarna-i-slakthusomradet", published: "oktober 2025", summary: "Med i SvD:s guide till Slakthusområdet: kvar finns den ruffiga industrikänslan med betong och vitt kakel, menyn är liten och gjord för att dela, och till det dricker man naturvin." },
     ],
   },
   "woodstockholm-stockholm": {
@@ -108,6 +118,7 @@ export const barGuides: Record<string, BarGuide> = {
     reviews: [
       { source: WG, url: wg("restaurants/8359-"), rating: "Very Fine Level", published: "februari 2025", summary: "Säsongstemat genomförs fullt ut, den här gången strandbar, med lekfulla rätter som ostron med papaya och lime." },
       { source: MICHELIN, url: michelin("woodstockholm"), rating: "Med i guiden", published: "läst december 2026", summary: "Drivs av vänner som också gör möbler. Matens tema byts varannan månad, och småtallrikarna är rustika och smakrika." },
+      { source: "SvD", url: "https://www.svd.se/a/BWOXy7/guide-atta-basta-krogarna-pa-sodermalm", rating: "5 av 5", published: "januari 2024", summary: "Med i Krogguidens lista över de bästa krogarna på Södermalm. Kreativa och vällagade rätter med spännande smaker, och en servis som får gästerna att känna sig omhändertagna." },
     ],
   },
   "gaia-matbar-stockholm": {
@@ -123,7 +134,11 @@ export const barGuides: Record<string, BarGuide> = {
       { source: "SvD", url: "https://www.instagram.com/svenskadagbladet/p/CxlUTWroPC8/", published: "september 2023", summary: "En stimmig kvarterskrog med några av Stockholms bästa smårätter, värd resan ut till Midsommarkransen." },
     ],
   },
-  "chewies-bar-stockholm": { bookingNote: "Bara drop-in.", email: "chewiesbar.stockholm@gmail.com", phone: "08-411 28 29", instagramPosts: ["https://www.instagram.com/hunderbarasverige/reel/CsjTKwahPEx/"] },
+  "chewies-bar-stockholm": { bookingNote: "Bara drop-in.", email: "chewiesbar.stockholm@gmail.com", phone: "08-411 28 29", instagramPosts: ["https://www.instagram.com/hunderbarasverige/reel/CsjTKwahPEx/"],
+    reviews: [
+      { source: "Mitt i", url: "https://www.mitti.se/stockholm/kungsholmen/vandning-fran-folkbira-till-naturvin/", published: "juni 2022", summary: "Folk & Friends på Norr Mälarstrand startade som Sveriges första folkölsbar men byter nu till naturvin. Hundar är fortsatt välkomna, och stället har fått namn efter ägarnas hund Chewie." },
+    ],
+  },
   "cafe-nizza-stockholm": {
     instagramPosts: ["https://www.instagram.com/bobech/p/BgQsGA9ge3Y/", "https://www.instagram.com/vilmamuhr/reel/DfJ1iaYNIU7/"],
     // Öppettider från cafenizza.se, lästa 12 december 2026.
@@ -208,6 +223,7 @@ export const barGuides: Record<string, BarGuide> = {
     instagramPosts: ["https://www.instagram.com/br_lifeandwine/p/DNgHflWIy-I/", "https://www.instagram.com/matthew.hearle/reel/DbWFzhkMpe2/"],
     reviews: [
       { source: TIMEOUT, url: timeout, rating: "5 av 5", published: "oktober 2026", summary: "Naturvinsbaren som drivs av importören Wine Trade, känd för sin Beaujolais." },
+      { source: "Mitt i", url: "https://www.mitti.se/stockholm/sodermalm/efter-pandemin-hela-21-nya-krogar-pa-soder/", published: "mars 2022", summary: "Med bland de nya krogarna på Söder efter pandemin. Kockarna Alessandro Costa och Niek Meul hämtar idéer till menyn från sina barndomar i Italien och Belgien." },
     ],
   },
   "babette-stockholm": {
@@ -249,15 +265,24 @@ export const barGuides: Record<string, BarGuide> = {
     ],
   },
   "fabelbar-stockholm": { bookingNote: "Bokning via mejl eller Instagram, annars drop-in.", email: "fabelbar@fabelbar.se", instagramPosts: ["https://www.instagram.com/crumbleandwine/p/CWlcWUTsg2D/", "https://www.instagram.com/michelle_hsng/reel/DafUe28s9Va/"] },
-  "klover-stockholm": { bookingNote: "Tar inte bokningar.", instagramPosts: ["https://www.instagram.com/jennyfrennberg/reel/DV0_vcvCF4K/"] },
+  "klover-stockholm": { bookingNote: "Tar inte bokningar.", instagramPosts: ["https://www.instagram.com/jennyfrennberg/reel/DV0_vcvCF4K/"],
+    reviews: [
+      { source: "Mitt i", url: "https://www.mitti.se/stockholm/kungsholmen/paret-svor-en-ed-och-oppnade-dromkrogen-i-fredhall/", published: "mars 2026", summary: "Suzanna El Khoury och Måns Magnusson sa upp sig från sina jobb för att öppna vinbar i Fredhäll, och tycker att det är kul att vara med när området byter generation." },
+    ],
+  },
   "bar-la-lune-goteborg": {
     instagramPosts: ["https://www.instagram.com/albazreviews/reel/Dd_Xc0eAzU2/", "https://www.instagram.com/vintarar/reel/C3-fbqUCdN6/"],
     email: "info@barlalune.se",
     reviews: [
       { source: WG, url: wg("restaurants/12144-"), rating: "Fine Level", published: "juni 2022", summary: "Har gått från liten vinbar till mer restaurang, med bättre mat och bordsbokning, och vinerna är fortfarande skälet att stanna." },
+      { source: "GP", url: "https://www.gp.se/kultur/restaurang/recension-gp-testar-bar-la-lune-i-goteborg.edbda1fb-9d2d-4d9c-99bc-dc2a103b995f", published: "december 2022", summary: "Oscar Ahlvin har gjort om den populära vinbaren till restaurang. Lika trångt och stökigt som förut och samma goda naturviner, men nu också några riktigt fina rätter." },
     ],
   },
-  "folk-goteborg": { booking: "https://module.lafourchette.com/sv_SE/module/620097-3c0bb", email: "hej@folkgbg.se", phone: "072-236 20 34", instagramPosts: ["https://www.instagram.com/isitfunky/reel/DgYRLyKCMuc/"] },
+  "folk-goteborg": { booking: "https://module.lafourchette.com/sv_SE/module/620097-3c0bb", email: "hej@folkgbg.se", phone: "072-236 20 34", instagramPosts: ["https://www.instagram.com/isitfunky/reel/DgYRLyKCMuc/"],
+    reviews: [
+      { source: "GP", url: "https://www.gp.se/kultur/restaurang/guide-har-ar-goteborgs-basta-vinbarer.70735272-6f43-429b-9eb3-da4a979c38cf", published: "februari 2025", summary: "Med i GP:s guide till Göteborgs bästa vinbarer. Minst tolv viner på glas varje dag, roliga flaskor till vänliga priser och en vinsafari med tre små glas." },
+    ],
+  },
   "julie-malmo": {
     instagramPosts: ["https://www.instagram.com/julialoennegren/p/Ck4NcACNDrT/"],
     bookingNote: "Bara drop-in. Vinkällaren går att boka för provningar.",
@@ -265,10 +290,15 @@ export const barGuides: Record<string, BarGuide> = {
     phone: "073-503 75 60",
     reviews: [
       { source: WG, url: wg("bars/10639-"), rating: "Masters Level", published: "april 2020", summary: "Sprudlande naturvinsbar med ett fint ostutbud, som fylls snabbt efter jobbet och har en sommelier som alltid hittar en plats." },
+      { source: "Thatsup", url: "https://thatsup.se/malmo/guide/guiden-till-malmos-basta-vinbarer", published: "läst december 2026", summary: "Med i Thatsups guide till Malmös bästa vinbarer som en naturvinsoas på Gamla Väster. Vinrum vid dörren, ost och chark, och sommelierer som gärna guidar bland naturvinerna." },
     ],
   },
   // Öppettider från avavinbar.se, lästa 12 december 2026.
-  "ava-vinbar-malmo": { hours: "Måndag–torsdag 17–22, fredag–lördag 16–24.", hoursSchema: ["Mo-Th 17:00-22:00", "Fr-Sa 16:00-24:00"], bookingNote: "Mest drop-in. Bokning tidigast två veckor och senast en dag i förväg.", booking: "https://avavinbar.se/boka/", email: "hej@avavinbar.se", instagramPosts: ["https://www.instagram.com/avavinbar/reel/DfmET36Rrkd/"] },
+  "ava-vinbar-malmo": { hours: "Måndag–torsdag 17–22, fredag–lördag 16–24.", hoursSchema: ["Mo-Th 17:00-22:00", "Fr-Sa 16:00-24:00"], bookingNote: "Mest drop-in. Bokning tidigast två veckor och senast en dag i förväg.", booking: "https://avavinbar.se/boka/", email: "hej@avavinbar.se", instagramPosts: ["https://www.instagram.com/avavinbar/reel/DfmET36Rrkd/"],
+    reviews: [
+      { source: "Thatsup", url: "https://thatsup.se/malmo/guide/guiden-till-malmos-basta-vinbarer", published: "läst december 2026", summary: "Med i Thatsups guide till Malmös bästa vinbarer. Listan byts hela tiden, men det finns alltid gott om naturvin och pet nat på glas och flaska, och mest vegetariska smårätter." },
+    ],
+  },
   "far-i-hatten-malmo": {
     instagramPosts: ["https://www.instagram.com/dryckesbutiken_sverige/p/De9Fa2bDa6t/"],
     booking: "https://www.farihatten.se/boka-bord",
@@ -276,6 +306,7 @@ export const barGuides: Record<string, BarGuide> = {
     phone: "040-615 36 51",
     reviews: [
       { source: WG, url: wg("restaurants/8041-"), rating: "Very Fine Level", published: "maj 2021", summary: "Svår att sätta i ett fack: både mysigt krypin med fokus på hantverket och folkfest i Folkets park." },
+      { source: "Thatsup", url: "https://thatsup.se/malmo/guide/guiden-till-malmos-basta-vinbarer", published: "läst december 2026", summary: "Med i Thatsups guide till Malmös bästa vinbarer: vedugnspizza och naturvin mitt i Folkets park, med en lång vinlista." },
     ],
   },
   "riket-malmo": {
@@ -290,12 +321,32 @@ export const barGuides: Record<string, BarGuide> = {
       { source: WG, url: wg("restaurants/8876-"), rating: "Very Fine Level", published: "september 2020", summary: "Naturvin och en lite punkig stämning vid Davidshallstorg, där både mys och fest står på max." },
     ],
   },
-  "vinkiosken-orebro": { bookingNote: "Tar inte bokningar.", email: "vinkiosken@gmail.com", phone: "019-554 25 21", instagramPosts: ["https://www.instagram.com/restaurangveto/p/DfZr77dMgg_/"] },
-  "lokal-uppsala": { bookingNote: "Bokning via mejl.", email: "lokalvinbar@gmail.com", instagramPosts: ["https://www.instagram.com/backyardwines.se/p/DfevkrbNf4B/"] },
+  "vinkiosken-orebro": { bookingNote: "Tar inte bokningar.", email: "vinkiosken@gmail.com", phone: "019-554 25 21", instagramPosts: ["https://www.instagram.com/restaurangveto/p/DfZr77dMgg_/"],
+    reviews: [
+      { source: "NA", url: "https://www.na.se/naringsliv/snart-oppnar-en-ny-vinbar-i-orebro-bra-att-det-hander-lite-runt-jarntorget/", published: "mars 2019", summary: "Inför öppningen 1 april 2019 i Hachis lokaler vid Järntorget: Vinkiosken skulle bli först i Örebro med att bara servera naturvin." },
+    ],
+  },
+  "lokal-uppsala": { bookingNote: "Bokning via mejl.", email: "lokalvinbar@gmail.com", instagramPosts: ["https://www.instagram.com/backyardwines.se/p/DfevkrbNf4B/"],
+    reviews: [
+      { source: "UNT", url: "https://www.unt.se/kultur/recension/artikel/krogpatrullen-gar-pa-lokal-och-hyllar-allt-utom-maten/jp281qqr", published: "september 2025", summary: "Krogpatrullen hyllar allt utom maten. Här är vinet huvudrätten, med gott om roliga flaskor, avslappnad stämning och en blandad publik." },
+    ],
+  },
   // Öppettider från laruelle.se/kontakt, lästa 12 december 2026. Inga stängningstider på vardagar, så inget hoursSchema.
-  "la-ruelle-uppsala": { hours: "Tisdag–torsdag från 17, fredag från 16 (köket öppnar 17), lördag lunch 12.30–15.30 och från 17, söndag 17–21.", booking: "https://app.bokabord.se/reservation/?hash=1f313ac09891d2a413fd44eb23c8aa51&version=new", email: "info@laruelle.se", phone: "018-55 00 10", instagramPosts: ["https://www.instagram.com/isabellewalllin/p/CfEh1AsDkvp/"] },
-  "bar-minimal-goteborg": { instagramPosts: ["https://www.instagram.com/fasenvadgott/p/DOfkTXIjPQA/"] },
-  "hornstulls-bodega-stockholm": { instagramPosts: ["https://www.instagram.com/signesvintips/p/DdjSkbzAmTI/", "https://www.instagram.com/stockholmfood/reel/DeoFxcgN5NY/"] },
+  "la-ruelle-uppsala": { hours: "Tisdag–torsdag från 17, fredag från 16 (köket öppnar 17), lördag lunch 12.30–15.30 och från 17, söndag 17–21.", booking: "https://app.bokabord.se/reservation/?hash=1f313ac09891d2a413fd44eb23c8aa51&version=new", email: "info@laruelle.se", phone: "018-55 00 10", instagramPosts: ["https://www.instagram.com/isabellewalllin/p/CfEh1AsDkvp/"],
+    reviews: [
+      { source: "UNT", url: "https://www.unt.se/nyheter/recension/artikel/hog-matniva-pa-stimmiga-la-ruelle-nypremiar-for-krogpatrullen/l7o7mwwr", published: "maj 2022", summary: "En liten, rustik och stimmig bistro i Bredgränd. Krogpatrullen ger matnivån gott betyg och berömmer särskilt skyer och såser, även om alla rätter inte är lika spännande." },
+    ],
+  },
+  "bar-minimal-goteborg": { instagramPosts: ["https://www.instagram.com/fasenvadgott/p/DOfkTXIjPQA/"],
+    reviews: [
+      { source: "GP", url: "https://www.gp.se/kultur/restaurang/trottnade-pa-att-ha-pizzaparty-hemma-oppnade-bar-minimal.ccbcb290-8bfe-4761-ba96-324b9e9df011", published: "april 2022", summary: "Om öppningen vid Skanstorget: grundarna tröttnade på att ha pizzaparty hemma och öppnade krog med pizza, smårätter och naturvin." },
+    ],
+  },
+  "hornstulls-bodega-stockholm": { instagramPosts: ["https://www.instagram.com/signesvintips/p/DdjSkbzAmTI/", "https://www.instagram.com/stockholmfood/reel/DeoFxcgN5NY/"],
+    reviews: [
+      { source: "Mitt i", url: "https://www.mitti.se/kultur-krog-noje/ny-vinbodega-oppnar-pa-sodermalm/", published: "januari 2022", summary: "Tjoget-gruppen har köpt rapparen Petters lokal och öppnar vinbaren Hornstulls Bodega." },
+    ],
+  },
   "vaxthuset-stockholm": { instagramPosts: ["https://www.instagram.com/happycow/p/DJcFFeOquKF/"] },
   "bar-oas-stockholm": { instagramPosts: ["https://www.instagram.com/signesvintips/p/Ddmg8N4kbDG/"] },
   "kakes-kompis-stockholm": {
