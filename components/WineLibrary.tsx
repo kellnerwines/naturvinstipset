@@ -26,9 +26,11 @@ export default function WineLibrary({ wines, ratings, initial, lockShop }: {
     for (const v of vals) if (v) m.set(v, (m.get(v) ?? 0) + 1);
     return [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "sv"));
   };
+  // Butiker och importörer är många, så de står i bokstavsordning i stället för efter antal.
+  const alpha = (vals: string[]) => count(vals).sort((a, b) => a[0].localeCompare(b[0], "sv"));
   const options: LibraryOptions = {
-    shops: count(wines.flatMap(shopsOf)).map(([name, n]) => ({ value: shopSlug(name), label: name, n })),
-    importers: count(wines.map((w) => w.importer ?? "")).map(([name, n]) => ({ value: entitySlug(name), label: name, n })),
+    shops: alpha(wines.flatMap(shopsOf)).map(([name, n]) => ({ value: shopSlug(name), label: name, n })),
+    importers: alpha(wines.map((w) => w.importer ?? "")).map(([name, n]) => ({ value: entitySlug(name), label: name, n })),
     types: count(wines.map((w) => w.wineType)).map(([name, n]) => ({ value: entitySlug(name), label: name, n })),
     countries: count(wines.map((w) => w.country)).map(([name, n]) => ({ value: entitySlug(name), label: name, n })),
   };
