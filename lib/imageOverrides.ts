@@ -152,7 +152,6 @@ export const CUTOUT_SLUGS = new Set<string>([
   // ExpertWine, utan bild hos Systembolaget (2026-12-20): frilagda flaskbilder från expertwine.se
   // (Enigma visar etiketten från 2004, samma utformning); Crémant de Bourgogne från domänens
   // sajt, utklippt med macOS motivutklipp. Crémanten och Le Quarts Chapeau väntar på godkännande.
-  "sb-7423208",
   "sb-7339201",
   "sb-7465301",
   "sb-7661601",
