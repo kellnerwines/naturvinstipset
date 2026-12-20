@@ -261,6 +261,32 @@ Le Fantasque görs på arinarnoa, en ovanlig blå druva som är en korsning av t
     description: "Ren syrah från Wenny et Gabriel Tari i Languedoc.",
     longDescription: `Pure Syrah kommer från Wenny et Gabriel Tari i Languedoc och säljs som Pays d'Oc. Ett rött vin från 2019 på 13 procent, och producenten uppger att det är ett naturvin.`,
   },
+  // Domaine du Chétif Quart (d'Heilly-Huberdeau): domänens egen sajt och Systembolagets uppgifter,
+  // lästa 2026-12-20, samt importören Tomas Theorins mejl 2026-12-19–20.
+  "5709501": {
+    description: "Crémant på chardonnay från Domaine du Chétif Quart i Côte Chalonnaise, ekologiskt sedan 1978.",
+    longDescription: `Domaine du Chétif Quart drivs av familjen d'Heilly-Huberdeau i Cercot, vid foten av Mont Avril i Côte Chalonnaise. De har 6 hektar i Moroges, Jambles och Givry och har odlat ekologiskt sedan 1978. I dag sköts vingårdarna mest av sonen Lucas.
+
+Alla crémanter görs på gården med handplockade druvor och egen jästkultur. Andra jäsningen sker i flaskan, och flaskorna vänds för hand innan de degorgeras. Den här crémanten är enligt Systembolaget gjord på chardonnay, 13 procent, och producenten uppger att det är ett naturvin.`,
+  },
+  "7266001": {
+    description: "Rosé crémant på pinot noir från Domaine du Chétif Quart, minst ett år på jästfällningen.",
+    longDescription: `Domaine du Chétif Quart drivs av familjen d'Heilly-Huberdeau i Cercot, vid foten av Mont Avril i Côte Chalonnaise. De har 6 hektar i Moroges, Jambles och Givry och har odlat ekologiskt sedan 1978. I dag sköts vingårdarna mest av sonen Lucas.
+
+Alla crémanter görs på gården med handplockade druvor och egen jästkultur. Andra jäsningen sker i flaskan, och flaskorna vänds för hand innan de degorgeras. Rosén är ren pinot noir och ligger minst tolv månader på jästfällningen. Domänen beskriver den som frisk med röda bär, och 2025 valdes den ut till Bourgognes vinråds Cave de Prestige. Årgång 2024, 13 procent.`,
+  },
+  "7637101": {
+    description: "Domänens finaste crémant, Prestige, med minst två år på jästfällningen och extra brut-dosering.",
+    longDescription: `Domaine du Chétif Quart drivs av familjen d'Heilly-Huberdeau i Cercot, vid foten av Mont Avril i Côte Chalonnaise. De har 6 hektar i Moroges, Jambles och Givry och har odlat ekologiskt sedan 1978. I dag sköts vingårdarna mest av sonen Lucas.
+
+Alla crémanter görs på gården med handplockade druvor och egen jästkultur. Andra jäsningen sker i flaskan, och flaskorna vänds för hand innan de degorgeras. Prestige är chardonnay med pinot noir och aligoté och ligger minst 24 månader på jästfällningen innan den doseras som extra brut. Årgång 2022, 13 procent.`,
+  },
+  "7927001": {
+    description: "Le Quart Chapeau: pinot noir från domänens bästa sluttningar på Mont Avril, mjuk och kraftfull.",
+    longDescription: `Domaine du Chétif Quart drivs av familjen d'Heilly-Huberdeau i Cercot, vid foten av Mont Avril i Côte Chalonnaise. De har 6 hektar i Moroges, Jambles och Givry och har odlat ekologiskt sedan 1978. I dag sköts vingårdarna mest av sonen Lucas.
+
+Le Quart Chapeau görs på pinot noir från ett urval av domänens bästa stockar, i sluttningen mot syd och sydost på Mont Avril. Druvorna skördas fullmogna och vinet får en lång lagring, vilket enligt domänen ger ett mjukt och kraftfullt vin som går att dricka ungt eller spara några år. Årgång 2023, 15 procent.`,
+  },
   // ── Fields Wine Company ──
   "7401501": {
     description: "Rosé från biodynamiska Meinklang: pinot noir, zweigelt, blaufränkisch och sankt laurent. 10,5 procent.",
