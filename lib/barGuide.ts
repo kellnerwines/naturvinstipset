@@ -54,9 +54,10 @@ export const barGuides: Record<string, BarGuide> = {
     ],
   },
   "bar-europa-stockholm": {
-    // Öppettider och kontakt från bareuropa.eu, lästa 20 december 2026.
-    hours: "Tisdag–torsdag 16–23, fredag 16–01, lördag 14–01.",
-    hoursSchema: ["Tu-Th 16:00-23:00", "Fr 16:00-01:00", "Sa 14:00-01:00"],
+    // Öppettider från deras Instagram (december 2026), som Simon bedömer stämmer bättre än sajten
+    // (sajten säger lördag 14–01). Kontakt från bareuropa.eu, läst 20 december 2026.
+    hours: "Tisdag–torsdag 16–23, fredag–lördag 16–01.",
+    hoursSchema: ["Tu-Th 16:00-23:00", "Fr-Sa 16:00-01:00"],
     booking: "https://app.bokabord.se/reservation/?hash=afccce1cade55d890fb783bf55c5de4b",
     email: "hej@bareuropa.eu",
     phone: "08-22 65 40",
