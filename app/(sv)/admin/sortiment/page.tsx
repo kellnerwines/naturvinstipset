@@ -17,8 +17,16 @@ export const metadata: Metadata = { title: "Hela sortimentet", robots: { index: 
 
 const importer = (e: ReleaseEntry) => (e.supplier ? importerName(e.supplier) : "Okänd importör");
 
-export default async function SortimentAdminPage() {
+const ERRORS: Record<string, string> = {
+  nummer: "Skriv ett artikelnummer med bara siffror.",
+  finns: "Vinet finns redan på sajten.",
+  lista: "Vinet finns redan i genomgången.",
+  saknas: "Hittade inget vin med det numret hos Systembolaget.",
+};
+
+export default async function SortimentAdminPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   if (!(await isAuthenticated())) redirect("/admin");
+  const { fel, nr, tillagd } = await searchParams;
   const state = await getAssortment();
   const entries = state?.entries ?? [];
   const count = (s: ReleaseStatus) => entries.filter((e) => e.status === s).length;
@@ -53,6 +61,20 @@ export default async function SortimentAdminPage() {
           </div>
           <SyncNowButton estimateSeconds={250} endpoint="/api/cron/sortiment" label="Läs vidare nu" />
         </div>
+
+        <form action="/api/admin/sortiment" method="post" className={`${card} flex flex-wrap items-end gap-3`}>
+          <div className="grow max-w-xl">
+            <h2 className="font-bold">Lägg till med artikelnummer</h2>
+            <p className="text-sm text-[var(--muted)] mt-1">
+              För viner som listan har missat, t.ex. efter tips från en importör. Produktsidan läses direkt och vinet hamnar
+              bland importörens kandidater, där du godkänner det som vanligt.
+            </p>
+            {fel ? <p className="text-sm text-red-700 mt-2">{ERRORS[fel] ?? "Något gick fel."}{nr ? ` (${nr})` : ""}</p> : null}
+            {tillagd ? <p className="text-sm text-[var(--green-dark)] mt-2">{tillagd} är tillagt bland kandidaterna.</p> : null}
+          </div>
+          <input name="nr" inputMode="numeric" required placeholder="t.ex. 7266001" aria-label="Artikelnummer" className="border border-[var(--rule)] rounded px-3 py-2 text-sm w-40" />
+          <button type="submit" className="text-sm font-semibold bg-[var(--green-dark)] text-white rounded px-4 py-2">Lägg till</button>
+        </form>
 
         {importers.map(([name, list]) => {
           const group = (s: ReleaseStatus[]) => list.filter((e) => s.includes(e.status));

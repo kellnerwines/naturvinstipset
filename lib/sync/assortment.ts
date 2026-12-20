@@ -63,6 +63,19 @@ function toQueued(p: SearchProduct): QueuedWine {
 }
 
 /**
+ * Ett vin som admin lägger till för hand med artikelnummer, när listan har missat det (t.ex. ett tips
+ * från en importör). Det hamnar alltid bland kandidaterna så att admin ser det, med regelns skäl.
+ */
+export function addManualEntry(state: AssortmentState, data: Record<string, unknown>, now: string): { state: AssortmentState; entry: ReleaseEntry } | null {
+  const nr = String(data.productNumber ?? "");
+  if (!nr || state.entries.some((e) => e.nr === nr)) return null;
+  const { pass, reasons } = scoreStrict(data);
+  const price = Math.round(Number(data.price ?? data.priceInclVat ?? 0)); // produktsidan har priceInclVat, söklistan price
+  const entry: ReleaseEntry = { ...toQueued({ ...(data as unknown as SearchProduct), price }), status: "kandidat", reasons: [...reasons, ...(pass ? [] : ["klarar inte regeln"]), "tillagt för hand"], checkedAt: now };
+  return { state: { ...state, queue: state.queue.filter((q) => q.nr !== nr), entries: [...state.entries, entry] }, entry };
+}
+
+/**
  * En körning: listar om sortimentet när listan är äldre än en vecka, och läser sedan produktsidor
  * ur kön tills tiden är slut. `skip(nr)` är sant för viner som redan finns på sajten eller i släppen.
  * Befintliga poster behålls som de är (admins beslut skrivs aldrig över); priset följer Systembolaget.
