@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { emptyAssortment, scanAssortment, scoreStrict } from "./assortment";
+import { addManualEntry, emptyAssortment, scanAssortment, scoreStrict } from "./assortment";
 
 describe("scoreStrict", () => {
   it("godkänner ekologiskt märkt och spontanjäst", () => {
@@ -49,5 +49,23 @@ describe("scanAssortment", () => {
     const state = { ...emptyAssortment(), listedAt: "2026-12-15T01:00:00.000Z", queue: [{ nr: "123401", name: "Vin", producer: "P", wineType: "Rött vin", price: 199, launchDate: "" }] };
     const r = await scanAssortment(state, (nr) => nr === "123401", Date.now(), "2026-12-16T01:00:00.000Z");
     expect(r.state.queue).toHaveLength(0);
+  });
+});
+
+describe("addManualEntry", () => {
+  const data = { productNumber: "7266001", productNameBold: "Earl D'Heilly Huberdeau", productNameThin: "Crémant de Bourgogne Rosé", producerName: "EARL D´Heilly Huberdeau", supplierName: "ExpertWine Naturvin", categoryLevel2: "Mousserande vin", priceInclVat: 259, productLaunchDate: "2026-04-13T00:00:00", images: [], isOrganic: true };
+
+  it("lägger till vinet som kandidat med regelns skäl och tar bort det ur kön", () => {
+    const state = { ...emptyAssortment(), queue: [{ nr: "7266001", name: "x", producer: "", wineType: "", price: 0, launchDate: "" }] };
+    const r = addManualEntry(state, data, "2026-12-20T12:00:00.000Z")!;
+    expect(r.entry).toMatchObject({ nr: "7266001", name: "Earl D'Heilly Huberdeau, Crémant de Bourgogne Rosé", supplier: "ExpertWine Naturvin", wineType: "Mousserande vin", price: 259, launchDate: "2026-04-13", status: "kandidat" });
+    expect(r.entry.reasons).toEqual(["ekologiskt enligt Systembolaget", "inget om spontanjäsning", "klarar inte regeln", "tillagt för hand"]);
+    expect(r.state.queue).toHaveLength(0);
+    expect(r.state.entries).toHaveLength(1);
+  });
+
+  it("skriver aldrig över en befintlig post", () => {
+    const first = addManualEntry(emptyAssortment(), data, "2026-12-20T12:00:00.000Z")!;
+    expect(addManualEntry(first.state, data, "2026-12-21T12:00:00.000Z")).toBeNull();
   });
 });
