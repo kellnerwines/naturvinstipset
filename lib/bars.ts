@@ -45,6 +45,18 @@ export const bars: Bar[] = [
     image: "/barer/ambar-stockholm.jpg", imageApproved: false,
   },
   {
+    slug: "bar-europa-stockholm", name: "Bar Europa", city: "Stockholm", address: "Bysistorget 6", neighborhood: "Södermalm",
+    lat: 59.3184, lng: 18.05592, website: "https://www.bareuropa.eu", instagram: "bareuropa.eu",
+    type: "Vinbar", wine_focus: "Naturvin på tapp", food: true,
+    description: "Liten bar vid Bysistorget som öppnade 2024 och ägs av ett tjugotal vänner. Naturvin på tapp, öl och små och större rätter från Medelhavet, och menyn kommer som ett kvitto. Stimmigt och lite alla-känner-alla, med uteservering mot torget.",
+  },
+  {
+    slug: "bar-ingrid-stockholm", name: "Bar Ingrid", city: "Stockholm", address: "Olof Palmes gata 12", neighborhood: "City",
+    lat: 59.33626, lng: 18.0613, website: "https://www.baringrid.se", instagram: "bar_ingrid_",
+    type: "Vinbar", wine_focus: "Naturvin", food: true,
+    description: "Vinbar i en gammal frisörsalong vägg i vägg med bageriet Le Violon Dingue, nära Hötorget. Familjen bakom bageriet driver den, och maten är enkel och byggd kring bröd, som grilled cheese och ribollita, till naturvin. Bara drop-in, och det är fullt redan när de öppnar.",
+  },
+  {
     slug: "alba-vinbar-stockholm", name: "Alba Nytorget", city: "Stockholm", address: "Skånegatan 88", neighborhood: "Södermalm",
     lat: 59.31244, lng: 18.08148, website: "https://albavinbar.se", instagram: "alba_nytorget",
     type: "Vinbar", wine_focus: "Naturvin från småskaliga producenter", food: true,

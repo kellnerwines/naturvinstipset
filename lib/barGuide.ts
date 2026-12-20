@@ -53,6 +53,26 @@ export const barGuides: Record<string, BarGuide> = {
       { source: TIMEOUT, url: timeout, rating: "4 av 5", published: "oktober 2026", summary: "Ungefär en tredjedel av listan är orangevin, och det finns sherry och dumplings. Känns mer som ett vardagsrum än en bar." },
     ],
   },
+  "bar-europa-stockholm": {
+    // Öppettider och kontakt från bareuropa.eu, lästa 20 december 2026.
+    hours: "Tisdag–torsdag 16–23, fredag 16–01, lördag 14–01.",
+    hoursSchema: ["Tu-Th 16:00-23:00", "Fr 16:00-01:00", "Sa 14:00-01:00"],
+    booking: "https://app.bokabord.se/reservation/?hash=afccce1cade55d890fb783bf55c5de4b",
+    email: "hej@bareuropa.eu",
+    phone: "08-22 65 40",
+    reviews: [
+      { source: "SvD", url: "https://www.svd.se/a/q6JEl1/sodermalms-soligaste-uteserveringar", published: "maj 2026", summary: "Pyttelilla Bar Europa har varit en snackis sedan öppningen. Den ägs av ett tjugotal kompisar som ville ha ett gemensamt vardagsrum, och det har lyckats: alla känner alla, och uteserveringen har solen och utsikt över torget." },
+    ],
+  },
+  "bar-ingrid-stockholm": {
+    // Öppettider från baringrid.se, lästa 20 december 2026.
+    hours: "Tisdag–torsdag 16–22, fredag–lördag 16–23.",
+    hoursSchema: ["Tu-Th 16:00-22:00", "Fr-Sa 16:00-23:00"],
+    bookingNote: "Bara drop-in.",
+    reviews: [
+      { source: "SvD", url: "https://www.svd.se/a/PpEG4z/krogrecension-bar-ingrid-slarvas-har-och-dar-men-inte-med-vinet", rating: "3 av 6", published: "december 2024", summary: "Trångt, trevligt och fullsatt från öppningen. Maten är ojämn och servicen ibland slarvig, men personalen kan sina viner och vill hitta rätt." },
+    ],
+  },
   "alba-vinbar-stockholm": { email: "info@albavinbar.se", phone: "08-36 96 50", instagramPosts: ["https://www.instagram.com/alba_nytorget/reel/DgNpHrFtSEq/"] },
   "hosoi-stockholm": { booking: "https://app.bokabord.se/reservation/?hash=f5a66a20bf61b43e83df23c212c8cae0", email: "info@hosoistockholm.com", instagramPosts: ["https://www.instagram.com/stockholmfood/reel/C--wZVRNC9E/"],
     reviews: [
