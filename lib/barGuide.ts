@@ -302,8 +302,13 @@ export const barGuides: Record<string, BarGuide> = {
     // Öppnade 5 december 2026. Öppettider enligt deras Instagram 6 december; webbplatsen säger ännu "öppnar snart".
     hours: "Onsdag–söndag 15–21. Stängt måndag och tisdag.",
     hoursSchema: ["We-Su 15:00-21:00"],
+    booking: "https://booking.caspeco.net/se_kakekkb01/13",
     email: "hej@kakeskompis.se",
     instagramPosts: ["https://www.instagram.com/kakeskompis/p/DgidcK2CMWu/", "https://www.instagram.com/kakeskompis/p/DekECNOIfZl/"],
+    reviews: [
+      // Artikeln ligger bakom betalvägg; sammanfattningen bygger bara på rubrik, ingress och första stycket.
+      { source: "Mitt i", url: "https://www.mitti.se/stockholm/hagersten-alvsjo/charlie-och-rasmus-oppnar-bistro-i-grondal/", published: "4 december 2026", summary: "Charlie Holmstedt och Rasmus Olsson öppnar en bistro uppkallad efter sin egen surdeg, med bar, nya träbord och vinylskivor i drickabackar som gästerna själva får välja bland. Den ska bli Gröndalsbornas nya mötesplats." },
+    ],
   },
 };
 
