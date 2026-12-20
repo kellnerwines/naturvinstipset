@@ -96,9 +96,10 @@ export const bars: Bar[] = [
   },
   {
     slug: "hornstulls-bodega-stockholm", name: "Hornstulls Bodega", city: "Stockholm", address: "Hornsbruksgatan 24", neighborhood: "Hornstull",
-    lat: 59.31614, lng: 18.03479,
+    lat: 59.31614, lng: 18.03479, website: "https://www.hornstullsbodega.com",
     type: "Vinbar", wine_focus: "Naturvin", food: true,
     description: "Hornstulls första vinbar, öppnad 2014, med naturvin och medelhavsinspirerade rätter att dela. Öppet sent i helgerna. Ingår i Tjoget-gruppen.",
+    image: "/barer/hornstulls-bodega-stockholm.jpg", imageApproved: false,
   },
   {
     slug: "frammat-stockholm", name: "Främmat", city: "Stockholm", address: "Dalagatan 54", neighborhood: "Vasastan",
