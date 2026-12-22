@@ -25,6 +25,8 @@ export type SbData = {
   styles: { name: string; liters: Series }[];
   glogg: Series;
   alcoholFreeWine: Series;
+  /** antal vinartiklar i 9-serien (tillfälligt sortiment och webblanseringar) som sålde något, per år */
+  temporaryArticles: Series;
   /** rows: [land, färg, förpackning, eko, prisklass, liter per år …, artiklar per år …, kronor per år …] */
   cube: { countries: string[]; types: string[]; packages: string[]; bands: number[]; rows: number[][] };
   /** Fördjupning per region: produkterna som står för förändringen. */
@@ -37,6 +39,17 @@ export type SbData = {
     newArticles: { count: number; liters: number };
     products: number;
     top: { name: string; producer: string; type: string; package: string; volume: number; origin: string; bottle: number | null; liters: Series }[];
+    /** Tillfälligt sortiment och webblanseringar (Systembolagets 9-serie) som sålde något, per år. */
+    temporary: {
+      articles: Series;
+      liters: Series;
+      /** andel av alla vinartiklar i 9-serien samma år */
+      share: Series;
+      medianPrice: (number | null)[];
+      /** antal artiklar per prisklass (index som cube.bands) och år */
+      bands: Series[];
+      top: { name: string; producer: string; type: string; origin: string; price: number; volume: number; liters: number }[];
+    };
   }[];
   natural: {
     checked: string;
@@ -140,6 +153,12 @@ export function sbStats(d: SbData = raw as unknown as SbData) {
         driversShare: growth > 0 ? drivers.reduce((a, t) => a + t.added, 0) / growth : 0,
         types: f.types.map((t) => ({ ...t, series: t.liters, liters: lastTwo(t.liters), change: change(lastTwo(t.liters)), trend: trend(t.liters) })),
         bands: f.bands.map((b, i) => ({ name: bands[i].name, share: [lastTwo(b)[0] / (l[0] || 1), lastTwo(b)[1] / (l[1] || 1)] as Pair })),
+        temporary: {
+          ...f.temporary,
+          trend: trend(f.temporary.articles),
+          litersTrend: trend(f.temporary.liters),
+          bands: f.temporary.bands.map((b, i) => ({ name: bands[i].name, articles: b })),
+        },
       };
     }),
   };
