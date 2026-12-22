@@ -1,7 +1,7 @@
 // Daglig priskoll för Glas och vinsaker (lib/glasGuide.ts). Nordic Nest och KitchenTime hör
 // till samma koncern och har samma adresser, så deras produkter slås upp hos båda. Lägsta pris
-// vinner; vid lika pris KitchenTime, som har lägre frakt. Övriga butiker (Vinkylen) har egna
-// adresser, och deras produkter kollas bara hos butiken själv.
+// vinner; vid lika pris KitchenTime, som har lägre frakt. Övriga butiker (Vinkylen, Bagaren och
+// Kocken, Designtorget) har egna adresser, och deras produkter kollas bara hos butiken själv.
 //
 // Rea: butikerna stryker nästan alltid över leverantörens rekommenderade pris ("Rek. pris ...
 // är inte vårt tidigare pris"), och det är ingen rea. Bara när butiken själv visar priset i rött
@@ -14,6 +14,8 @@ export const SHOP_ORIGIN: Record<GlassShop, string> = {
   "Nordic Nest": "https://www.nordicnest.se",
   KitchenTime: "https://www.kitchentime.se",
   Vinkylen: "https://www.vinkylen.se",
+  "Bagaren och Kocken": "https://www.bagarenochkocken.se",
+  Designtorget: "https://designtorget.se",
 };
 /** Butiker med samma adresser och bilder, där samma produkt kan jämföras. */
 const SISTER_SHOPS: GlassShop[] = ["Nordic Nest", "KitchenTime"];

@@ -97,7 +97,7 @@ export default async function GlasOchVinsakerPage() {
       </p>
       {/* Märkningen följer Adtractions villkor för Nordic Nest och KitchenTime: högst upp, med annonsörernas namn. */}
       <p className="text-sm text-black/70 max-w-2xl mt-3">
-        <strong>Sidan innehåller reklam genom annonslänkar för Nordic Nest, KitchenTime och Vinkylen.</strong> Köper du något via länkarna får vi en liten provision. Du betalar samma pris, och vi väljer produkterna själva.
+        <strong>Sidan innehåller reklam genom annonslänkar för Nordic Nest, KitchenTime, Vinkylen, Bagaren och Kocken och Designtorget.</strong> Köper du något via länkarna får vi en liten provision. Du betalar samma pris, och vi väljer produkterna själva.
       </p>
 
       <nav aria-label="Avsnitt" className="flex flex-wrap gap-2 mt-8">
