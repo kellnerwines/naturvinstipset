@@ -68,4 +68,18 @@ describe("checkGlassPrices", () => {
     const p = withPrices([{ id: "v", title: "", intro: "", products: [vk] }], check)[0].products[0];
     expect(p).toMatchObject({ priceSek: 2499, image: vk.image, url: vk.url, shop: "Vinkylen" });
   });
+  it("Bagaren och Kocken och Designtorget läses utan variant i adressen", async () => {
+    const dt = { brand: "Ferm Living", name: "Ripple vinglas", priceSek: 465, shop: "Designtorget" as const,
+      url: "https://designtorget.se/vinglas-ripple-2-p-p6704/", image: "https://designtorget.se/image/14290/x.jpg" };
+    const bk = { brand: "Pulltex", name: "Ishink", priceSek: 330, shop: "Bagaren och Kocken" as const,
+      url: "https://www.bagarenochkocken.se/p/pulltex-ishink-transparent_31952/", image: "https://media.enad.io/x.jpg" };
+    const pages: Record<string, string> = {
+      [dt.url]: `<script type="application/ld+json">${JSON.stringify({ "@type": "Product", sku: "2007694", offers: { price: 465, availability: "OutOfStock" } })}</script>`,
+      [bk.url]: `<script type="application/ld+json">${JSON.stringify({ "@type": "Product", sku: "31952", offers: [{ price: 299, availability: "https://schema.org/InStock" }] })}</script>`,
+    };
+    const { check, missing } = await checkGlassPrices([dt, bk], async (u) => pages[u] ?? null);
+    expect(missing).toEqual([]);
+    expect(check.prices[productKey(dt.url)]).toEqual({ shop: "Designtorget", priceSek: 465, inStock: false });
+    expect(check.prices[productKey(bk.url)]).toEqual({ shop: "Bagaren och Kocken", priceSek: 299, inStock: true });
+  });
 });

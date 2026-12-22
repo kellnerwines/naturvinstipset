@@ -1,17 +1,19 @@
 // Glas och vinsaker: produkter som säljs hos butiker där vi har ett affiliateprogram
-// (Nordic Nest, KitchenTime och Vinkylen på Adtraction), utvalda av oss som det vi
+// (Nordic Nest, KitchenTime, Vinkylen, Bagaren och Kocken och Designtorget på Adtraction), utvalda av oss som det vi
 // rekommenderar. Butiker utan program tas inte med. Namn, storlek och
 // pris är butikens egna, lästa på produktsidan. Bilderna är butikens och
 // visas med butiken som källa. Omdömen (note) skriver vi själva; tomt fält
 // visas inte.
 
-export type GlassShop = "Nordic Nest" | "KitchenTime" | "Vinkylen";
+export type GlassShop = "Nordic Nest" | "KitchenTime" | "Vinkylen" | "Bagaren och Kocken" | "Designtorget";
 
 /** Spårningslänkar från Adtraction (kanal Naturvinstipset); produktsidan läggs på som url=. */
 const ADTRACTION: Record<GlassShop, string> = {
   "Nordic Nest": "https://to.nordicnest.se/t/t?a=1719022793&as=2143030638&t=2&tk=1",
   KitchenTime: "https://in.kitchentime.se/t/t?a=1871508225&as=2143030638&t=2&tk=1",
   Vinkylen: "https://at.vinkylen.se/t/t?a=1954032952&as=2143030638&t=2&tk=1",
+  "Bagaren och Kocken": "https://at.bagarenochkocken.se/t/t?a=1048502774&as=2143030638&t=2&tk=1",
+  Designtorget: "https://dot.designtorget.se/t/t?a=1105652948&as=2143030638&t=2&tk=1",
 };
 
 /** Länken ut till butiken, via Adtraction. Guiden tar bara med butiker där vi har ett program. */
@@ -37,7 +39,7 @@ export type GlassProduct = {
 export type GlassSection = { id: string; title: string; intro: string; products: GlassProduct[] };
 
 /** Datum då priserna i den här filen lästes; den dagliga priskollen ersätter dem. */
-export const PRICES_CHECKED = "2026-12-15";
+export const PRICES_CHECKED = "2026-12-22";
 
 const NN = "https://www.nordicnest.se";
 const nnImg = (path: string) => `${NN}/assets/blobs/${path}?preset=medium`;
@@ -46,6 +48,9 @@ const nnImg = (path: string) => `${NN}/assets/blobs/${path}?preset=medium`;
 const KT = "https://www.kitchentime.se";
 const ktImg = (path: string) => `${KT}/assets/blobs/${path}?preset=medium`;
 const VK = "https://www.vinkylen.se";
+const BK = "https://www.bagarenochkocken.se";
+const bkImg = (file: string) => `https://media.enad.io/20dccf88-6cf1-4912-a8a3-40dbcf6e8e0f/${file}`;
+const DT = "https://designtorget.se";
 
 export const GLASS_SECTIONS: GlassSection[] = [
   {
@@ -62,6 +67,10 @@ export const GLASS_SECTIONS: GlassSection[] = [
       { brand: "Spiegelau", name: "Authentis vitvinsglas", size: "4-pack, 42 cl", priceSek: 349, shop: "KitchenTime", url: `${KT}/varumarken/spiegelau/authentis-vitvinsglas-42cl-4-pack/?variantId=33751-01`, image: ktImg("spiegelau-authentis-vitvinsglas-42cl-4-pack-klar/33751-01-01-43b578d7ed.jpg") },
       { brand: "Riedel", name: "O Wine Tumbler Pinot/Nebbiolo, utan fot", size: "6 st, 69 cl", priceSek: 449, shop: "KitchenTime", url: `${KT}/varumarken/riedel/o-wine-tumbler-20arsjubileum-pinotnebbiolo-6-st/?variantId=614563-01`, image: ktImg("riedel-o-wine-tumbler-20-arsjubileum-pinotnebbiolo-6-st-69-cl/614563-01_1_ProductImageMain-c392b52f36.png") },
       { brand: "Zieher", name: "Vision Straight vinglas och Eddy mini karaff", size: "set, 2 glas och karaff", priceSek: 3895, shop: "KitchenTime", url: `${KT}/varumarken/zieher/eddy-mini-dekanteraresetvision-straight-vinglas-2pack/?variantId=611767-01`, image: ktImg("zieher-eddy-mini-dekanterareset-vision-straight-vinglas-2-pack-klar/611767-01_1_KTProductImageMain-0d669e236a.jpeg") },
+      { brand: "Portolino Living", name: "Vinglas Pinot Noir", size: "2-pack, 67 cl", priceSek: 399, shop: "Designtorget", url: `${DT}/vinglas-pinot-noir-67-cl-2-pack/`, image: `${DT}/image/18961/pinotnoir1.jpg` },
+      { brand: "Ferm Living", name: "Ripple vinglas", size: "2-pack, 27 cl", priceSek: 465, shop: "Designtorget", url: `${DT}/vinglas-ripple-2-p-p6704/`, image: `${DT}/image/14290/fermliving_2002966_dt_1.jpg` },
+      { brand: "&Klevering", name: "Vinglas Cantine", size: "2-pack, 0,2 l", priceSek: 595, shop: "Designtorget", url: `${DT}/vinglas-cantine-2-pck/`, image: `${DT}/image/22000/cantineglas3.jpg` },
+      { brand: "Pulltex", name: "Vinglasborste med ergonomiskt handtag", priceSek: 109, shop: "Bagaren och Kocken", url: `${BK}/p/pulltex-vinglasborste-med-ergonomiskt-handtag_31985/`, image: bkImg("qNOfkUkTVhpN-pulltex-vinglasboerste-med-ergonomisk-haandtag-p-107-737-00-31985-1.jpg") },
     ],
   },
   {
@@ -78,7 +87,7 @@ export const GLASS_SECTIONS: GlassSection[] = [
   {
     id: "karaffer",
     title: "Karaffer",
-    intro: "Att hälla upp vinet i, från en halvliter till drygt en liter.",
+    intro: "Att hälla upp vinet i, från en halvliter till två liter.",
     products: [
       { brand: "Riedel", name: "Karaff Cabernet", size: "1,05 l", priceSek: 426, shop: "KitchenTime", url: `${KT}/varumarken/riedel/karaff-cabernet/?variantId=609355-01`, image: ktImg("riedel-karaff-cabernet-105-l/609355-01_01_ProductImageMain-a727cf43b9.jpeg") },
       { brand: "Riedel", name: "Veloce karaff", size: "1,3 l", priceSek: 419, shop: "KitchenTime", url: `${KT}/varumarken/riedel/riedel-veloce-karaff/?variantId=630484-01`, image: ktImg("riedel-riedel-veloce-karaff-13-l/630484-01_1_ProductImageMain-87c538303a.png") },
@@ -88,6 +97,9 @@ export const GLASS_SECTIONS: GlassSection[] = [
       { brand: "Dorre", name: "Vinny vinkaraff", size: "0,5 l", priceSek: 159, shop: "KitchenTime", url: `${KT}/varumarken/dorre/vinny-vinkaraff/?variantId=711144-01`, image: ktImg("dorre-vinny-vinkaraff-glas-05-l-175x142-cm/711144-01_01_ProductImageMain-82465eb14d.png") },
       { brand: "Zieher", name: "Eddy mini karaff", size: "80 cl", priceSek: 1470, shop: "KitchenTime", url: `${KT}/varumarken/zieher/eddy-mini-dekanterare-80-cl/?variantId=611766-01`, image: ktImg("zieher-eddy-mini-dekanterare-80-cl-klar/611766-01_1_KTProductImageMain-bfc55fc14d.jpeg") },
       { brand: "Riedel", name: "Rengöringskulor för karaff", priceSek: 107, shop: "KitchenTime", url: `${KT}/varumarken/riedel/flaskrengoring-kulor/?variantId=609352-01`, image: ktImg("riedel-flaskrengoring-kulor-svart/609352-01_1_KTProductImageMain-0e82621e63.jpeg") },
+      { brand: "Created by Designtorget", name: "Karaff Krås", size: "1 l", priceSek: 149, shop: "Designtorget", url: `${DT}/karaff-kras-1-liter/`, image: `${DT}/image/16634/karaffkras1liter1.jpg` },
+      { brand: "Mareld", name: "Vinkaraff", size: "2 l", priceSek: 549, shop: "Bagaren och Kocken", url: `${BK}/p/mareld-vinkaraff-2-liter_64373/`, image: bkImg("rBoqvHjqzunI-mareld-vinkaraffel-2-liter-d10684-64373-1.jpg") },
+      { brand: "Pulltex", name: "Karaffborste med ergonomiskt handtag", priceSek: 129, shop: "Bagaren och Kocken", url: `${BK}/p/pulltex-karaffborste-med-ergonomiskt-handtag_31955/`, image: bkImg("byGPNrcwKyUi-pulltex-karaffelboerste-p-107-724-00-31955-1.jpg") },
     ],
   },
   {
@@ -101,6 +113,7 @@ export const GLASS_SECTIONS: GlassSection[] = [
       { brand: "Zwilling", name: "Sommelier double-lever", size: "20 cm", priceSek: 719, shop: "Nordic Nest", url: `${NN}/varumarken/zwilling/zwilling-sommelier-doublelever-korkskruv-20-cm/?variantId=643093-01`, image: nnImg("zwilling-zwilling-sommelier-double-lever-korkskruv-20-cm-rostfritt-stal/643093-01_1_ProductImageMain-8c9af3a33e.png") },
       { brand: "Vacuvin", name: "Twister vridkorkskruv", priceSek: 238, shop: "KitchenTime", url: `${KT}/varumarken/vacuvin/vacuvin-twister-vridkorkskruv/?variantId=666840-01`, image: ktImg("vacuvin-vacuvin-twister-vridkorkskruv-svart/666840-01_01_ProductImageMain-eef56ce8e4.png") },
       { brand: "Dorre", name: "Kypare korkskruvöppnare", priceSek: 96, shop: "KitchenTime", url: `${KT}/varumarken/dorre/kypare-korkskruvoppnare/?variantId=506024-01`, image: ktImg("dorre-kypare-korkskruvoppnare-rostfritt-stal/506024-01_1_ProductImageMain-28552d1a5e.jpg") },
+      { brand: "Pulltex", name: "Pulltaps Basic vinöppnare, guld", priceSek: 199, shop: "Bagaren och Kocken", url: `${BK}/p/pulltex-pulltaps-basic-vinoppnare_59380/`, image: bkImg("sRuQdLYmTtZD-pulltex-pulltaps-basic-proptraekker-p-109-112-00-59380-1.jpg") },
     ],
   },
   {
@@ -111,6 +124,8 @@ export const GLASS_SECTIONS: GlassSection[] = [
       { brand: "Vacuvin", name: "Active vinkylare", size: "21 cm", priceSek: 165, shop: "KitchenTime", url: `${KT}/varumarken/vacuvin/vacuvin-active-vinkylare-21-cm/?variantId=628374-01`, image: ktImg("vacuvin-vacuvin-active-vinkylare-21-cm-silver/628374-01_1_ProductImageMain-d0fd7f29d9.png") },
       { brand: "HAY", name: "Essential Steel vinkylare", size: "19,5 x Ø12 cm", priceSek: 439, shop: "KitchenTime", url: `${KT}/varumarken/hay/essential-steel-vinkylare/?variantId=664260-01`, image: ktImg("hay-essential-steel-vinkylare-rostfritt-stal-195x12-cm/664260-01_01_ProductImageMain-7e56ded99c.png") },
       { brand: "Georg Jensen", name: "Bernadotte vinkylare", size: "Ø11,6 x 21,8 cm", priceSek: 1099, shop: "KitchenTime", url: `${KT}/varumarken/georg-jensen/bernadotte-vinkylare-o116x218-cm/?variantId=648798-01`, image: ktImg("georg-jensen-bernadotte-vinkylare-116x218-cm-rostfritt-stal/648798-01_1_ProductImageMain-6ec23b6d9a.png") },
+      { brand: "Pulltex", name: "Vinkylare med kardborrefäste", priceSek: 146, shop: "Bagaren och Kocken", url: `${BK}/p/pulltex-vinkylare-med-kardborrefaste_31986/`, image: bkImg("KkfyVSBZCINl-pulltex-vinkoeler-med-velcro-p-107-723-00-31986-1.jpg") },
+      { brand: "Pulltex", name: "Ishink, transparent", priceSek: 330, shop: "Bagaren och Kocken", url: `${BK}/p/pulltex-ishink-transparent_31952/`, image: bkImg("fZIeLfrnnsDw-pulltex-isspand-transparent-p-107-601-00-31952-1.jpg") },
     ],
   },
   {
@@ -135,6 +150,8 @@ export const GLASS_SECTIONS: GlassSection[] = [
       { brand: "Coravin", name: "Sparkling Stoppers", size: "2-pack", priceSek: 749, shop: "KitchenTime", url: `${KT}/varumarken/coravin/coravin-sparkling-stoppers-2pack/?variantId=600415-01`, image: ktImg("coravin-coravin-sparkling-stoppers-2-pack-7x7-cm/600415-01_1_KTProductImageMain-737b025b99.jpeg") },
       { brand: "Pulltex", name: "Silikonproppar", size: "2-pack", priceSek: 139, shop: "KitchenTime", url: `${KT}/varumarken/pulltex/silicone-wine-stoppers/?variantId=609316-01`, image: ktImg("pulltex-pulltex-silicone-wine-stoppers-2-pack/609316-01_1_ProductImageMain-0214a1c45f.png") },
       { brand: "Coravin", name: "Timeless Six+ vinsystem", priceSek: 3856, shop: "Nordic Nest", url: `${NN}/varumarken/coravin/coravin-timeless-six-vinsystem_930836/?variantId=600410-01`, image: nnImg("coravin-coravin-timeless-six-vinsystem-silver/600410-01_1_KTProductImageMain-0c22466f3f.png") },
+      { brand: "Pulltex", name: "AntiOx stopper, silver", priceSek: 279, shop: "Bagaren och Kocken", url: `${BK}/p/pulltex-antiox-stopper-silver_57622/`, image: bkImg("YraSfdHDzCVP-pulltex-antiox-prop-soelv-p-109-507-00-57622-1.jpg") },
+      { brand: "Printworks", name: "The Essentials Champagne Tools", size: "champagneöppnare och champagnestoppare", priceSek: 595, shop: "Designtorget", url: `${DT}/tool-kit-the-essentials-champagne-tools/`, image: `${DT}/image/18455/champagnetools2.jpg` },
     ],
   },
 ];
