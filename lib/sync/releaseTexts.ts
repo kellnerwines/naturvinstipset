@@ -3,9 +3,9 @@
 // Används när synken skapar vinet (lib/sync/systembolaget.ts). description visas i listor och i
 // veckobrevet, longDescription på vinsidan.
 
-import { ASSORTMENT_TEXTS } from "./assortmentTexts";
+import { ASSORTMENT_TEXTS, type WineText } from "./assortmentTexts";
 
-const TEMPORARY_TEXTS: Record<string, { description: string; longDescription: string }> = {
+const TEMPORARY_TEXTS: Record<string, WineText> = {
   "9648801": {
     description: "Saftig syrah och grenache från en biodynamisk gård i Vacqueyras. Björnbär, viol och vitpeppar, gjort utan tillsatser.",
     longDescription: `Domaine d'Ouréa är Adrien Roustans gård i södra Rhône. Han startade 2009 och odlar i dag 20 hektar i Vacqueyras och Gigondas, ekologiskt certifierat sedan 2012 och biodynamiskt sedan 2020.
