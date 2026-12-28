@@ -23,9 +23,9 @@ export async function POST(req: Request) {
     const current = await getBlogs();
     const have = new Set(current.map((b) => b.id));
     const fresh = fileBlogs.filter((b) => !have.has(b.id));
-    // Befintliga inlägg utan bild får bild och fotokredit från filen, och recensioner får
+    // Befintliga inlägg utan bild eller video får dem med kredit från filen, och recensioner får
     // kopplingen till sitt vin; texter som admin ändrat rörs inte.
-    let imagesAdded = 0, reviewsLinked = 0;
+    let imagesAdded = 0, videosAdded = 0, reviewsLinked = 0;
     const byId = new Map(fileBlogs.map((b) => [b.id, b]));
     const updated = current.map((b) => {
       const f = byId.get(b.id);
@@ -34,15 +34,19 @@ export async function POST(req: Request) {
         imagesAdded++;
         next = { ...next, imageUrl: f.imageUrl, imageCredit: f.imageCredit, imageCreditUrl: f.imageCreditUrl };
       }
+      if (!b.videoUrl && f?.videoUrl) {
+        videosAdded++;
+        next = { ...next, videoUrl: f.videoUrl, videoCredit: f.videoCredit, videoCreditUrl: f.videoCreditUrl };
+      }
       if (!b.reviewOf && f?.reviewOf) {
         reviewsLinked++;
         next = { ...next, reviewOf: f.reviewOf };
       }
       return next;
     });
-    if (fresh.length || imagesAdded || reviewsLinked) await saveBlogs([...updated, ...fresh]);
+    if (fresh.length || imagesAdded || videosAdded || reviewsLinked) await saveBlogs([...updated, ...fresh]);
     revalidatePath("/blogg", "layout");
-    return NextResponse.json({ ok: true, blogsAdded: fresh.length, imagesAdded, reviewsLinked });
+    return NextResponse.json({ ok: true, blogsAdded: fresh.length, imagesAdded, videosAdded, reviewsLinked });
   }
 
   const readData = async <T,>(file: string): Promise<T> =>
