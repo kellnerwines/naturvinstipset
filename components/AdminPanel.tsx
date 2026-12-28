@@ -84,6 +84,7 @@ export default function AdminPanel() {
   const [editWine, setEditWine] = useState<Partial<Wine> | null>(null);
   const [editBlog, setEditBlog] = useState<Partial<BlogPost> | null>(null);
   const editFormRef = useRef<HTMLDivElement>(null);
+  const blogFormRef = useRef<HTMLDivElement>(null);
 
   const [seeding, setSeeding] = useState(false);
 
@@ -92,6 +93,12 @@ export default function AdminPanel() {
   useEffect(() => {
     if (editWine) editFormRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [editWine]);
+
+  // Formuläret ligger ovanför listan, så det rullas fram när ett inlägg längre ner ska redigeras.
+  const blogOpen = !!editBlog, blogId = editBlog?.id;
+  useEffect(() => {
+    if (blogOpen) blogFormRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [blogOpen, blogId]);
 
   const seed = async () => {
     if (!confirm("Migrera data/wines.json till Blob-storage? Befintlig data skrivs över.")) return;
@@ -386,7 +393,7 @@ export default function AdminPanel() {
             </div>
 
             {editBlog && (
-              <div className="bg-white rounded-xl border border-black/10 p-6 mb-6 space-y-4">
+              <div ref={blogFormRef} className="bg-white rounded-xl border border-black/10 p-6 mb-6 space-y-4">
                 <h3 className="font-semibold text-[var(--green-dark)]">{editBlog.id ? "Redigera inlägg" : "Nytt inlägg"}</h3>
                 <div><label className={labelCls}>Titel *</label><input className={inputCls} value={editBlog.title ?? ""} onChange={(e) => setEditBlog({ ...editBlog, title: e.target.value })} /></div>
                 <div><label className={labelCls}>Ingress (visas i listan)</label><textarea rows={2} className={inputCls} value={editBlog.excerpt ?? ""} onChange={(e) => setEditBlog({ ...editBlog, excerpt: e.target.value })} /></div>
