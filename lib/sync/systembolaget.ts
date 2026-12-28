@@ -26,7 +26,7 @@ const IMPORTER_BACKFILL = "2026-11-28T00:00:00.000Z";
  */
 export const SB_IMPORT: { nr: string; producer: string; importer: string }[] = [
   ...([["9038201", "joiseph"], ["9538301", "nestarec"], ["9222701", "prameny"], ["9294534", "meinklang"], ["9019201", "mira"],
-    ["7288901", "strekov"], ["8274802", "strekov"], ["7992701", "kolonia"], ["7964301", "kolonia"], ["7806401", "altenburger"]] as const)
+    ["7288901", "strekov"], ["8274802", "strekov"], ["7992701", "kolonia"], ["7964301", "kolonia"], ["7806401", "altenburger"], ["7935101", "summer wolf"]] as const)
     .map(([nr, producer]) => ({ nr, producer, importer: "Wine Waves" })),
   ...([["94488", "scheuermann"], ["90525", "scheuermann"], ["71252", "scheuermann"], ["79516", "scheuermann"], ["92643", "scheuermann"],
     ["71242", "scheuermann"], ["94774", "scheuermann"], ["50151", "scheuermann"], ["55904", "scheuermann"], ["92738", "heinrich"],
@@ -265,6 +265,7 @@ export async function systembolagetFeed(existing: Wine[], deadline: number, now:
       adminRating: 0, createdAt: now, published: true, wineOfMonth: false,
       importer: job.importer ?? (p.supplier && importerName(p.supplier)), autoProfile: true,
       source: `systembolaget.se (import ${now.slice(0, 10)}, ${job.importer})`, sourceId: p.number,
+      ...RELEASE_TEXTS[p.number]?.fields,
     };
     return item;
   });

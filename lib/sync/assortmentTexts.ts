@@ -2,7 +2,12 @@
 // bloggens ton. Skrivna 2026-12-17 ur Systembolagets produktuppgifter och det producenter och
 // importörer själva skriver; inget är gissat. Där källorna är tunna är texten kort.
 
-export const ASSORTMENT_TEXTS: Record<string, { description: string; longDescription: string }> = {
+import type { Wine } from "../blob";
+
+/** fields fyller i det Systembolaget saknar eller har fel när synken skapar vinet. */
+export type WineText = { description: string; longDescription: string; fields?: Partial<Pick<Wine, "producer" | "grape" | "region" | "wineType">> };
+
+export const ASSORTMENT_TEXTS: Record<string, WineText> = {
   // ── Fields Wine Company ──
   "7509301": {
     description: "Lätt och bärig pinot noir från biodynamiska Meinklang i Burgenland. Hallon, jordgubbar och lavendel.",
@@ -313,6 +318,17 @@ Hamster & Firs är ett rött vin från 2022 på 12 procent. Producenten uppger a
     longDescription: `Bencze ligger på södra sidan av vulkanberget Szent György-hegy, vid Balatonsjön i Ungern. István Bencze, som tidigare arbetade med IT, startade gården 2011. Den har 18 hektar och är Demeter-certifierad sedan 2018.
 
 Olaszrizling heter welschriesling på svenska och har länge odlats på de här sluttningarna. 13 procent. Producenten uppger att vinet är ett naturvin.`,
+  },
+  "7935101": {
+    description: "Skalmacererad baratuciat, en piemontesisk druva som nästan dog ut, från Summer Wolff i Monferrato. Torkad frukt, citrusskal och svart te.",
+    longDescription: `Summer Wolff arbetade tidigare med att importera vin i USA. I dag gör hon egna viner i Montaldo di Cerrina i Monferrato, i Fabrizio Iulis källare. Namnet Ette kommer från hennes son Ettore.
+
+Baratuciat är en grön druva från nedre Susadalen väster om Turin. Den odlades mest som bordsdruva och var nästan borta när den återupptäcktes kring år 2000, med de sista stockarna i Almese. Det var odlaren Giorgio Falca som räddade den, och 2008 skrevs den in i Italiens register över druvsorter.
+
+2023 är baratuciat med lite viognier. Druvorna plockas för hand och jäser spontant i betongtank. Baratuciaten ligger nio dagar på skalen och viogniern tjugo. Vinet lagras i betong och buteljeras utan klarning och filtrering. Gyllene i glaset, med torkad frukt, citrusskal och svart te. 12,5 procent.
+
+Servera kring 14 grader, gärna till getost och nötter.`,
+    fields: { producer: "Summer Wolff", grape: "Baratuciat, Viognier", region: "Piemonte", wineType: "Orange" },
   },
   // ── Wine Affair ──
   "7835001": {
