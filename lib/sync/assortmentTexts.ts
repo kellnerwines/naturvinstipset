@@ -5,7 +5,7 @@
 import type { Wine } from "../blob";
 
 /** fields fyller i det Systembolaget saknar eller har fel när synken skapar vinet. */
-export type WineText = { description: string; longDescription: string; fields?: Partial<Pick<Wine, "producer" | "grape" | "region" | "wineType">> };
+export type WineText = { description: string; longDescription: string; fields?: Partial<Pick<Wine, "producer" | "grape" | "region" | "wineType" | "adminRating">> };
 
 export const ASSORTMENT_TEXTS: Record<string, WineText> = {
   // ── Fields Wine Company ──
@@ -328,7 +328,7 @@ Baratuciat är en grön druva från nedre Susadalen väster om Turin. Den odlade
 2023 är baratuciat med lite viognier. Druvorna plockas för hand och jäser spontant i betongtank. Baratuciaten ligger nio dagar på skalen och viogniern tjugo. Vinet lagras i betong och buteljeras utan klarning och filtrering. Gyllene i glaset, med torkad frukt, citrusskal och svart te. 12,5 procent.
 
 Servera kring 14 grader, gärna till getost och nötter.`,
-    fields: { producer: "Summer Wolff", grape: "Baratuciat, Viognier", region: "Piemonte", wineType: "Orange" },
+    fields: { producer: "Summer Wolff", grape: "Baratuciat, Viognier", region: "Piemonte", wineType: "Orange", adminRating: 5 },
   },
   // ── Wine Affair ──
   "7835001": {
