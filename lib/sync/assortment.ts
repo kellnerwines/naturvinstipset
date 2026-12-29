@@ -2,8 +2,9 @@
 // Samma källa och arbetsgång som tillfälliga släpp (releases.ts), men med en strängare regel:
 // certifierat ekologiskt/biodynamiskt (Systembolagets märkning, inte producentens text) och
 // uttryckligen spontanjäst, utan tecken på tillsatt jäst, dosage, tillsatt socker eller
-// sterilfiltrering. Delvis spontanjäst räcker inte. Systembolagets naturvinsmärkning gör vinet till
-// kandidat om inget tyder på motsatsen, men flaggas: den släppte igenom bland annat kooperativ och
+// sterilfiltrering. Delvis spontanjäst räcker inte. Är vinet naturvinsmärkt av Systembolaget behövs
+// ingen ekomärkning (admin 2026-12-29: många små gårdar certifierar inte). Naturvinsmärkt utan ord
+// om spontanjäsning blir kandidat men flaggas: märkningen släppte igenom bland annat kooperativ och
 // champagnehus i första genomgången, och produkttexten nämner ofta inte jäsningen alls.
 //
 // Listan hämtas ur sök-API:t (ekomärkta och naturvinsmärkta viner) en gång i veckan. Varje vin
@@ -48,7 +49,7 @@ export function scoreStrict(p: Record<string, unknown>): { pass: boolean; reason
   else if (wild) reasons.push(`"${wild[0].toLowerCase()}" i tillverkningen`);
   else reasons.push("inget om spontanjäsning");
   reasons.push(...warnings);
-  const strict = !!p.isOrganic && !!wild && !partly && !warnings.length;
+  const strict = (!!p.isOrganic || !!p.isNaturalWine) && !!wild && !partly && !warnings.length;
   if (!strict && p.isNaturalWine && !partly && !warnings.length) return { pass: true, reasons: [...reasons, "bara Systembolagets märkning, granska noga"] };
   return { pass: strict, reasons };
 }
