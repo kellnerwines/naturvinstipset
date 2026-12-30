@@ -58,6 +58,25 @@ Servera 10–12 grader till smakrika vegetariska rätter eller ljust kött.`,
 
 Bärigt, med blåbär, hallon, kryddor och lite mandel. Servera det kylt, 8–10 grader, till vegetariskt, kallskuret eller småplock.`,
   },
+  // Bergkloster: importören bekräftade 2026-12-30 att båda är spontanjästa och utan tillsatt svavel.
+  "7231901": {
+    description: "Friskt och livligt vitt från Bergkloster i Rheinhessen. Pinot blanc och riesling, spontanjäst och utan tillsatt svavel.",
+    longDescription: `Bergkloster ligger i Westhofen i Rheinhessen, där Jason Groebe odlar sju hektar. Han har vuxit upp med vinodlingen och räknas till den nya generationens tyska vinmakare.
+
+Lebendig Frisch är tre fjärdedelar pinot blanc och en fjärdedel riesling från kalkrika jordar, direktpressat. Rieslingen ger syra och citrus, pinot blanc det rundare. Vinet spontanjäser och enligt importören Krut & Krut tillsätts inget svavel.
+
+I glaset: något oklart och gult, mycket friskt, med vinteräpplen, citrusskal, aprikos, honung och mimosablommor och en liten strävhet. 11,5 procent. Servera 8–10 grader till ljust kött eller smakrika vegetariska rätter, gärna tomatbaserad pasta.`,
+    fields: { producer: "Weingut Bergkloster" },
+  },
+  "7326201": {
+    description: "Saftig och lätt stökig röd blend från Bergkloster i Rheinhessen. Sju lokala druvor, skalkontakt och inget svavel.",
+    longDescription: `Bergkloster ligger i Westhofen i Rheinhessen, där Jason Groebe odlar sju hektar. Han har vuxit upp med vinodlingen och räknas till den nya generationens tyska vinmakare, och han gör vinet utan tillsatt jäst.
+
+Super Lecka är en blandning av regent och pinot noir (30 procent var), sankt laurent (20) och lite müller-thurgau, riesling, pinot gris och pinot blanc. Allt plockas för hand och jäser med skalen, och enligt importören Krut & Krut tillsätts varken svavel eller något annat.
+
+Importören beskriver det som både saftigt och strukturerat. 10,5 procent. Servera svalt, 8–10 grader.`,
+    fields: { producer: "Weingut Bergkloster", grape: "Regent, Pinot Noir, Sankt Laurent, Müller-Thurgau, Riesling, Pinot Gris, Pinot Blanc" },
+  },
   // ── The Wine Team Global ──
   "7026801": {
     description: "Fruktig merlot från Maison Robert Olivier, lagrad på betongtank. Björnbär, svarta vinbär och viol.",
