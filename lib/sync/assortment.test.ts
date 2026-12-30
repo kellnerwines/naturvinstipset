@@ -7,8 +7,10 @@ describe("scoreStrict", () => {
     expect(r).toEqual({ pass: true, reasons: ["ekologiskt enligt Systembolaget", '"spontan" i tillverkningen'] });
   });
 
-  it("räknar inte ekologiskt i producentens text, bara Systembolagets märkning", () => {
-    expect(scoreStrict({ isOrganic: false, producerDescription: "Odlas biodynamiskt.", production: "Spontanjäst." }).pass).toBe(false);
+  it("flaggar spontanjäst utan Systembolagets ekomärkning, även om producenten säger biodynamiskt", () => {
+    expect(scoreStrict({ isOrganic: false, producerDescription: "Odlas biodynamiskt.", production: "Spontanjäst." }).reasons).toContain("kolla gårdens storlek och svavel");
+    expect(scoreStrict({ isOrganic: false, production: "Jäst i ståltank." }).pass).toBe(false);
+    expect(scoreStrict({ isOrganic: false, production: "Spontanjäst. Dosage 4 g/l." }).pass).toBe(false);
   });
 
   it("underkänner delvis spontanjäst", () => {
