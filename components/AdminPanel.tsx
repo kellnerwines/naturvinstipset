@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import type { Wine, BlogPost, Rating } from "@/lib/blob";
+import { matchesWineSearch } from "@/lib/adminWineSearch";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 type Tab = "viner" | "bloggar" | "betyg";
@@ -82,6 +83,7 @@ export default function AdminPanel() {
   const [ratings, setRatings] = useState<Rating[]>([]);
 
   const [editWine, setEditWine] = useState<Partial<Wine> | null>(null);
+  const [wineQuery, setWineQuery] = useState("");
   const [editBlog, setEditBlog] = useState<Partial<BlogPost> | null>(null);
   const editFormRef = useRef<HTMLDivElement>(null);
 
@@ -155,6 +157,8 @@ export default function AdminPanel() {
       </div>
     );
   }
+
+  const shownWines = wines.filter((w) => matchesWineSearch(w, wineQuery));
 
   const tabs: { key: Tab; label: string }[] = [
     { key: "viner",   label: `Viner (${wines.length})` },
@@ -326,8 +330,18 @@ export default function AdminPanel() {
               </div>
             )}
 
+            <input
+              type="search"
+              value={wineQuery}
+              onChange={(e) => setWineQuery(e.target.value)}
+              placeholder="Sök på namn, producent, importör, land eller artikelnummer"
+              aria-label="Sök viner"
+              className="w-full border border-black/15 rounded-lg px-4 py-2.5 text-sm mb-2 focus:outline-none focus:border-[var(--green)]"
+            />
+            <p className="text-xs text-black/40 mb-4">{shownWines.length} av {wines.length} viner</p>
+
             <div className="space-y-2">
-              {wines.map((w) => {
+              {shownWines.map((w) => {
                 const wineRatings = ratings.filter((r) => r.wineId === w.id);
                 return (
                   <div
