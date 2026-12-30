@@ -31,6 +31,8 @@ describe("scoreStrict", () => {
     expect(scoreStrict({ isNaturalWine: true, production: "Jäst i ståltank." }).reasons).toContain("bara Systembolagets märkning, granska noga");
     expect(scoreStrict({ isNaturalWine: true, production: "Jäst i ståltank." }).pass).toBe(true);
     expect(scoreStrict({ isNaturalWine: true, isOrganic: true, production: "Spontanjäst. Dosage 2 g/l." }).pass).toBe(false);
+    expect(scoreStrict({ isNaturalWine: true, isOrganic: false, production: "Spontanjäst i amfora." })).toEqual({ pass: true, reasons: ["Systembolaget märker vinet som naturvin", "inte ekologiskt märkt av Systembolaget", '"spontan" i tillverkningen'] });
+    expect(scoreStrict({ isNaturalWine: true, isOrganic: false, production: "Delvis spontanjäst." }).pass).toBe(false);
     expect(scoreStrict({ isNaturalWine: true, isOrganic: true, production: "Spontanjäst." })).toEqual({ pass: true, reasons: ["Systembolaget märker vinet som naturvin", "ekologiskt enligt Systembolaget", '"spontan" i tillverkningen'] });
   });
 });
