@@ -3,6 +3,8 @@
 // ligger i deras webbkod. Admin har godkänt det tills Systembolaget svarat på en förfrågan.
 // Varje nytt vin läses en gång från produktsidan och poängsätts med sajtens regel:
 // ekologiskt eller biodynamiskt och spontanjäst räcker, om inget tyder på dosage eller tillsatt jäst.
+// Spontanjäst utan ekomärkning blir också kandidat men flaggas (admin 2026-12-29: små gårdar
+// certifierar sällan), så att gårdens storlek och svavel kan kollas.
 // Kandidaterna godkänns i admin; godkända skapas som viner av nattens Systembolaget-synk.
 
 import { mapLimit, USER_AGENT } from "../wineImages";
@@ -87,9 +89,9 @@ export function scoreProduct(p: Record<string, unknown>): { pass: boolean; reaso
   if (wild) reasons.push(`"${wild[0].toLowerCase()}" i tillverkningen`);
   const added = /ingen tillsatt jäst|utan tillsatt jäst/i.test(text) ? null : text.match(ADDED_YEAST);
   if (added) return { pass: false, reasons: [...reasons, `"${added[0].toLowerCase()}" (dosage eller tillsatt jäst)`] };
-  if (!organic) reasons.push("inget om ekologisk eller biodynamisk odling");
-  if (!wild) reasons.push("inget om spontanjäsning");
-  return { pass: organic && !!wild, reasons };
+  if (!wild) return { pass: false, reasons: [...reasons, ...(organic ? [] : ["inget om ekologisk eller biodynamisk odling"]), "inget om spontanjäsning"] };
+  if (!organic) reasons.push("inte ekologiskt märkt, kolla gårdens storlek och svavel");
+  return { pass: true, reasons };
 }
 
 /** Godkända viner som synken ska skapa, med importören som sajten visar den. */

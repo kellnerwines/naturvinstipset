@@ -5,7 +5,8 @@
 // sterilfiltrering. Delvis spontanjäst räcker inte. Är vinet naturvinsmärkt av Systembolaget behövs
 // ingen ekomärkning (admin 2026-12-29: många små gårdar certifierar inte). Naturvinsmärkt utan ord
 // om spontanjäsning blir kandidat men flaggas: märkningen släppte igenom bland annat kooperativ och
-// champagnehus i första genomgången, och produkttexten nämner ofta inte jäsningen alls.
+// champagnehus i första genomgången, och produkttexten nämner ofta inte jäsningen alls. Spontanjäst
+// helt utan märkning blir också en flaggad kandidat (men listan når bara dem som läggs till för hand).
 //
 // Listan hämtas ur sök-API:t (ekomärkta och naturvinsmärkta viner) en gång i veckan. Varje vin
 // som inte redan finns på sajten eller i släppen läses sedan en gång från produktsidan, ett i
@@ -51,6 +52,7 @@ export function scoreStrict(p: Record<string, unknown>): { pass: boolean; reason
   reasons.push(...warnings);
   const strict = (!!p.isOrganic || !!p.isNaturalWine) && !!wild && !partly && !warnings.length;
   if (!strict && p.isNaturalWine && !partly && !warnings.length) return { pass: true, reasons: [...reasons, "bara Systembolagets märkning, granska noga"] };
+  if (!strict && wild && !partly && !warnings.length) return { pass: true, reasons: [...reasons, "kolla gårdens storlek och svavel"] };
   return { pass: strict, reasons };
 }
 

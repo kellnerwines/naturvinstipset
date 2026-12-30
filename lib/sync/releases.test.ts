@@ -20,7 +20,11 @@ describe("scoreProduct", () => {
 
   it("kräver både odling och jäst", () => {
     expect(scoreProduct({ isOrganic: true, production: "Jäst i ståltank." }).pass).toBe(false);
-    expect(scoreProduct({ isOrganic: false, production: "Spontanjäst på fat." }).pass).toBe(false);
+  });
+
+  it("släpper in spontanjäst utan ekomärkning men flaggar det", () => {
+    expect(scoreProduct({ isOrganic: false, production: "Spontanjäst på fat." })).toEqual({ pass: true, reasons: ['"spontan" i tillverkningen', "inte ekologiskt märkt, kolla gårdens storlek och svavel"] });
+    expect(scoreProduct({ isOrganic: false, production: "Spontanjäst basvin, sedan tillsatt jäst." }).pass).toBe(false);
   });
 
   it("litar på Systembolagets naturvinsmärkning", () => {
