@@ -1,24 +1,42 @@
 // "Servera det i": vilka glas och vinsaker från Glas och vinsaker (lib/glasGuide.ts) som
-// visas på en vinsida, utifrån vintyp och fyllighet. Produkterna pekas ut med namn, så att
+// visas på en vinsida, utifrån vintyp och fyllighet: vitt och rosé får vitvinsglas, rött rödvinsglas, bubbel bubbelglas. Produkterna pekas ut med namn, så att
 // priskollen (lib/glasPrices.ts) bestämmer butik och pris.
 
 import type { GlassProduct, GlassSection } from "./glasGuide";
 
 type Serving = { text: string; section: string; names: string[] };
 
+/** Vilken sorts glas produkten är, visas ovanför namnet så att det syns att glaset passar vinet. */
+export const GLASS_KIND: Record<string, string> = {
+  "Veritas Riesling-Zinfandel": "Vitvinsglas",
+  "Authentis vitvinsglas": "Vitvinsglas",
+  "Veritas Cabernet-Merlot": "Rödvinsglas",
+  "Definition Burgundy": "Rödvinsglas",
+  "Authentis Borgogne": "Rödvinsglas",
+  "Veritas champagneglas": "Bubbelglas",
+  "Authentis champagneglas": "Bubbelglas",
+};
+
+const WHITE = ["Veritas Riesling-Zinfandel", "Authentis vitvinsglas"];
+
 export function servingFor(w: { wineType: string; fyllighet?: number | null }): Serving {
+  const full = (w.fyllighet ?? 0) >= 4;
   switch (w.wineType) {
     case "Rött":
-      return (w.fyllighet ?? 0) >= 4
-        ? { text: "Ett fylligare rött får gott om plats i ett stort rödvinsglas.", section: "vinglas", names: ["Veritas Cabernet-Merlot", "Authentis Borgogne"] }
-        : { text: "Lätta röda naturviner trivs i ett kupigt Burgundy-glas, där doften samlas.", section: "vinglas", names: ["Definition Burgundy", "Authentis Borgogne"] };
+      return full
+        ? { text: "Ett fylligt rött vin får gott om plats i ett stort rödvinsglas.", section: "vinglas", names: ["Veritas Cabernet-Merlot", "Authentis Borgogne"] }
+        : { text: "Lätta röda naturviner trivs i ett kupigt rödvinsglas av Burgundy-typ, där doften samlas.", section: "vinglas", names: ["Definition Burgundy", "Authentis Borgogne"] };
     case "Orange":
-      return { text: "Orangevin kan gärna få lite luft. Ett vitvinsglas räcker långt, en karaff hjälper till.", section: "karaffer", names: ["Veritas Riesling-Zinfandel", "Karaff Cabernet"] };
+      return { text: "Orangevin dricks ur ett vitvinsglas. Har det legat länge på skalen mår det bra av lite luft, gärna i en karaff.", section: "vinglas", names: WHITE };
+    case "Rosé":
+      return { text: "Rosé serveras kyld i ett vitvinsglas, som håller doften samlad.", section: "vinglas", names: WHITE };
     case "Mousserande":
     case "Pét Nat":
-      return { text: "Bubbel och pet-nat doftar mer i ett tulpanformat glas än i en smal flöjt.", section: "bubbel", names: ["Veritas champagneglas", "Authentis champagneglas"] };
+      return { text: "Bubbel och pet-nat doftar mer i ett tulpanformat bubbelglas än i en smal flöjt.", section: "bubbel", names: ["Veritas champagneglas", "Authentis champagneglas"] };
     default:
-      return { text: "Ett vitvinsglas med lite kupa samlar doften.", section: "vinglas", names: ["Veritas Riesling-Zinfandel", "Authentis vitvinsglas"] };
+      return full
+        ? { text: "Ett fylligt vitt vin får gärna ta plats i ett vitvinsglas med ordentlig kupa.", section: "vinglas", names: ["Authentis vitvinsglas", "Veritas Riesling-Zinfandel"] }
+        : { text: "Ett vitt vin samlar doften bäst i ett vitvinsglas med lite kupa.", section: "vinglas", names: WHITE };
   }
 }
 

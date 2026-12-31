@@ -5,7 +5,7 @@ import Link from "next/link";
 import GlassProductRow from "@/components/GlassProductRow";
 import { GLASS_SECTIONS } from "@/lib/glasGuide";
 import { withPrices, type GlassPriceCheck } from "@/lib/glasPrices";
-import { servingFor, servingProducts } from "@/lib/glasServing";
+import { GLASS_KIND, servingFor, servingProducts } from "@/lib/glasServing";
 
 export default function ServeWith({ wine, prices }: { wine: { wineType: string; fyllighet?: number | null }; prices: GlassPriceCheck | null }) {
   const serving = servingFor(wine);
@@ -19,7 +19,7 @@ export default function ServeWith({ wine, prices }: { wine: { wineType: string; 
       <p className="text-[15px] leading-relaxed mb-4">{serving.text}</p>
       <ul className="space-y-3">
         {products.map((p) => (
-          <li key={p.url}><GlassProductRow p={p} campaign="vinsida" /></li>
+          <li key={p.url}><GlassProductRow p={p} campaign="vinsida" kind={GLASS_KIND[p.name]} /></li>
         ))}
       </ul>
       <p className="text-sm font-semibold mt-4">
