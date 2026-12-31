@@ -8,7 +8,8 @@ import { discountPct } from "@/lib/glasPrices";
 
 const kr = (n: number) => `${n.toLocaleString("sv-SE")} kr`;
 
-export default function GlassProductRow({ p, campaign }: { p: GlassProduct; campaign: string }) {
+/** `kind` (t.ex. "Vitvinsglas") skrivs före märket när raden rekommenderar ett glas till ett visst vin. */
+export default function GlassProductRow({ p, campaign, kind }: { p: GlassProduct; campaign: string; kind?: string }) {
   const href = affiliateUrl(p.shop, outboundUrl(p.url, p.shop, campaign));
   const pct = discountPct(p);
   return (
@@ -17,7 +18,7 @@ export default function GlassProductRow({ p, campaign }: { p: GlassProduct; camp
         <Image src={p.image} alt="" fill sizes="64px" className="object-contain p-1" />
       </span>
       <span className="flex-1 min-w-0">
-        <span className="block text-sm font-bold text-[var(--accent)]">{p.brand}</span>
+        <span className="block text-sm font-bold text-[var(--accent)]">{kind ? `${kind} · ${p.brand}` : p.brand}</span>
         <span className="block font-bold leading-snug group-hover:underline underline-offset-4">{p.name}</span>
         {p.size ? <span className="block text-sm text-[var(--muted)]">{p.size}</span> : null}
       </span>
