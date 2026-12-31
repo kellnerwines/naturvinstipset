@@ -47,8 +47,44 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
   };
 }
 
-/** Rankad lista med viner, i samma ordning som på sidan. */
-export function wineItemListJsonLd(name: string, path: string, wines: { slug: string; name: string; year?: string }[]) {
+type ListWine = {
+  slug: string;
+  name: string;
+  year?: string;
+  producer?: string;
+  wineType?: string;
+  country?: string;
+  region?: string;
+  grape?: string;
+  alcohol?: number;
+  price?: string;
+  offers?: { price: number; inStock: boolean }[];
+};
+
+/** Lägsta pris bland säljställen med vinet i lager, annars Systembolagets listpris. */
+function lowestPrice(w: ListWine) {
+  const inStock = (w.offers ?? []).filter((o) => o.inStock && o.price > 0).map((o) => o.price);
+  if (inStock.length) return Math.min(...inStock);
+  const p = Number(w.price);
+  return p > 0 ? p : undefined;
+}
+
+/** "Producent, orange, Österrike, Burgenland, Grüner Veltliner, 12,5 %, från 249 kr": bara det som finns i datan. */
+export function wineSummary(w: ListWine) {
+  const price = lowestPrice(w);
+  return [
+    w.producer,
+    w.wineType?.toLowerCase(),
+    w.country,
+    w.region,
+    w.grape,
+    w.alcohol ? `${String(w.alcohol).replace(".", ",")} %` : undefined,
+    price ? `från ${price.toLocaleString("sv-SE")} kr` : undefined,
+  ].filter(Boolean).join(", ");
+}
+
+/** Rankad lista med viner, i samma ordning som på sidan, med vininfo ur datan i varje post. */
+export function wineItemListJsonLd(name: string, path: string, wines: ListWine[]) {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -56,14 +92,27 @@ export function wineItemListJsonLd(name: string, path: string, wines: { slug: st
     url: `${SITE}${path}`,
     itemListOrder: "https://schema.org/ItemListOrderDescending",
     numberOfItems: wines.length,
-    itemListElement: wines.map((w, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      name: w.year && w.year !== "NV" ? `${w.name} ${w.year}` : w.name,
-      url: `${SITE}/viner/${w.slug}`,
-    })),
+    itemListElement: wines.map((w, i) => {
+      const description = wineSummary(w);
+      return {
+        "@type": "ListItem",
+        position: i + 1,
+        name: w.year && w.year !== "NV" ? `${w.name} ${w.year}` : w.name,
+        url: `${SITE}/viner/${w.slug}`,
+        ...(description ? { description } : {}),
+      };
+    }),
   };
 }
+
+/** Senaste gången synken läste sortiment eller pris för något vin (ISO), ur butikernas och Systembolagets avläsningar. */
+export function lastSynced(wines: { offers?: { lastSyncedAt: string }[]; sbCheckedAt?: string }[]) {
+  return wines.flatMap((w) => [...(w.offers ?? []).map((o) => o.lastSyncedAt), w.sbCheckedAt ?? ""]).filter(Boolean).sort().at(-1);
+}
+
+/** "31 december 2026", i svensk tid. */
+export const svDate = (iso: string) =>
+  new Date(iso).toLocaleDateString("sv-SE", { timeZone: "Europe/Stockholm", day: "numeric", month: "long", year: "numeric" });
 
 /** FAQPage ur samma frågor och svar som visas på sidan. */
 export function faqJsonLd(faq: { q: string; a: string }[]) {

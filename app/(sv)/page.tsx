@@ -7,6 +7,8 @@ import { toCompassWine, type CompassWine } from "@/lib/compass/engine";
 import Vinkompassen from "@/components/compass/Vinkompassen";
 import HomeFaq from "@/components/HomeFaq";
 import NewsletterSignup from "@/components/NewsletterSignup";
+import JsonLd from "@/components/JsonLd";
+import { lastSynced, svDate, wineItemListJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -43,9 +45,11 @@ export default async function HomePage() {
     .map((w) => ({ w, r: combinedRating(w, ratings) }))
     .sort((a, b) => b.r - a.r)
     .slice(0, 3);
+  const synced = lastSynced(wines);
 
   return (
     <div>
+      {top3.length ? <JsonLd data={wineItemListJsonLd("Topp 100 naturviner, de tre första", "/topp-100", top3.map(({ w }) => w))} /> : null}
 
       {/* ── Vinkompassen: videon ligger fast bakom rubriken och hela chatten medan man scrollar ──
           Videolagret är sticky och lika högt som skärmen; den negativa marginalen gör att innehållet
@@ -87,6 +91,11 @@ export default async function HomePage() {
             trakten vinet kommer från. Kompassen väger ihop dina svar och visar hur väl varje vin matchar.
             Viner från egen import är märkta och får ingen fördel i kompassen. <Link href="/om-oss" className="underline underline-offset-4">Läs mer om oss</Link>.
           </p>
+          {synced ? (
+            <p className="text-sm text-[var(--muted)]">
+              Sortiment och priser senast uppdaterade <time dateTime={synced}>{svDate(synced)}</time>, från Systembolaget och webbutikernas egna sidor.
+            </p>
+          ) : null}
           <p>
             Ny på naturvin? Börja med <Link href="/vad-ar-naturvin" className="underline underline-offset-4">vår guide om vad naturvin är</Link>,
             eller bläddra bland <Link href="/orange" className="underline underline-offset-4">orangevin</Link>,{" "}

@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getWines, getRatings } from "@/lib/blob";
-import { FILL_IMPORTERS, FILL_SHOP, topHundred } from "@/lib/topList";
+import { FILL_IMPORTERS, FILL_SHOP, topHundred, wineOfMonthFirst } from "@/lib/topList";
 import WineGrid from "@/components/WineGrid";
 import HomeFaq from "@/components/HomeFaq";
 import { OWN_IMPORT_HREF } from "@/components/OwnImportBadge";
 import { retailerNote } from "@/lib/buyLinks";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbJsonLd, ogImages, wineItemListJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, lastSynced, ogImages, svDate, wineItemListJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -43,11 +43,12 @@ export default async function Topp100Page() {
   const [wines, ratings] = await Promise.all([getWines(), getRatings()]);
   const entries = topHundred(wines, ratings);
   const sbCount = entries.filter((e) => !e.filler).length;
+  const synced = lastSynced(wines);
 
 
   return (
     <div>
-      <JsonLd data={[jsonLd, wineItemListJsonLd("Topp 100 naturviner", "/topp-100", entries.map((e) => e.wine)), breadcrumbJsonLd([{ name: "Topp 100", path: "/topp-100" }])]} />
+      <JsonLd data={[jsonLd, wineItemListJsonLd("Topp 100 naturviner", "/topp-100", wineOfMonthFirst(entries).map((e) => e.wine)), breadcrumbJsonLd([{ name: "Topp 100", path: "/topp-100" }])]} />
 
       {/* ── Hero: fotot som bakgrund under blått bläck. Lågt nog att listan syns direkt under. ── */}
       <section
@@ -68,7 +69,10 @@ export default async function Topp100Page() {
         <div className="max-w-6xl mx-auto px-5 md:px-8 pt-8 pb-16">
           <div className="flex items-baseline justify-between mb-8 border-b-[3px] border-[var(--ink)] pb-3">
             <h2 className="text-4xl">Listan</h2>
-            <p className="font-bold">{entries.length} viner</p>
+            <p className="font-bold">
+              {entries.length} viner
+              {synced ? <span className="block text-sm font-normal text-[var(--muted)]">Priser och lager uppdaterade <time dateTime={synced}>{svDate(synced)}</time></span> : null}
+            </p>
           </div>
           <WineGrid entries={entries} />
           <p className="text-[11px] text-[var(--muted)] leading-snug mt-10 max-w-2xl">
