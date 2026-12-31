@@ -34,3 +34,9 @@ export function topHundred(wines: Wine[], ratings: Rating[]): TopEntry[] {
     .slice(0, TOP_SIZE - sb.length);
   return [...sb, ...fill];
 }
+
+/** Månadens vin först, som listan på sidan visar den (WineGrid). */
+export function wineOfMonthFirst<T extends { wine: Wine }>(entries: T[]): T[] {
+  const i = entries.findIndex((e) => e.wine.wineOfMonth);
+  return i > 0 ? [entries[i], ...entries.slice(0, i), ...entries.slice(i + 1)] : entries;
+}

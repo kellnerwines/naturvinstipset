@@ -1,4 +1,5 @@
 import type { Lang } from "@/lib/i18n";
+import JsonLd from "@/components/JsonLd";
 
 const FAQS_EN = [
   {
@@ -70,7 +71,7 @@ export default function HomeFaq({ lang = "sv" }: { lang?: Lang }) {
 
   return (
     <section className="border-t-[3px] border-[var(--ink)]">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
       <div className="max-w-3xl mx-auto px-6 py-20">
         <h2 className="text-5xl md:text-6xl mb-10">
           {lang === "en" ? "Common questions about natural wine" : "Vanliga frågor om naturvin"}
