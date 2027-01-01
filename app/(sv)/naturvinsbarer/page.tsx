@@ -3,17 +3,25 @@ import Link from "next/link";
 import BarMap from "@/components/BarMap";
 import { bars, CITIES, citySlug, getBarsByCity, imageSource, instagramUrl, mapsUrl, type Bar } from "@/lib/bars";
 import Image from "next/image";
+import { currentYear } from "@/lib/seo";
 
-const TITLE = "Naturvinsbarer i Sverige 2026";
-const DESCRIPTION =
-  "Naturvinstipsets guide till naturvinsbarer i Stockholm, Göteborg, Malmö, Uppsala och Örebro. Med karta, adresser, webbplatser och Instagram.";
+// "naturvin stockholm" är den största sökningen mot sidan, så Stockholm står först och antalet barer per stad syns i beskrivningen.
+function titleAndDescription() {
+  const title = `Naturvinsbarer ${currentYear()}: Stockholm, Göteborg, Malmö, Uppsala och Örebro`;
+  const perCity = CITIES.map((c) => `${getBarsByCity(c).length} i ${c}`);
+  const description = `Naturvinstipsets guide till ${bars.length} naturvinsbarer: ${perCity.slice(0, -1).join(", ")} och ${perCity[perCity.length - 1]}. Med karta, adresser, webbplatser och Instagram.`;
+  return { title, description };
+}
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: "https://www.naturvinstipset.se/naturvinsbarer" },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: "https://www.naturvinstipset.se/naturvinsbarer" },
-};
+export function generateMetadata(): Metadata {
+  const { title, description } = titleAndDescription();
+  return {
+    title,
+    description,
+    alternates: { canonical: "https://www.naturvinstipset.se/naturvinsbarer" },
+    openGraph: { title, description, url: "https://www.naturvinstipset.se/naturvinsbarer" },
+  };
+}
 
 const FAQ = [
   {
@@ -64,11 +72,12 @@ function BarCard({ bar }: { bar: Bar }) {
 }
 
 export default function Naturvinsbarer() {
+  const { title, description } = titleAndDescription();
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: TITLE,
-    description: DESCRIPTION,
+    name: title,
+    description,
     url: "https://www.naturvinstipset.se/naturvinsbarer",
     publisher: { "@type": "Organization", name: "Naturvinstipset" },
     hasPart: bars.map((b) => ({
