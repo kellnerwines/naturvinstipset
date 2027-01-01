@@ -8,7 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const n = await countWines(["Mousserande", "Pét Nat"]);
   // Antal och årtal i titeln; sidan rankar redan på sida 1–2 och behöver fler klick.
   const title = `Bubbel och pét nat ${currentYear()}: ${n ? `${n} ` : ""}naturviner på Systembolaget och online`;
-  const description = "Mousserande naturvin och pét nat i Sverige just nu, först de på Systembolaget och sedan de med hemleverans. Skillnaden mellan pét nat, crémant, blanc de blancs och blanc de noirs.";
+  const description = "Mousserande naturvin och pét nat i Sverige just nu, först de på Systembolaget och sedan de med hemleverans. Skillnaden mellan pét nat, crémant, blanc de blancs, blanc de noirs och brut nature.";
   return {
     alternates: { canonical: "/bubbel" },
     title,
@@ -52,6 +52,12 @@ const STYLES = [
     title: "Crémant",
     text: "Crémant är franskt mousserande vin från andra regioner än Champagne, gjort med samma traditionella metod med en andra jäsning i flaskan. De vanligaste är Crémant d'Alsace, de Loire, de Bourgogne och du Jura.",
     match: /cr[ée]mant/i,
+  },
+  {
+    id: "brut-nature",
+    title: "Brut nature",
+    text: "Brut nature, ibland pas dosé eller zero dosage, är den torraste beteckningen för mousserande vin: inget socker tillsätts efter den andra jäsningen, och vinet har högst 3 gram socker per liter. Det passar naturvin, där målet är att låta druvan och jäsningen tala utan tillsatser.",
+    match: /brut nature|pas dos|zero dosage/i,
   },
 ];
 
