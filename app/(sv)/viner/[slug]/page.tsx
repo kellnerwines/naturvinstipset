@@ -45,9 +45,12 @@ function ratingSource(wine: Wine, votes: number): string {
   return votes ? `Vårt betyg och ${visitors}` : "Vårt betyg";
 }
 
-/** "Fleurie 2024 – rött naturvin från Frankrike, 439 kr" */
+const foldName = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+
+/** "Earl Courbet Tradition 2025 – vitt naturvin från Frankrike, 189 kr". Producenten först eftersom folk söker så; utelämnas om vinnamnet redan innehåller den. */
 function wineHeadline(w: Wine): string {
-  const name = `${w.name}${w.year && w.year !== "NV" ? ` ${w.year}` : ""}`;
+  const withProducer = w.producer && !foldName(w.name).includes(foldName(w.producer)) ? `${w.producer} ${w.name}` : w.name;
+  const name = `${withProducer}${w.year && w.year !== "NV" ? ` ${w.year}` : ""}`;
   return `${name} – ${TYPE_WORD[w.wineType] ?? ""} naturvin${w.country ? ` från ${w.country}` : ""}${w.price ? `, ${w.price} kr` : ""}`;
 }
 
